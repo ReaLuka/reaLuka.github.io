@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavlo Lukianchuk | Unreal Engine Artist</title>
+<meta name="description" content="Unreal Engine artist in Krakow. Real-time environments, live-event visuals, photogrammetry and Gaussian Splatting, procedural content generation.">
+<style>
+  :root {
+    --bg: #0e1013;
+    --panel: #161a1f;
+    --line: #262c34;
+    --text: #e8eaed;
+    --muted: #9aa3ad;
+    --accent: #6cc4ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14,16,19,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  header.nav strong { font-size: 16px; letter-spacing: .02em; }
+  header.nav nav a { margin-left: 18px; font-size: 14px; color: var(--muted); }
+  header.nav nav a:hover { color: var(--text); text-decoration: none; }
+  .hero { padding: 90px 0 60px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0 0 14px; }
+  .hero p.lead { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 0 26px; }
+  .btns a {
+    display: inline-block; margin: 0 10px 10px 0; padding: 11px 20px;
+    border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 15px;
+  }
+  .btns a.primary { background: var(--accent); color: #08121a; border-color: var(--accent); font-weight: 600; }
+  .btns a:hover { text-decoration: none; filter: brightness(1.1); }
+  .reel {
+    margin-top: 34px; aspect-ratio: 16 / 9; width: 100%;
+    background: var(--panel); border: 1px dashed var(--line); border-radius: 12px;
+    display: grid; place-items: center; color: var(--muted); font-size: 15px; text-align: center; padding: 20px;
+  }
+  .reel iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 700px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .tag { font-size: 12px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+  .card p { margin: 8px 0; color: #cfd4da; font-size: 15.5px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; color: #cfd4da; font-size: 15px; }
+  .card li { margin: 3px 0; }
+  .tools { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } header.nav nav { display: none; } }
+  .timeline .row { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .timeline .row:last-child { border-bottom: 0; }
+  .timeline b { display: block; font-size: 17px; }
+  .timeline span { color: var(--muted); font-size: 14px; }
+  .timeline p { margin: 6px 0 0; font-size: 15.5px; color: #cfd4da; }
+  .chips span {
+    display: inline-block; margin: 0 8px 8px 0; padding: 5px 12px;
+    border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: #cfd4da;
+  }
+  footer { padding: 40px 0 70px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>Pavlo Lukianchuk</strong>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#capture">Capture</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Unreal Engine Artist<br>for real-time worlds</h1>
+    <p class="lead">I build real-time environments, live-event visuals and scanned scenes in Unreal Engine 5. Based in Krakow, Poland, open to work in Canada and the US.</p>
+    <div class="btns">
+      <a class="primary" href="#projects">See projects</a>
+      <a href="mailto:pashalukalex@gmail.com">Email me</a>
+    </div>
+    <!-- Replace the box below with your reel: paste the YouTube or Vimeo embed iframe here. -->
+    <div class="reel">Reel coming soon</div>
+  </div>
+
+  <section id="work">
+    <h2>What I do</h2>
+    <p class="sub">One base in Unreal Engine, two directions: live and XR work, and capture-to-real-time pipelines.</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag">Live and XR</span>
+        <h3>Scenes for stages, tours and virtual production</h3>
+        <ul>
+          <li>Real-time scene composition, lighting and materials</li>
+          <li>Sequencer animation and camera work</li>
+          <li>Niagara effects and Blueprint-driven interactivity</li>
+          <li>VR simulations of concerts and theatre scenes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Capture and digital twins</span>
+        <h3>From photos to optimized real-time assets</h3>
+        <ul>
+          <li>Photogrammetry with RealityCapture</li>
+          <li>Gaussian Splatting scenes and cleanup</li>
+          <li>Scan optimization for Nanite and Lumen</li>
+          <li>PCG systems for large natural environments</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <p class="sub">My role is stated for each project. Team projects were made with fellow students and studio colleagues.</p>
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag">Live and XR · Pagode Studio</span>
+        <h3>Nicki Minaj, Pink Friday 2 World Tour</h3>
+        <p>Credited Unreal Engine Artist on the studio's visuals for the tour production.</p>
+        <p class="tools">Unreal Engine</p>
+        <p><a href="https://www.behance.net/gallery/211401085/Nicki-Minaj-Pink-Friday-2-World-Tour" target="_blank" rel="noopener">Studio case on Behance (credits)</a></p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Live and XR · Pagode Studio</span>
+        <h3>We Will Rock You, Teatr Roma</h3>
+        <p>Built VR simulations of stage scenes: modeling, scene composition, rendering and Blueprints in Unreal.</p>
+        <p class="tools">Unreal Engine · Blueprints</p>
+        <p><a href="https://www.behance.net/pagodestudio_" target="_blank" rel="noopener">Pagode Studio on Behance</a></p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Live and XR · Pagode Studio</span>
+        <h3>Interactive esports event</h3>
+        <p>Created interactive Blueprints used during a live esports event.</p>
+        <p class="tools">Unreal Engine · Blueprints</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Cinematic · Personal and team</span>
+        <h3>Red Forest</h3>
+        <p>A cinematic scene where a character films a red forest and sees a damaged spaceship crash. I planned the camera from real footage tracked in Blender, built the landscape and sky material, and made a spline-based PCG forest.</p>
+        <ul>
+          <li>Photogrammetry assets from RealityCapture</li>
+          <li>Crash animation with Sequencer and Niagara</li>
+          <li>Lighting and color grading</li>
+        </ul>
+        <p class="tools">Unreal · Blender · RealityCapture · PCG · Niagara</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Virtual production</span>
+        <h3>Space Station</h3>
+        <p>A space scene designed for real-time filming, from concept art to blockout to final in-engine preview.</p>
+        <ul>
+          <li>Layered planet shaders: terrain, water, atmosphere, clouds</li>
+          <li>Niagara asteroid movement and impacts</li>
+          <li>Nanite asteroid field, Lumen lighting</li>
+        </ul>
+        <p class="tools">Unreal · Niagara · Nanite · Lumen</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Environment</span>
+        <h3>Wawel Courtyard</h3>
+        <p>Continues Red Forest: a crashed spaceship in the Wawel courtyard in Krakow, turned into a sci-fi military base. I cleaned and optimized scanned data and built PCG and surface blending with Nanite and Pixel Depth Offset.</p>
+        <p class="tools">Unreal · Photogrammetry · PCG · Nanite</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Environment</span>
+        <h3>Gloomy Land</h3>
+        <p>A cinematic swamp with horror mood, from prototypes to final lighting. A PCG system fills the scene with rocks, roads, bushes, trees and vines, including an overgrown abandoned car.</p>
+        <p class="tools">Unreal · PCG · Lighting</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Music festival</span>
+        <h3>Pan Kleks Academy</h3>
+        <p>Scenes for a festival inspired by the Polish film Kleks Academy: blockouts, materials, level sequences, Niagara, lighting, Blueprints and PCG.</p>
+        <p class="tools">Unreal · Sequencer · Niagara · PCG</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Game</span>
+        <h3>Gold Mining Simulator 2</h3>
+        <p>First-person simulation in Alaska. Environment art and technical art: 3D assets, large landscapes, Blueprint tools, and optimization of assets and lighting.</p>
+        <p class="tools">Unreal · Blender · Substance Painter</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="capture">
+    <h2>Capture and procedural tools</h2>
+    <p class="sub">Technical work behind the images.</p>
+    <div class="chips">
+      <span>RealityCapture</span>
+      <span>Gaussian Splatting</span>
+      <span>Photogrammetry cleanup</span>
+      <span>PCG framework</span>
+      <span>Nanite and Lumen</span>
+      <span>Sequencer</span>
+      <span>Niagara</span>
+      <span>Blueprints</span>
+      <span>Blender</span>
+      <span>Substance Painter</span>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="row">
+        <b>3D Artist, Code Horizon S.A.</b>
+        <span>June 2025 to present · Remote</span>
+        <p>Environment and technical art in Unreal Engine, including procedural content generation for large environments.</p>
+      </div>
+      <div class="row">
+        <b>Unreal Engine Artist, Pagode Studio (formerly Piloci Studio)</b>
+        <span>2022 to 2024 · Krakow</span>
+        <p>Unreal scenes for tours and theatre, VR concert simulations, interactive Blueprints, photogrammetry and Gaussian Splatting.</p>
+      </div>
+      <div class="row">
+        <b>Applied Computer Science (engineer), Computer Games and Media</b>
+        <span>2024 to present · Uniwersytet DSW Ideis, Krakow (formerly WSEI)</span>
+        <p>Finalist with student teams at Cyberiada 2024-2025, KrakJam 2026 and ZTGK.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="sub">Open to roles in real-time art, technical art, capture and digital twins, and live-event visuals.</p>
+    <div class="btns">
+      <a class="primary" href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a>
+      <!-- Add your LinkedIn link here: <a href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">LinkedIn</a> -->
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">© Pavlo Lukianchuk</div>
+</footer>
+
+</body>
+</html>

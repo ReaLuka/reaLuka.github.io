@@ -3,132 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pavlo Lukianchuk | Unreal Engine artist</title>
-<meta name="description" content="Pavlo Lukianchuk is an Unreal Engine artist in Krakow. Real-time environments, live-event visuals and photogrammetry.">
-<meta property="og:title" content="Pavlo Lukianchuk | Unreal Engine artist">
-<meta property="og:description" content="Real-time environments, live-event visuals and photogrammetry.">
+<title>Pavlo Lukianchuk | Unreal Engine environment and technical artist</title>
+<meta name="description" content="Unreal Engine environment and technical artist in Krakow. Stage and virtual-production scenes, game environments, PCG, photogrammetry and Gaussian Splatting for real-time. Credited on Nicki Minaj's Pink Friday 2 World Tour.">
+<meta name="theme-color" content="#10224a">
+<meta property="og:title" content="Pavlo Lukianchuk | Unreal Engine environment and technical artist">
+<meta property="og:description" content="Stage and virtual-production scenes, game environments and photogrammetry for real-time.">
 <meta property="og:image" content="https://realuka.github.io/assets/img/hero-3-final.jpg">
-<link rel="preload" href="assets/fonts/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-3-final.jpg" as="image">
 <style>
-@font-face{font-family:"Archivo Black";src:url("assets/fonts/ArchivoBlack-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("assets/fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Bitter";src:url("assets/fonts/Bitter-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Bitter";src:url("assets/fonts/Bitter-Italic-Variable.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
 
 :root{
-  --paper:#eff0eb;
-  --ink:#1b1f1d;
-  --graphite:#555b57;
-  --tape:#e6ef3a;
-  --rule:#c9ccc4;
+  --ground:#f1f4f8;
+  --paper:#ffffff;
+  --ink:#0e1b38;
+  --ink2:#46536e;
+  --rule:#ccd5e3;
+  --night:#10224a;
+  --night-rule:#2a4075;
+  --on-night:#eaf0fb;
+  --on-night2:#a9b9d8;
+  --blue:#2f5fa7;
+  --tint:#e1e8f5;
+  --hl:#d5e3ff;
+  --laser:#ff5b3a;
   --gutter:clamp(1rem,4vw,3rem);
   --max:78rem;
+  --display:"Archivo Variable","Arial Black",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{background:var(--paper);color:var(--ink);scroll-behavior:smooth}
+html{background:var(--ground);color:var(--ink);scroll-behavior:smooth}
 body{margin:0;font-family:"Bitter",Georgia,serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:.08em;text-underline-offset:.2em}
-a:hover{background:var(--tape);text-decoration:none}
-a:focus-visible,.scan:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+a:hover{background:var(--hl);text-decoration:none}
+a:focus-visible,.scan:focus-within,.vid-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;margin:0;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--display);margin:0}
 
-/* ---------- hero ---------- */
-.top{padding-top:clamp(1.5rem,4vw,3rem)}
-.top h1{font-size:clamp(3.2rem,11.5vw,9.5rem);line-height:.86;margin-left:-.04em}
-.top .lede{max-width:30rem;margin:clamp(1.25rem,3vw,2rem) 0 0;font-size:1.25rem;line-height:1.45}
-.top .lede strong{font-weight:700}
-.top-row{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-@media (min-width:56rem){
-  .top-row{grid-template-columns:1fr auto;align-items:end;gap:3rem}
-  .top .lede{margin-bottom:.6rem}
-  .top .nav{margin-bottom:.9rem}
-}
-.nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.25rem;font-size:1rem}
+/* ---------- hero (night) ---------- */
+.hero{background:var(--night);color:var(--on-night);padding:clamp(1.75rem,4vw,3.25rem) 0 clamp(1.75rem,3.5vw,2.75rem)}
+.hero a:hover{background:var(--laser);color:var(--ink)}
+.hero a:focus-visible,.hero .scan:focus-within{outline-color:#fff}
+.hero h1{font-weight:800;font-stretch:118%;font-size:clamp(2.4rem,10.4vw,8.2rem);line-height:.9;letter-spacing:-.03em;margin-left:-.04em}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-top:clamp(1.25rem,3vw,2rem)}
+@media (min-width:56rem){.hero-row{grid-template-columns:minmax(0,34rem) minmax(0,1fr);gap:3rem;align-items:end}}
+.lede{margin:0;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.45}
+.avail{margin:.8rem 0 0;color:var(--on-night2);font-size:1rem}
+.avail b{color:var(--on-night);font-weight:700}
+.nav{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;font-family:var(--display);font-weight:600;font-size:1rem}
+@media (min-width:56rem){.nav{justify-content:flex-end;padding-bottom:.2rem}}
+.nav a{text-decoration:none;padding:.1rem 0;border-bottom:2px solid var(--night-rule)}
+.nav a:hover{border-bottom-color:var(--laser)}
 
 /* scan comparer */
-.scan{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem);aspect-ratio:16/9;background:var(--paper);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.scan{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem);aspect-ratio:16/9;background:var(--night);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .scan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .scan .l1,.scan .l2,.scan .l3{will-change:clip-path}
 .scan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.scan .line{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--ink);pointer-events:none}
-.scan .knob{position:absolute;top:50%;left:0;width:3.1rem;height:3.1rem;margin:-1.55rem 0 0 -1.55rem;border-radius:50%;background:var(--tape);border:2px solid var(--ink);display:grid;place-items:center;pointer-events:none}
+.scan .line{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--laser);pointer-events:none}
+.scan .knob{position:absolute;top:50%;left:0;width:3.1rem;height:3.1rem;margin:-1.55rem 0 0 -1.55rem;border-radius:50%;background:var(--laser);border:2px solid var(--night);display:grid;place-items:center;pointer-events:none}
 .scan .knob svg{width:1.6rem;height:1.6rem}
 .scan .names{position:absolute;left:0;right:0;bottom:0;height:2.1rem;pointer-events:none}
-.scan .names span{position:absolute;bottom:.55rem;font:600 .8125rem/1 "Bitter",serif;padding:.28rem .5rem;background:var(--paper);color:var(--ink);white-space:nowrap;transform:translateX(.6rem)}
+.scan .names span{position:absolute;bottom:.55rem;font:600 .8125rem/1 var(--display);padding:.3rem .5rem;background:var(--night);color:var(--on-night);white-space:nowrap}
 .target{position:absolute;width:clamp(1.6rem,3vw,2.4rem);height:clamp(1.6rem,3vw,2.4rem);pointer-events:none}
 .t-tl{left:.7rem;top:.7rem}.t-tr{right:.7rem;top:.7rem}
-.cap{margin:.9rem 0 0;max-width:46rem;font-size:.9375rem;color:var(--graphite);font-style:italic}
+.cap{margin:.9rem 0 0;max-width:46rem;font-size:.9375rem;color:var(--on-night2);font-style:italic}
+
+/* ---------- section scaffolding ---------- */
+section.wrap{padding-top:clamp(3.5rem,8vw,7rem)}
+h2.big{position:relative;border-top:3px solid var(--ink);padding-top:1rem;font-weight:800;font-stretch:112%;font-size:clamp(1.9rem,5vw,3.5rem);line-height:1;letter-spacing:-.02em}
+h2.big::before{content:"";position:absolute;left:0;top:-3px;width:3.5rem;height:3px;background:var(--laser)}
+.sec-lede{max-width:36rem;margin:1rem 0 0;color:var(--ink2)}
+h3.sub{margin-top:clamp(2.25rem,4vw,3.25rem);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.1}
+
+/* ---------- credits and tools ---------- */
+.glance-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2rem,4vw,3rem);margin-top:clamp(1.25rem,3vw,2rem)}
+@media (min-width:56rem){.glance-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem)}}
+.glance h3{font-weight:700;font-size:1.15rem;margin:0 0 .6rem}
+.cred{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.cred li{display:grid;grid-template-columns:minmax(0,1fr);gap:.05rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.cred b{font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.2}
+.cred span{color:var(--ink2);font-size:.9375rem}
+@media (min-width:40rem){.cred li{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.25rem;align-items:baseline}}
+.tools-g{margin:0}
+.tools-g div{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.tools-g div:first-child{border-top:1px solid var(--rule)}
+.tools-g dt{font-family:var(--display);font-weight:700;font-size:.95rem}
+.tools-g dd{margin:.4rem 0 0}
+
+/* chips */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:.9rem 0 0;padding:0}
+.tools-g .chips{margin:0}
+.chips li{font:600 .8125rem/1 var(--display);padding:.4rem .55rem;background:var(--tint);color:var(--ink)}
+
+/* ---------- tracks ---------- */
+.tr-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:clamp(1.25rem,3vw,2rem)}
+@media (min-width:56rem){.tr-grid{grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.75rem)}}
+.tr{display:flex;flex-direction:column;gap:.6rem;padding:1.2rem 1.2rem 1.1rem;border:1px solid var(--rule);border-top:3px solid var(--blue);color:var(--ink);text-decoration:none;background:var(--paper)}
+.tr h3{font-weight:800;font-stretch:108%;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.1}
+.tr p{margin:0;flex:1}
+.tr-go{font-family:var(--display);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+a.tr:hover,a.tr:focus-visible{background:var(--night);color:var(--on-night);border-color:var(--night);border-top-color:var(--laser)}
 
 /* ---------- work ---------- */
-.tracks{padding-top:clamp(3rem,7vw,5.5rem)}
-.tr-lede{max-width:34rem;margin:1rem 0 0}
-.tr-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:clamp(1.5rem,3vw,2.5rem)}
-@media (min-width:56rem){.tr-grid{grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.75rem)}}
-.tr{display:flex;flex-direction:column;gap:.6rem;padding:1.2rem 1.2rem 1.1rem;border:2px solid var(--ink);color:var(--ink);text-decoration:none;background:var(--paper)}
-.tr h3{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.05}
-.tr p{margin:0;flex:1}
-.tr-go{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
-.tr:hover,.tr:focus-visible{background:var(--tape)}
-h3.sub{margin-top:clamp(2rem,4vw,3rem);font-size:clamp(1.3rem,2.6vw,1.8rem)}
-section.wrap{padding-top:clamp(4.5rem,10vw,9rem)}
-h2.big{font-size:clamp(2.2rem,6vw,4.5rem);line-height:.95}
-.work{margin-top:clamp(1.5rem,4vw,3rem);border-top:2px solid var(--ink)}
-.job{display:grid;grid-template-columns:1fr;gap:1rem;padding:clamp(1.5rem,3vw,2.25rem) 0;border-bottom:1px solid var(--rule)}
-.job h3{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1}
+.work{margin-top:clamp(1.25rem,3vw,2rem);border-top:1px solid var(--rule)}
+.job{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:clamp(1.5rem,3vw,2.5rem) 0;border-bottom:1px solid var(--rule)}
+.job h3{font-weight:800;font-stretch:106%;font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.05;letter-spacing:-.01em}
+.job .meta{margin:.4rem 0 0;font-family:var(--display);font-weight:600;font-size:.9375rem;color:var(--blue)}
+.job .lead{margin:.9rem 0 0;font-size:1.15rem;line-height:1.5;max-width:34rem}
 .job p{margin:.7rem 0 0;max-width:34rem}
-.job .tools{color:var(--graphite);font-style:italic;font-size:.9375rem;margin-top:.55rem}
+.job .note{color:var(--ink2);font-style:italic;font-size:.9375rem;margin-top:.7rem}
 .job .links{margin-top:.8rem;font-size:.9375rem}
 @media (min-width:56rem){
-  .job{grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2rem);align-items:start}
+  .job{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.5vw,2rem);align-items:start}
   .job .ph,.job .shot,.job .vid,.job .stack{grid-column:1/7;align-self:start}
   .job .txt{grid-column:7/13;padding-top:.15rem}
 }
 .job .shot{margin:0}
 .shot img{display:block;width:100%;height:auto}
-.shot figcaption{margin-top:.5rem;color:var(--graphite);font-size:.875rem}
-/* image placeholder */
-.ph{position:relative;aspect-ratio:16/10;background:#dfe1d9;overflow:hidden;margin:0}
-.ph.wide{aspect-ratio:16/6}
+.shot figcaption{margin-top:.5rem;color:var(--ink2);font-size:.875rem}
+.ph{position:relative;aspect-ratio:16/10;background:#dde5f2;overflow:hidden;margin:0}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.3rem .7rem;background:var(--paper);font-style:italic;font-size:.875rem;color:var(--graphite);white-space:nowrap}
+.ph span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.3rem .7rem;background:var(--ground);font-style:italic;font-size:.875rem;color:var(--ink2);white-space:nowrap}
 
 /* ---------- live ---------- */
-.live-img{margin:clamp(1.5rem,4vw,3rem) 0 0}
+.live-img{margin:clamp(1.5rem,4vw,2.5rem) 0 0}
 .live-img img{display:block;width:100%;height:auto}
-.live-img figcaption{margin-top:.6rem;color:var(--graphite);font-size:.9375rem}
+.live-img figcaption{margin-top:.6rem;color:var(--ink2);font-size:.9375rem}
 .vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(1rem,2vw,1.5rem)}
 @media (min-width:56rem){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
-.vid{aspect-ratio:16/9;background:var(--ink);position:relative}
+.vid{aspect-ratio:16/9;background:var(--night);position:relative}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:clamp(1rem,3vw,2rem);color:var(--paper)}
-.vid-btn:hover .vid-t{background:var(--tape)}
-.vid-btn:focus-visible{outline:3px solid var(--tape);outline-offset:-6px}
-.vid-t{align-self:flex-start;font-family:"Archivo Black",sans-serif;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.1;padding:.35rem .6rem;background:var(--paper);color:var(--ink)}
+.vid-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:clamp(1rem,3vw,2rem);color:var(--on-night)}
+.vid-btn::before{content:"";position:absolute;right:clamp(.75rem,2vw,1.25rem);top:clamp(.75rem,2vw,1.25rem);width:3.1rem;height:3.1rem;border-radius:50%;background:var(--laser)}
+.vid-btn::after{content:"";position:absolute;right:calc(clamp(.75rem,2vw,1.25rem) + 1.05rem);top:calc(clamp(.75rem,2vw,1.25rem) + .8rem);border-style:solid;border-width:.75rem 0 .75rem 1.1rem;border-color:transparent transparent transparent var(--night)}
+.vid-btn:hover::before{background:var(--on-night)}
+.vid-btn:hover .vid-t{background:var(--laser)}
+.vid-btn:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.vid-t{align-self:flex-start;font-family:var(--display);font-weight:800;font-stretch:108%;font-size:clamp(1.1rem,2.3vw,1.5rem);line-height:1.1;padding:.35rem .6rem;background:var(--on-night);color:var(--ink)}
 .vid-s{max-width:36rem;font-size:.9375rem;line-height:1.45}
-.credits{list-style:none;margin:clamp(1.5rem,3vw,2.5rem) 0 0;padding:0;border-top:2px solid var(--ink)}
+.credits{list-style:none;margin:clamp(1rem,2vw,1.5rem) 0 0;padding:0;border-top:1px solid var(--rule)}
 .credits li{display:grid;grid-template-columns:1fr;gap:.2rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
-.credits b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.1;letter-spacing:-.015em}
-.credits span{color:var(--graphite)}
+.credits b{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.15}
+.credits span{color:var(--ink2)}
 @media (min-width:56rem){.credits li{grid-template-columns:1.25fr 1fr;gap:2rem;align-items:baseline}}
 
 /* ---------- experience ---------- */
-.exp{margin-top:clamp(1.5rem,3vw,2.5rem);border-top:2px solid var(--ink)}
+.exp{margin-top:clamp(1.25rem,3vw,2rem);border-top:1px solid var(--rule)}
 .row{display:grid;grid-template-columns:1fr;gap:.25rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
-.row .when{color:var(--graphite);font-size:.9375rem}
-.row h3{font-size:1.2rem;line-height:1.15}
+.row .when{color:var(--ink2);font-size:.9375rem}
+.row h3{font-weight:700;font-size:1.2rem;line-height:1.15}
 .row p{margin:.35rem 0 0;max-width:38rem}
 @media (min-width:56rem){.row{grid-template-columns:13rem 1fr;gap:2rem}}
 
-/* ---------- contact ---------- */
-.contact{padding-bottom:clamp(3rem,7vw,6rem)}
-.mail{display:inline-block;margin-top:1.2rem;font-family:"Archivo Black",sans-serif;font-size:clamp(1.5rem,5.6vw,4.2rem);line-height:1;letter-spacing:-.02em;text-decoration:none;word-break:break-all}
-.mail:hover{background:var(--tape)}
-.contact p{max-width:34rem;margin:1rem 0 0}
-.also{margin-top:1.2rem;display:flex;gap:1.4rem;flex-wrap:wrap}
-footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphite);font-size:.875rem}
+/* ---------- contact (night) ---------- */
+.close{margin-top:clamp(4rem,9vw,8rem);background:var(--night);color:var(--on-night)}
+.close a:hover{background:var(--laser);color:var(--ink)}
+.close a:focus-visible{outline-color:#fff}
+.close section.wrap{padding-top:clamp(2.5rem,6vw,5rem);padding-bottom:clamp(2.5rem,6vw,4.5rem)}
+.close h2.big{border-top-color:var(--on-night)}
+.mail{display:inline-block;margin-top:1.4rem;font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(1.3rem,5.6vw,4rem);line-height:1;letter-spacing:-.02em;text-decoration:none;word-break:break-all}
+.close p{max-width:36rem;margin:1.1rem 0 0;color:var(--on-night2)}
+.also{margin-top:1.2rem;display:flex;gap:.5rem 1.6rem;flex-wrap:wrap}
+footer{border-top:1px solid var(--night-rule);color:var(--on-night2);font-size:.875rem}
+footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
 
 @media (max-width:40rem){.scan .names span:nth-child(2),.scan .names span:nth-child(3){display:none!important}.scan .knob{width:2.6rem;height:2.6rem;margin:-1.3rem 0 0 -1.3rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -136,10 +180,14 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 </head>
 <body>
 
-<header class="wrap top">
+<header class="hero">
+ <div class="wrap">
   <h1>Pavlo<br>Lukianchuk</h1>
-  <div class="top-row">
-    <p class="lede"><strong>Unreal Engine artist</strong> in Krakow. I make real-time work for live events and XR, for games, and from scans. Open to work in Canada and the US.</p>
+  <div class="hero-row">
+    <div>
+      <p class="lede"><strong>Unreal Engine environment and technical artist.</strong> I build stage and virtual-production scenes, game environments, and photogrammetry that runs in real time.</p>
+      <p class="avail">Krakow, remote. <b>Open to work in Canada and the US.</b></p>
+    </div>
     <nav class="nav" aria-label="Page"><a href="#live-xr">Live and XR</a><a href="#games">Games</a><a href="#scanning">Scanning</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>
   </div>
 
@@ -149,18 +197,49 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
     <img class="l2" src="assets/img/hero-2-flat.jpg" alt="" width="2000" height="1125">
     <img class="l3" src="assets/img/hero-3-final.jpg" alt="Placeholder scene: layered blue hills with pine trees and a pale sun" width="2000" height="1125">
     <div class="names" id="names" aria-hidden="true"></div>
-    <div class="line" id="line" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1f1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
-    <svg class="target t-tl" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="#1b1f1d"/><circle cx="20" cy="20" r="12" fill="none" stroke="#1b1f1d" stroke-width="3" stroke-dasharray="14 5 22 5 9 5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#1b1f1d" stroke-width="1.5"/></svg>
-    <svg class="target t-tr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="#1b1f1d"/><circle cx="20" cy="20" r="12" fill="none" stroke="#1b1f1d" stroke-width="3" stroke-dasharray="9 5 18 5 14 5 8 5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#1b1f1d" stroke-width="1.5"/></svg>
+    <div class="line" id="line" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#10224a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
+    <svg class="target t-tl" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="#ff5b3a"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 5 22 5 9 5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+    <svg class="target t-tr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="#ff5b3a"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 5 18 5 14 5 8 5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
     <input id="range" type="range" min="0" max="100" value="0" step="1" aria-label="Scan stage: drag to move from point cloud to final render">
   </div>
-  <p class="cap">Placeholder scene, to be replaced with my own work. Drag the line: left of it is the finished frame, right of it the same frame as flat colour, mesh and points, the stages a scan goes through before it runs in real time.</p>
+  <p class="cap">Placeholder scene, to be replaced with my own work. Drag the line: the finished frame on the left, then flat colour, mesh and raw points, the stages a scan goes through before it runs in real time.</p>
+ </div>
 </header>
 
 <main>
-<section class="wrap tracks" aria-label="What I do">
-  <h2 class="big">What I do</h2>
-  <p class="tr-lede">One base in Unreal Engine, three directions.</p>
+<section class="wrap glance" aria-labelledby="glance-h">
+  <h2 class="big" id="glance-h">Credits and tools</h2>
+  <div class="glance-grid">
+    <div>
+      <h3>Worked on</h3>
+      <ul class="cred">
+        <li><b>Nicki Minaj, Pink Friday 2 World Tour</b><span>Stage screen scenes, credited</span></li>
+        <li><b>Dawid Podsiadło, 360 TOUR</b><span>VR stage simulation</span></li>
+        <li><b>We Will Rock You, Teatr Roma</b><span>Musical stage scenes</span></li>
+        <li><b>MATA TOUR 2022</b><span>Concert screen scene</span></li>
+        <li><b>TVN and Warner Bros. Discovery</b><span>Fire effects, model prep</span></li>
+        <li><b>Esports World Cup 2024</b><span>AR widgets for live results</span></li>
+        <li><b>European Games 2023</b><span>Intro scenes</span></li>
+        <li><b>Stańczyk, feature film</b><span>Virtual production scenes</span></li>
+        <li><b>Gold Mining Simulator 2</b><span>3D generalist, in development</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tools</h3>
+      <dl class="tools-g">
+        <div><dt>Engines</dt><dd><ul class="chips"><li>Unreal Engine 4 and 5</li><li>Unity</li></ul></dd></div>
+        <div><dt>In Unreal</dt><dd><ul class="chips"><li>Blueprints</li><li>Sequencer</li><li>Niagara</li><li>PCG</li><li>Nanite</li><li>Lumen</li><li>Landscape tools</li><li>HLSL materials</li></ul></dd></div>
+        <div><dt>Capture</dt><dd><ul class="chips"><li>RealityCapture</li><li>Gaussian Splatting</li></ul></dd></div>
+        <div><dt>Content</dt><dd><ul class="chips"><li>Blender</li><li>Substance Painter</li><li>Photoshop</li><li>World Creator</li><li>Gaea</li><li>EmberGen</li></ul></dd></div>
+        <div><dt>Pipeline</dt><dd><ul class="chips"><li>Perforce</li><li>Diversion</li><li>GitHub</li><li>Profiling and optimization</li></ul></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="wrap tracks" aria-labelledby="tracks-h">
+  <h2 class="big" id="tracks-h">What I do</h2>
+  <p class="sec-lede">One base in Unreal Engine, three directions.</p>
   <div class="tr-grid">
     <a class="tr" href="#live-xr"><h3>Live and XR</h3><p>Scenes for stages, tours, VR simulations and virtual production.</p><span class="tr-go">See the work</span></a>
     <a class="tr" href="#games"><h3>Games and environments</h3><p>Modeling, landscapes, PCG, Blueprints and optimization for games.</p><span class="tr-go">See the work</span></a>
@@ -170,7 +249,7 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 
 <section id="live-xr" class="wrap">
   <h2 class="big">Live and XR</h2>
-  <p style="max-width:34rem;margin:1rem 0 0">Stage screens, tour visuals, VR simulations and virtual production, in Unreal Engine.</p>
+  <p class="sec-lede">Stage screens, tour visuals, VR simulations and virtual production, in Unreal Engine.</p>
   <figure class="live-img"><img src="assets/img/nicki-screens.jpg" width="1400" height="511" alt="Stage screen content for the Pink Friday 2 World Tour: a dark carnival with clown masks, carousel horses, a ticket booth and the sign Who wanna play with Nicki" loading="lazy">
     <figcaption>Pink Friday 2 World Tour: the screen scenes I created and rendered in Unreal Engine.</figcaption></figure>
   <div class="vids">
@@ -185,39 +264,45 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
   </div>
   <div class="work">
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>We Will Rock You, Teatr Roma</h3>
-        <p>The musical at Teatr Roma in Warsaw. It is one of the biggest projects I have worked on, together with the Pink Friday 2 tour. We worked closely with the theatre, the director and the actors, and listened to Queen's songs for inspiration.</p>
-        <p>I started with blockout prototypes for test scenes and collected feedback. Then I added detail to the scenes and animated them, so they fit the actors' performance. I made almost everything myself: blockout, modeling, Blueprints and materials. It was also where I first built a VR simulation to preview the scenes.</p>
-        <p class="tools">Unreal Engine, Blueprints, VR</p>
+        <p class="meta">Pagode Studio</p>
+        <p class="lead">Stage scenes for the musical at Teatr Roma in Warsaw, built together with the theatre, the director and the actors.</p>
+        <p>I started with blockout prototypes for test scenes and collected feedback, then added detail and animated the scenes to fit the actors' performance. I made almost everything myself, and it is where I first built a VR simulation to preview scenes. One of my biggest projects, alongside the Pink Friday 2 tour.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>Blueprints</li><li>VR previews</li><li>Modeling</li><li>Materials</li><li>Animation</li></ul>
         <p class="links"><a href="https://www.behance.net/gallery/199120055/We-Will-Rock-You-musical">Project on Behance</a></p>
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>Stańczyk</h3>
-        <p>Virtual production scenes in Unreal Engine for the film Stańczyk, directed by Piotr Jaworski.</p>
-        <p>I received a model of the Wawel Castle courtyard and dressed it with the best-fitting marketplace assets. I built each scene for its camera angle so it sits right on the shoot, and optimized the project so the camera moves freely in real time at a high frame rate. I studied how Quixel and Epic Games built their virtual production work. During filming I visited the studio where Stańczyk was shot to see the scenes on set.</p>
-        <p class="tools">Unreal Engine, virtual production. Courtyard model supplied; scene assets from the marketplace.</p>
+        <p class="meta">Pagode Studio</p>
+        <p class="lead">Virtual production scenes for the film Stańczyk, directed by Piotr Jaworski.</p>
+        <p>From a supplied model of the Wawel Castle courtyard, I dressed the set with marketplace assets and built each scene for its camera angle. I optimized the project so the camera moves freely in real time at a high frame rate, and visited the studio during filming to see the scenes on set.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>Virtual production</li><li>Optimization</li></ul>
+        <p class="note">Courtyard model supplied; scene assets from the marketplace.</p>
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>Space Station</h3>
-        <p>A space scene designed for real-time filming, from concept art to blockout to the final preview in the engine. Layered planet shaders cover terrain, water, atmosphere and clouds. Asteroids move and collide in Niagara, with Nanite fields and Lumen lighting.</p>
-        <p>I modeled the station and painted its textures myself, and built the decals with real depth so they are easy to move around the scene. Only the satellite comes from a downloaded pack, and the Earth textures come from NASA data.</p>
-        <p class="tools">Unreal Engine, Niagara, Nanite, Lumen</p>
+        <p class="lead">A space scene designed for real-time filming, from concept art to blockout to the final preview in the engine.</p>
+        <p>Layered planet shaders cover terrain, water, atmosphere and clouds. Asteroids move and collide in Niagara, with Nanite fields and Lumen lighting. I modeled the station and painted its textures, and built decals with real depth that are easy to move around the scene.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>Niagara</li><li>Nanite</li><li>Lumen</li><li>Shaders</li></ul>
+        <p class="note">Only the satellite comes from a downloaded pack; the Earth textures are NASA data.</p>
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>Red Forest</h3>
-        <p>A character films a red forest and watches a damaged spaceship crash. I planned the camera from real footage tracked in Blender, built the landscape and sky material, and made a spline-based PCG forest. The crash runs in Sequencer and Niagara.</p>
-        <p class="tools">Unreal Engine, Blender, RealityCapture, PCG, Niagara. Some marketplace assets alongside my own models.</p>
+        <p class="lead">A character films a red forest and watches a damaged spaceship crash.</p>
+        <p>I planned the camera from real footage tracked in Blender, built the landscape and sky material, and made a spline-based PCG forest. The crash runs in Sequencer and Niagara.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>Blender</li><li>RealityCapture</li><li>PCG</li><li>Niagara</li><li>Sequencer</li></ul>
+        <p class="note">Some marketplace assets alongside my own models.</p>
       </div>
     </article>
     <article class="job">
@@ -227,25 +312,27 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
           <noscript><a href="https://youtu.be/bMH0yAfr1jI?t=239">Open the video on YouTube</a></noscript>
         </div>
         <div class="vid" data-id="7qt7fmsr5UQ" data-start="1062" data-title="Kurozwęki 2025 (YouTube)">
-        <button type="button" class="vid-btn"><span class="vid-t">Watch the stand</span><span class="vid-s">The stand appears from 17:42. Recording by Leszek Szlauer. Plays from YouTube when you press the button.</span></button>
-        <noscript><a href="https://youtu.be/7qt7fmsr5UQ?t=1062">Open the video on YouTube</a></noscript>
-      </div>
+          <button type="button" class="vid-btn"><span class="vid-t">Watch the stand</span><span class="vid-s">The stand appears from 17:42. Recording by Leszek Szlauer. Plays from YouTube when you press the button.</span></button>
+          <noscript><a href="https://youtu.be/7qt7fmsr5UQ?t=1062">Open the video on YouTube</a></noscript>
+        </div>
       </div>
       <div class="txt">
         <h3>Museum in Kurozwęki</h3>
-        <p>Two interactive stands for a museum in Kurozwęki, Poland, made at Pagode Studio in 2023.</p>
-        <p>On the first stand, a physical model of the museum sits in front of an animated backdrop that moves through the four seasons with a smooth transition. I built the landscape, recolored it for each season, and added and animated the decorations and the bison walking across the meadow.</p>
-        <p>For the second stand I modeled and textured books based on real samples, so visitors can leaf through the pages on the screen. I built the book textures as procedural shaders with nodes in Blender and baked them.</p>
-        <p class="tools">Unreal Engine, Blender, Photoshop</p>
+        <p class="meta">Pagode Studio, 2023</p>
+        <p class="lead">Two interactive stands for a museum in Kurozwęki, Poland.</p>
+        <p><b>Seasons stand.</b> A physical model of the museum sits in front of an animated backdrop that moves through the four seasons with a smooth transition. I built the landscape, recolored it for each season, and added and animated the decorations and the bison walking across the meadow.</p>
+        <p><b>Book stand.</b> I modeled and textured books based on real samples, so visitors can leaf through the pages on the screen. The book textures are procedural shaders built with nodes in Blender and baked.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>Blender</li><li>Photoshop</li></ul>
         <p class="links"><a href="https://avintegracje.pl/muzeum-czterech-rodzin-w-palacu-w-kurozwekach-wyjatkowa-instalacja-z-rozwiazaniami-od-lg-electronics">Article about the installation (AVIntegracje)</a></p>
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>Pan Kleks Academy</h3>
-        <p>Scenes for a music festival inspired by the Polish film Akademia Pana Kleksa. Blockouts, materials, level sequences, Niagara, lighting, Blueprints and PCG.</p>
-        <p class="tools">Unreal Engine, Sequencer, Niagara, PCG</p>
+        <p class="lead">Scenes for a music festival inspired by the Polish film Akademia Pana Kleksa.</p>
+        <p>Blockouts, materials, level sequences, Niagara, lighting, Blueprints and PCG.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>Sequencer</li><li>Niagara</li><li>PCG</li></ul>
       </div>
     </article>
   </div>
@@ -255,7 +342,7 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
     <li><b>Dawid Podsiadło, 360 TOUR</b><span>A VR program for simulating and visualizing the 360-degree stage in a virtual world.</span></li>
     <li><b>MATA TOUR 2022</b><span>My first project at Pagode Studio. I composed, lit and rendered a library scene for the huge concert screen, with Niagara effects, from assets provided by colleagues. Fire rendered in EmberGen. <a href="https://www.behance.net/gallery/174614275/MATA-TOUR-2022">Project on Behance</a></span></li>
     <li><b>TVN, Warner Bros. Discovery conference</b><span>I made fire effects in EmberGen for the Game of Thrones trailer presentation, and prepared models with materials, optimization and import for colleagues who composed the Unreal scenes. <a href="https://www.behance.net/gallery/167509111/TVN-Warner-Bros-Discovery-Conference">Project on Behance</a></span></li>
-    <li><b>IHF World Men's Handball Championship 2023</b><span>AR intro. <a href="https://www.behance.net/gallery/174435647/IHF-World-Mens-Handball-Championship-2023-AR-Intro">Project on Behance</a></span></li>
+    <li><b>IHF World Men's Handball Championship 2023</b><span>I worked on the AR intro. <a href="https://www.behance.net/gallery/174435647/IHF-World-Mens-Handball-Championship-2023-AR-Intro">Project on Behance</a></span></li>
     <li><b>Esports World Cup 2024, Riyadh</b><span>AR graphics built as Blueprint widgets, for entering match results and player data in real time, plus an AR intro.</span></li>
     <li><b>European Games Krakow-Małopolska 2023</b><span>I created and rendered Unreal Engine scenes set to the music of the artists who performed in the intro before the Games began.</span></li>
   </ul>
@@ -263,25 +350,29 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 
 <section id="games" class="wrap">
   <h2 class="big">Games and environments</h2>
-  <p style="max-width:34rem;margin:1rem 0 0">Commercial and competition games: modeling, landscapes, PCG, Blueprints and optimization.</p>
+  <p class="sec-lede">Commercial and competition games: modeling, landscapes, PCG, Blueprints and optimization.</p>
   <div class="work">
     <article class="job">
       <figure class="shot"><img src="assets/img/gold-mining-2.jpg" width="1024" height="1024" alt="A yellow bulldozer pushing rocks and soil in a pine forest under a mountain, with the title Gold Mining Simulator 2" loading="lazy"><figcaption>Key art by Code Horizon.</figcaption></figure>
       <div class="txt">
         <h3>Gold Mining Simulator 2</h3>
-        <p>A first-person simulation set in Alaska, in development at Code Horizon, where I work remotely as a 3D generalist. I joined about a third of the way into production.</p>
+        <p class="meta">Code Horizon, in development</p>
+        <p class="lead">A first-person simulation set in Alaska. I joined about a third of the way into production and work on it remotely as a 3D generalist.</p>
         <p>I model props and item models in Blender from references and requirements, paint textures in Substance Painter and Photoshop, optimize textures and asset groups, and build Blueprints. My work also covers locations such as the washplants shop, animations for the character's items, modular building kits with clean UVs and seamless joins, and landscapes and foliage, first by hand and now with PCG and Voxel graphs.</p>
-        <p class="tools">Unreal Engine 5, Blender, Substance Painter, Photoshop, Gaea, Diversion. Also uses third-party assets: Voxel Plugin, MW foliage, Dekogon.</p>
+        <ul class="chips"><li>Unreal Engine 5</li><li>Blender</li><li>Substance Painter</li><li>Photoshop</li><li>Gaea</li><li>PCG</li><li>Diversion</li></ul>
+        <p class="note">Also uses third-party assets: Voxel Plugin, MW foliage, Dekogon.</p>
         <p class="links"><a href="https://store.steampowered.com/app/2885380/Gold_Mining_Simulator_2/">Game on Steam</a> &nbsp;&middot;&nbsp; <a href="https://codehorizon.pl">Code Horizon</a></p>
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>Gloomy Land</h3>
-        <p>A cinematic swamp with a horror mood, from first prototypes to final lighting. A side project made under Pagode Studio. A PCG system fills the scene with rocks, roads, bushes, trees and vines, including the overgrown abandoned car.</p>
-        <p>I made the abstract architecture and its materials myself, and did the lighting. I made the camera movement together with a colleague. The vegetation and the car come from the marketplace.</p>
-        <p class="tools">Unreal Engine, PCG, lighting</p>
+        <p class="meta">Pagode Studio side project</p>
+        <p class="lead">A cinematic swamp with a horror mood, from first prototypes to final lighting.</p>
+        <p>A PCG system fills the scene with rocks, roads, bushes, trees and vines, including the overgrown abandoned car. I made the abstract architecture and its materials and did the lighting, and made the camera movement together with a colleague.</p>
+        <ul class="chips"><li>Unreal Engine</li><li>PCG</li><li>Lighting</li><li>Materials</li></ul>
+        <p class="note">The vegetation and the car come from the marketplace.</p>
       </div>
     </article>
     <div class="row" style="border-top:0"><div class="when">Student team<br>2024 to now</div><div><h3>Weasel Studio games</h3><p>I am responsible for all the 3D in our competition games, made in Unity: modeling, shaders, textures in Substance Painter, and landscapes. 2nd place at KrakJam 2026 and 9th place at Cyberiada 2024-2025. Games on itch.io: <a href="https://realuka.itch.io/">Krakrunner 2137, &quot;Dawno, dawno temu..&quot; and Wish it Wisely</a>.</p></div></div>
@@ -290,19 +381,20 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 
 <section id="scanning" class="wrap">
   <h2 class="big">Scanning and capture</h2>
-  <p style="max-width:34rem;margin:1rem 0 0">Photogrammetry and Gaussian Splatting turned into assets that run in real time.</p>
+  <p class="sec-lede">Photogrammetry and Gaussian Splatting turned into assets that run in real time.</p>
   <div class="work">
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
         <h3>Capture to real-time</h3>
-        <p>At Pagode Studio I produced photogrammetry assets with RealityCapture and Gaussian Splatting, including cleanup and optimization for real-time use in Unreal Engine.</p>
-        <p class="tools">RealityCapture, Gaussian Splatting, Blender, Unreal Engine, Nanite, Lumen</p>
+        <p class="meta">Pagode Studio</p>
+        <p class="lead">Photogrammetry assets made with RealityCapture and Gaussian Splatting.</p>
+        <p>Cleanup and optimization for real-time use in Unreal Engine.</p>
+        <ul class="chips"><li>RealityCapture</li><li>Gaussian Splatting</li><li>Blender</li><li>Unreal Engine</li><li>Nanite</li><li>Lumen</li></ul>
       </div>
     </article>
   </div>
 </section>
-
 
 <section id="experience" class="wrap">
   <h2 class="big">Experience</h2>
@@ -313,16 +405,17 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
     <div class="row"><div class="when">2024 to 2027<br>Krakow</div><div><h3>Applied Computer Science (engineer)</h3><p>Computer Games and Media, Uniwersytet DSW Ideis (formerly WSEI). Graduating in 2027.</p></div></div>
   </div>
 </section>
-
-<section id="contact" class="wrap contact">
-  <h2 class="big">Contact</h2>
-  <a class="mail" href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a>
-  <p>Open to roles in real-time art, technical art, capture and digital twins, and live-event visuals.</p>
-  <div class="also"><a href="https://www.behance.net/pasha_lukalex">All projects on Behance</a><a href="https://www.behance.net/pagodestudio_">Pagode Studio on Behance</a><a href="https://www.linkedin.com/in/realuka">LinkedIn</a></div>
-</section>
 </main>
 
-<footer class="wrap">© Pavlo Lukianchuk</footer>
+<div class="close">
+  <section id="contact" class="wrap">
+    <h2 class="big">Contact</h2>
+    <a class="mail" href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a>
+    <p>Open to roles in real-time art, technical art, capture and digital twins, and live-event visuals. CV on request.</p>
+    <div class="also"><a href="https://www.behance.net/pasha_lukalex">All projects on Behance</a><a href="https://www.behance.net/pagodestudio_">Pagode Studio on Behance</a><a href="https://www.linkedin.com/in/realuka">LinkedIn</a></div>
+  </section>
+  <footer><div class="wrap">&copy; Pavlo Lukianchuk</div></footer>
+</div>
 
 <script>
 (function(){

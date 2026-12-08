@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#10224a">
 <meta property="og:title" content="Pavlo Lukianchuk | Unreal Engine environment and technical artist">
 <meta property="og:description" content="Stage and virtual-production scenes, game environments and photogrammetry for real-time.">
-<meta property="og:image" content="https://realuka.github.io/assets/img/hero-final.jpg">
+<meta property="og:image" content="https://realuka.github.io/assets/img/hero-3-final.jpg">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero-final.jpg" as="image">
+<link rel="preload" href="assets/img/hero-3-final.jpg" as="image">
 <style>
 @font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("assets/fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -61,8 +61,7 @@ h1,h2,h3{font-family:var(--display);margin:0}
 .nav a:hover{border-bottom-color:var(--laser)}
 
 /* scan comparer */
-.scan{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem);aspect-ratio:16/10;background:var(--night);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-@media (min-width:40rem){.scan{aspect-ratio:2.4/1}}
+.scan{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem);aspect-ratio:16/9;background:var(--night);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .scan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .scan .l1,.scan .l2,.scan .l3{will-change:clip-path}
 .scan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
@@ -133,6 +132,9 @@ a.tr:hover,a.tr:focus-visible{background:var(--night);color:var(--on-night);bord
 .ph span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.3rem .7rem;background:var(--ground);font-style:italic;font-size:.875rem;color:var(--ink2);white-space:nowrap}
 
 /* ---------- live ---------- */
+.live-img{margin:clamp(1.5rem,4vw,2.5rem) 0 0}
+.live-img img{display:block;width:100%;height:auto}
+.live-img figcaption{margin-top:.6rem;color:var(--ink2);font-size:.9375rem}
 .vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(1rem,2vw,1.5rem)}
 @media (min-width:56rem){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
@@ -209,17 +211,17 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
   </div>
 
   <div class="scan" id="scan">
-    <img class="l0" src="assets/img/hero-points.jpg" alt="" width="1400" height="511">
-    <img class="l1" src="assets/img/hero-mesh.jpg" alt="" width="1400" height="511">
-    <img class="l2" src="assets/img/hero-flat.jpg" alt="" width="1400" height="511">
-    <img class="l3" src="assets/img/hero-final.jpg" alt="Stage screen content for the Pink Friday 2 World Tour: a dark carnival with clown masks, carousel horses, a ticket booth and the sign Who wanna play with Nicki" width="1400" height="511">
+    <img class="l0" src="assets/img/hero-0-points.jpg" alt="" width="2000" height="1125">
+    <img class="l1" src="assets/img/hero-1-mesh.jpg" alt="" width="2000" height="1125">
+    <img class="l2" src="assets/img/hero-2-flat.jpg" alt="" width="2000" height="1125">
+    <img class="l3" src="assets/img/hero-3-final.jpg" alt="Placeholder scene: layered blue hills with pine trees and a pale sun" width="2000" height="1125">
     <div class="names" id="names" aria-hidden="true"></div>
     <div class="line" id="line" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#10224a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
     <svg class="target t-tl" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="#ff5b3a"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 5 22 5 9 5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
     <svg class="target t-tr" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="#ff5b3a"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 5 18 5 14 5 8 5"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
     <input id="range" type="range" min="0" max="100" value="0" step="1" aria-label="Scan stage: move from point cloud to final render">
   </div>
-  <p class="cap">Pink Friday 2 World Tour screen scenes I created and rendered in Unreal Engine, shown as an illustration of the stages a capture goes through before it runs in real time: final render, flat colour, mesh, points. Move the cursor or drag the line.</p>
+  <p class="cap">Placeholder scene, to be replaced with my own work. Move the cursor or drag the line: the finished frame on the left, then flat colour, mesh and raw points, the stages a scan goes through before it runs in real time.</p>
  </div>
 </header>
 
@@ -268,6 +270,8 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
 <section id="live-xr" class="wrap">
   <h2 class="big">Live and XR</h2>
   <p class="sec-lede">Stage screens, tour visuals, VR simulations and virtual production, in Unreal Engine.</p>
+  <figure class="live-img"><img src="assets/img/nicki-screens.jpg" width="1400" height="511" alt="Stage screen content for the Pink Friday 2 World Tour: a dark carnival with clown masks, carousel horses, a ticket booth and the sign Who wanna play with Nicki" loading="lazy">
+    <figcaption>Pink Friday 2 World Tour: the screen scenes I created and rendered in Unreal Engine.</figcaption></figure>
   <div class="vids">
   <div class="vid" data-id="-BXK9QStILM" data-start="52" data-title="Nicki Minaj, Pink Friday 2 World Tour (YouTube)">
     <button type="button" class="vid-btn"><span class="vid-t">Watch it on stage</span><span class="vid-s">Nicki Minaj, Pink Friday 2 World Tour, Oakland 2024. My screens appear from 0:52. Fan recording by MAD4everliveMUSIC. Plays from YouTube when you press the button.</span></button>
@@ -389,6 +393,15 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         <p>A PCG system fills the scene with rocks, roads, bushes, trees and vines, including the overgrown abandoned car. I made the abstract architecture and its materials and did the lighting, and made the camera movement together with a colleague.</p>
         <ul class="chips"><li>Unreal Engine</li><li>PCG</li><li>Lighting</li><li>Materials</li></ul>
         <p class="note">The vegetation and the car come from the marketplace.</p>
+      </div>
+    </article>
+    <article class="job">
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="txt">
+        <h3>Mars rover simulator</h3>
+        <p class="meta">Personal project, university</p>
+        <p class="lead">A simplified rover simulator: you drive across Mars and search for points.</p>
+        <p>I made it on my own as a course project to earn credit.</p>
       </div>
     </article>
     <div class="row" style="border-top:0" data-tags="Unity, Substance Painter"><div class="when">Student team<br>2024 to now</div><div><h3>Weasel Studio games</h3><p>I am responsible for all the 3D in our competition games, made in Unity: modeling, shaders, textures in Substance Painter, and landscapes. 2nd place at KrakJam 2026 and 9th place at Cyberiada 2024-2025. Games on itch.io: <a href="https://realuka.itch.io/">Krakrunner 2137, &quot;Dawno, dawno temu..&quot; and Wish it Wisely</a>.</p></div></div>

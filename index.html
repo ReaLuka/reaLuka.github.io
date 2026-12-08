@@ -72,9 +72,12 @@ h2.big{font-size:clamp(2.2rem,6vw,4.5rem);line-height:.95}
 .job .links{margin-top:.8rem;font-size:.9375rem}
 @media (min-width:56rem){
   .job{grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2.5vw,2rem);align-items:start}
-  .job .ph{grid-column:1/7}
+  .job .ph,.job .shot{grid-column:1/7}
   .job .txt{grid-column:7/13;padding-top:.15rem}
 }
+.job .shot{margin:0}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:.5rem;color:var(--graphite);font-size:.875rem}
 /* image placeholder */
 .ph{position:relative;aspect-ratio:16/10;background:#dfe1d9;overflow:hidden;margin:0}
 .ph.wide{aspect-ratio:16/6}
@@ -194,11 +197,12 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <figure class="shot"><img src="assets/img/gold-mining-2.jpg" width="1024" height="1024" alt="A yellow bulldozer pushing rocks and soil in a pine forest under a mountain, with the title Gold Mining Simulator 2" loading="lazy"><figcaption>Key art by Code Horizon.</figcaption></figure>
       <div class="txt">
         <h3>Gold Mining Simulator 2</h3>
         <p>A first-person simulation set in Alaska. I did environment and technical art: 3D assets, large landscapes, Blueprint tools, and optimization of assets and lighting.</p>
         <p class="tools">Unreal Engine, Blender, Substance Painter</p>
+        <p class="links"><a href="https://store.steampowered.com/app/2885380/Gold_Mining_Simulator_2/">Game on Steam</a></p>
       </div>
     </article>
   </div>

@@ -39,13 +39,13 @@ h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;ma
 .top h1{font-size:clamp(3.2rem,11.5vw,9.5rem);line-height:.86;margin-left:-.04em}
 .top .lede{max-width:30rem;margin:clamp(1.25rem,3vw,2rem) 0 0;font-size:1.25rem;line-height:1.45}
 .top .lede strong{font-weight:700}
-.top-row{display:grid;grid-template-columns:1fr;gap:0}
+.top-row{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 @media (min-width:56rem){
   .top-row{grid-template-columns:1fr auto;align-items:end;gap:3rem}
   .top .lede{margin-bottom:.6rem}
   .top .nav{margin-bottom:.9rem}
 }
-.nav{display:flex;gap:1.4rem;margin-top:1.25rem;font-size:1rem}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.25rem;font-size:1rem}
 
 /* scan comparer */
 .scan{position:relative;margin-top:clamp(1.5rem,3vw,2.5rem);aspect-ratio:16/9;background:var(--paper);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
@@ -62,6 +62,16 @@ h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;ma
 .cap{margin:.9rem 0 0;max-width:46rem;font-size:.9375rem;color:var(--graphite);font-style:italic}
 
 /* ---------- work ---------- */
+.tracks{padding-top:clamp(3rem,7vw,5.5rem)}
+.tr-lede{max-width:34rem;margin:1rem 0 0}
+.tr-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:clamp(1.5rem,3vw,2.5rem)}
+@media (min-width:56rem){.tr-grid{grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.75rem)}}
+.tr{display:flex;flex-direction:column;gap:.6rem;padding:1.2rem 1.2rem 1.1rem;border:2px solid var(--ink);color:var(--ink);text-decoration:none;background:var(--paper)}
+.tr h3{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.05}
+.tr p{margin:0;flex:1}
+.tr-go{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.tr:hover,.tr:focus-visible{background:var(--tape)}
+h3.sub{margin-top:clamp(2rem,4vw,3rem);font-size:clamp(1.3rem,2.6vw,1.8rem)}
 section.wrap{padding-top:clamp(4.5rem,10vw,9rem)}
 h2.big{font-size:clamp(2.2rem,6vw,4.5rem);line-height:.95}
 .work{margin-top:clamp(1.5rem,4vw,3rem);border-top:2px solid var(--ink)}
@@ -126,8 +136,8 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 <header class="wrap top">
   <h1>Pavlo<br>Lukianchuk</h1>
   <div class="top-row">
-    <p class="lede"><strong>Unreal Engine artist</strong> in Krakow. I build real-time environments, live-event visuals and photogrammetry pipelines. Open to work in Canada and the US.</p>
-    <nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#live">Live events</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>
+    <p class="lede"><strong>Unreal Engine artist</strong> in Krakow. I make real-time work for live events and XR, for games, and from scans. Open to work in Canada and the US.</p>
+    <nav class="nav" aria-label="Page"><a href="#live-xr">Live and XR</a><a href="#games">Games</a><a href="#scanning">Scanning</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>
   </div>
 
   <div class="scan" id="scan">
@@ -145,17 +155,26 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 </header>
 
 <main>
-<section id="work" class="wrap">
-  <h2 class="big">Work</h2>
+<section class="wrap tracks" aria-label="What I do">
+  <h2 class="big">What I do</h2>
+  <p class="tr-lede">One base in Unreal Engine, three directions.</p>
+  <div class="tr-grid">
+    <a class="tr" href="#live-xr"><h3>Live and XR</h3><p>Scenes for stages, tours, VR simulations and virtual production.</p><span class="tr-go">See the work</span></a>
+    <a class="tr" href="#games"><h3>Games and environments</h3><p>Modeling, landscapes, PCG, Blueprints and optimization for games.</p><span class="tr-go">See the work</span></a>
+    <a class="tr" href="#scanning"><h3>Scanning and capture</h3><p>Photogrammetry and Gaussian Splatting, cleaned up for real-time.</p><span class="tr-go">See the work</span></a>
+  </div>
+</section>
+
+<section id="live-xr" class="wrap">
+  <h2 class="big">Live and XR</h2>
+  <p style="max-width:34rem;margin:1rem 0 0">Stage screens, tour visuals, VR simulations and virtual production, in Unreal Engine.</p>
+  <figure class="live-img"><img src="assets/img/nicki-screens.jpg" width="1400" height="511" alt="Stage screen content for the Pink Friday 2 World Tour: a dark carnival with clown masks, carousel horses, a ticket booth and the sign Who wanna play with Nicki" loading="lazy">
+    <figcaption>Pink Friday 2 World Tour: the screen scenes I built in Unreal Engine.</figcaption></figure>
+  <div class="vid" data-id="-BXK9QStILM" data-start="52">
+    <button type="button" class="vid-btn"><span class="vid-t">Watch it on stage</span><span class="vid-s">Nicki Minaj, Pink Friday 2 World Tour, Oakland 2024. My screens appear from 0:52. Fan recording by MAD4everliveMUSIC. Plays from YouTube when you press the button.</span></button>
+    <noscript><a href="https://youtu.be/-BXK9QStILM">Open the video on YouTube</a></noscript>
+  </div>
   <div class="work">
-    <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
-      <div class="txt">
-        <h3>Red Forest</h3>
-        <p>A character films a red forest and watches a damaged spaceship crash. I planned the camera from real footage tracked in Blender, built the landscape and sky material, and made a spline-based PCG forest. The crash runs in Sequencer and Niagara.</p>
-        <p class="tools">Unreal Engine, Blender, RealityCapture, PCG, Niagara</p>
-      </div>
-    </article>
     <article class="job">
       <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
@@ -175,9 +194,45 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
     <article class="job">
       <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
+        <h3>Red Forest</h3>
+        <p>A character films a red forest and watches a damaged spaceship crash. I planned the camera from real footage tracked in Blender, built the landscape and sky material, and made a spline-based PCG forest. The crash runs in Sequencer and Niagara.</p>
+        <p class="tools">Unreal Engine, Blender, RealityCapture, PCG, Niagara</p>
+      </div>
+    </article>
+    <article class="job">
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="txt">
         <h3>Museum in Kurozwęki</h3>
         <p>Interactive scenes for a museum in Kurozwęki, Poland. Each stand holds a physical model of the museum, with a digital backdrop behind it.</p>
         <p class="tools">Unreal Engine, interactive</p>
+      </div>
+    </article>
+  </div>
+  <h3 class="sub">More live work</h3>
+  <ul class="credits">
+    <li><b>Nicki Minaj, Pink Friday 2 World Tour</b><span>Credited Unreal Engine artist on the tour visuals, at Pagode Studio. <a href="https://www.behance.net/gallery/211401085/Nicki-Minaj-Pink-Friday-2-World-Tour">Project on Behance</a></span></li>
+    <li><b>We Will Rock You, Teatr Roma</b><span>VR simulations of stage scenes: modeling, composition, rendering and Blueprints. <a href="https://www.behance.net/gallery/199120055/We-Will-Rock-You-musical">Project on Behance</a></span></li>
+    <li><b>Dawid Podsiadło, 360 TOUR</b><span>A VR program for simulating and visualizing the 360-degree stage in a virtual world.</span></li>
+    <li><b>MATA TOUR 2022</b><span>Tour project. <a href="https://www.behance.net/gallery/174614275/MATA-TOUR-2022">Project on Behance</a></span></li>
+    <li><b>TVN, Warner Bros. Discovery conference</b><span>Conference project. <a href="https://www.behance.net/gallery/167509111/TVN-Warner-Bros-Discovery-Conference">Project on Behance</a></span></li>
+    <li><b>IHF World Men's Handball Championship 2023</b><span>AR intro. <a href="https://www.behance.net/gallery/174435647/IHF-World-Mens-Handball-Championship-2023-AR-Intro">Project on Behance</a></span></li>
+    <li><b>Esports World Cup 2024, Riyadh</b><span>Interactive Blueprints for a live esports event.</span></li>
+    <li><b>European Games Krakow-Małopolska 2023</b><span>Unreal Engine visuals for the opening ceremony.</span></li>
+  </ul>
+</section>
+
+<section id="games" class="wrap">
+  <h2 class="big">Games and environments</h2>
+  <p style="max-width:34rem;margin:1rem 0 0">Commercial and competition games: modeling, landscapes, PCG, Blueprints and optimization.</p>
+  <div class="work">
+    <article class="job">
+      <figure class="shot"><img src="assets/img/gold-mining-2.jpg" width="1024" height="1024" alt="A yellow bulldozer pushing rocks and soil in a pine forest under a mountain, with the title Gold Mining Simulator 2" loading="lazy"><figcaption>Key art by Code Horizon.</figcaption></figure>
+      <div class="txt">
+        <h3>Gold Mining Simulator 2</h3>
+        <p>A first-person simulation set in Alaska, in development at Code Horizon, where I work remotely as a 3D generalist. I joined about a third of the way into production.</p>
+        <p>I model props and item models in Blender from references and requirements, paint textures in Substance Painter and Photoshop, optimize textures and asset groups, and build Blueprints. My work also covers locations such as the washplants shop, animations for the character's items, modular building kits with clean UVs and seamless joins, and landscapes and foliage, first by hand and now with PCG and Voxel graphs.</p>
+        <p class="tools">Unreal Engine 5, Blender, Substance Painter, Photoshop, Gaea, Diversion. Also uses third-party assets: Voxel Plugin, MW foliage, Dekogon.</p>
+        <p class="links"><a href="https://store.steampowered.com/app/2885380/Gold_Mining_Simulator_2/">Game on Steam</a> &nbsp;&middot;&nbsp; <a href="https://codehorizon.pl">Code Horizon</a></p>
       </div>
     </article>
     <article class="job">
@@ -196,39 +251,25 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
         <p class="tools">Unreal Engine, Sequencer, Niagara, PCG</p>
       </div>
     </article>
+    <div class="row" style="border-top:0"><div class="when">Student team<br>2024 to now</div><div><h3>Weasel Studio games</h3><p>I own the 3D pipeline for competition games. 2nd place at KrakJam 2026 and 9th place at Cyberiada 2024-2025.</p></div></div>
+  </div>
+</section>
+
+<section id="scanning" class="wrap">
+  <h2 class="big">Scanning and capture</h2>
+  <p style="max-width:34rem;margin:1rem 0 0">Photogrammetry and Gaussian Splatting turned into assets that run in real time.</p>
+  <div class="work">
     <article class="job">
-      <figure class="shot"><img src="assets/img/gold-mining-2.jpg" width="1024" height="1024" alt="A yellow bulldozer pushing rocks and soil in a pine forest under a mountain, with the title Gold Mining Simulator 2" loading="lazy"><figcaption>Key art by Code Horizon.</figcaption></figure>
+      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b7bbb1" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
       <div class="txt">
-        <h3>Gold Mining Simulator 2</h3>
-        <p>A first-person simulation set in Alaska, in development at Code Horizon, where I work remotely as a 3D generalist. I joined about a third of the way into production.</p>
-        <p>I model props and item models in Blender from references and requirements, paint textures in Substance Painter and Photoshop, optimize textures and asset groups, and build Blueprints. My work also covers locations such as the washplants shop, animations for the character's items, modular building kits with clean UVs and seamless joins, and landscapes and foliage, first by hand and now with PCG and Voxel graphs.</p>
-        <p class="tools">Unreal Engine 5, Blender, Substance Painter, Photoshop, Gaea, Diversion. Also uses third-party assets: Voxel Plugin, MW foliage, Dekogon.</p>
-        <p class="links"><a href="https://store.steampowered.com/app/2885380/Gold_Mining_Simulator_2/">Game on Steam</a> &nbsp;&middot;&nbsp; <a href="https://codehorizon.pl">Code Horizon</a></p>
+        <h3>Capture to real-time</h3>
+        <p>At Pagode Studio I produced photogrammetry assets with RealityCapture and Gaussian Splatting, including cleanup and optimization for real-time use in Unreal Engine.</p>
+        <p class="tools">RealityCapture, Gaussian Splatting, Blender, Unreal Engine, Nanite, Lumen</p>
       </div>
     </article>
   </div>
 </section>
 
-<section id="live" class="wrap">
-  <h2 class="big">Live events</h2>
-  <p style="max-width:34rem;margin:1rem 0 0">At Pagode Studio, from 2022 to 2024, I built Unreal scenes for stages and screens.</p>
-  <figure class="live-img"><img src="assets/img/nicki-screens.jpg" width="1400" height="511" alt="Stage screen content for the Pink Friday 2 World Tour: a dark carnival with clown masks, carousel horses, a ticket booth and the sign Who wanna play with Nicki" loading="lazy">
-    <figcaption>Pink Friday 2 World Tour: the screen scenes I built in Unreal Engine.</figcaption></figure>
-  <div class="vid" data-id="-BXK9QStILM" data-start="52">
-    <button type="button" class="vid-btn"><span class="vid-t">Watch it on stage</span><span class="vid-s">Nicki Minaj, Pink Friday 2 World Tour, Oakland 2024. My screens appear from 0:52. Fan recording by MAD4everliveMUSIC. Plays from YouTube when you press the button.</span></button>
-    <noscript><a href="https://youtu.be/-BXK9QStILM">Open the video on YouTube</a></noscript>
-  </div>
-  <ul class="credits">
-    <li><b>Nicki Minaj, Pink Friday 2 World Tour</b><span>Credited Unreal Engine artist on the tour visuals. <a href="https://www.behance.net/gallery/211401085/Nicki-Minaj-Pink-Friday-2-World-Tour">Project on Behance</a></span></li>
-    <li><b>We Will Rock You, Teatr Roma</b><span>VR simulations of stage scenes: modeling, composition, rendering and Blueprints. <a href="https://www.behance.net/gallery/199120055/We-Will-Rock-You-musical">Project on Behance</a></span></li>
-    <li><b>Dawid Podsiadło, 360 TOUR</b><span>A VR program for simulating and visualizing the 360-degree stage in a virtual world.</span></li>
-    <li><b>MATA TOUR 2022</b><span>Tour project. <a href="https://www.behance.net/gallery/174614275/MATA-TOUR-2022">Project on Behance</a></span></li>
-    <li><b>TVN, Warner Bros. Discovery conference</b><span>Conference project. <a href="https://www.behance.net/gallery/167509111/TVN-Warner-Bros-Discovery-Conference">Project on Behance</a></span></li>
-    <li><b>IHF World Men's Handball Championship 2023</b><span>AR intro. <a href="https://www.behance.net/gallery/174435647/IHF-World-Mens-Handball-Championship-2023-AR-Intro">Project on Behance</a></span></li>
-    <li><b>Esports World Cup 2024, Riyadh</b><span>Interactive Blueprints for a live esports event.</span></li>
-    <li><b>European Games Krakow-Małopolska 2023</b><span>Unreal Engine visuals for the opening ceremony.</span></li>
-  </ul>
-</section>
 
 <section id="experience" class="wrap">
   <h2 class="big">Experience</h2>

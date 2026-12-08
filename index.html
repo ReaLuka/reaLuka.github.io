@@ -98,7 +98,9 @@ h2.big{font-size:clamp(2.2rem,6vw,4.5rem);line-height:.95}
 .live-img{margin:clamp(1.5rem,4vw,3rem) 0 0}
 .live-img img{display:block;width:100%;height:auto}
 .live-img figcaption{margin-top:.6rem;color:var(--graphite);font-size:.9375rem}
-.vid{margin-top:clamp(1rem,2vw,1.5rem);aspect-ratio:16/9;background:var(--ink);position:relative}
+.vids{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(1rem,2vw,1.5rem)}
+@media (min-width:56rem){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vid{aspect-ratio:16/9;background:var(--ink);position:relative}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid-btn{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:clamp(1rem,3vw,2rem);color:var(--paper)}
 .vid-btn:hover .vid-t{background:var(--tape)}
@@ -170,9 +172,15 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
   <p style="max-width:34rem;margin:1rem 0 0">Stage screens, tour visuals, VR simulations and virtual production, in Unreal Engine.</p>
   <figure class="live-img"><img src="assets/img/nicki-screens.jpg" width="1400" height="511" alt="Stage screen content for the Pink Friday 2 World Tour: a dark carnival with clown masks, carousel horses, a ticket booth and the sign Who wanna play with Nicki" loading="lazy">
     <figcaption>Pink Friday 2 World Tour: the screen scenes I created and rendered in Unreal Engine.</figcaption></figure>
-  <div class="vid" data-id="-BXK9QStILM" data-start="52">
+  <div class="vids">
+  <div class="vid" data-id="-BXK9QStILM" data-start="52" data-title="Nicki Minaj, Pink Friday 2 World Tour (YouTube)">
     <button type="button" class="vid-btn"><span class="vid-t">Watch it on stage</span><span class="vid-s">Nicki Minaj, Pink Friday 2 World Tour, Oakland 2024. My screens appear from 0:52. Fan recording by MAD4everliveMUSIC. Plays from YouTube when you press the button.</span></button>
     <noscript><a href="https://youtu.be/-BXK9QStILM">Open the video on YouTube</a></noscript>
+  </div>
+  <div class="vid" data-id="IRfDPx7nyVM" data-start="65" data-title="Mata, Biblioteka Trap, Krakow 2022 (YouTube)">
+    <button type="button" class="vid-btn"><span class="vid-t">Watch the library scene</span><span class="vid-s">MATA TOUR, Krakow, July 2022. My library scene is on the screen from 1:05. Fan recording by Knax_. Plays from YouTube when you press the button.</span></button>
+    <noscript><a href="https://youtu.be/IRfDPx7nyVM?t=65">Open the video on YouTube</a></noscript>
+  </div>
   </div>
   <div class="work">
     <article class="job">
@@ -341,13 +349,14 @@ footer{border-top:1px solid var(--rule);padding:1.2rem 0 2rem;color:var(--graphi
 })();
 
 (function(){
-  var v=document.querySelector('.vid'); if(!v) return;
-  v.querySelector('.vid-btn').addEventListener('click',function(){
-    var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&start='+(v.dataset.start||0)+'&rel=0';
-    f.title='Nicki Minaj, Pink Friday 2 World Tour (YouTube)';
-    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
-    v.textContent=''; v.appendChild(f);
+  document.querySelectorAll('.vid').forEach(function(v){
+    v.querySelector('.vid-btn').addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&start='+(v.dataset.start||0)+'&rel=0';
+      f.title=v.dataset.title||'Video (YouTube)';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+      v.textContent=''; v.appendChild(f);
+    });
   });
 })();
 </script>

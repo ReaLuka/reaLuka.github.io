@@ -121,9 +121,10 @@ a.tr:hover,a.tr:focus-visible{background:var(--night);color:var(--on-night);bord
 .clip{aspect-ratio:16/9;background:#050a18}
 .clip video{display:block;width:100%;height:100%;object-fit:contain}
 .job .pair .shot{grid-column:auto;margin:0;min-width:0}
-@media (min-width:56rem){.job .stack>.vid,.job .stack>.clip,.job .stack>.pair,.job .stack>.shot{grid-column:auto}}
+@media (min-width:56rem){.job .stack>.vid,.job .stack>.clip,.job .stack>.pair,.job .stack>.shot{grid-column:auto};.job .stack~.txt{position:sticky;top:1.5rem;align-self:start}}
 .pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .pair .shot img{aspect-ratio:16/9;object-fit:cover}
+.shot .clip{width:100%}
 .shot figcaption{margin-top:.5rem;color:var(--ink2);font-size:.875rem}
 .ph{position:relative;aspect-ratio:16/10;background:#dde5f2;overflow:hidden;margin:0}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
@@ -299,8 +300,18 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         <p class="note">Courtyard model supplied; scene assets from the marketplace.</p>
       </div>
     </article>
-    <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+    <article class="job" id="space-station">
+      <div class="stack">
+        <div class="clip"><video controls preload="none" playsinline poster="assets/img/space-station-virtual-production-poster.jpg" aria-label="Space Station virtual production preview: a test character in the finished scene while the lighting changes"><source src="assets/video/space-station-virtual-production.mp4" type="video/mp4"></video></div>
+        <div class="pair">
+          <figure class="shot"><div class="clip"><video controls preload="none" playsinline poster="assets/img/space-station-decals-poster.jpg" aria-label="Placing decals in the Unreal Engine editor"><source src="assets/video/space-station-decals.mp4" type="video/mp4"></video></div><figcaption>Decals moved around the floor in the editor.</figcaption></figure>
+          <figure class="shot"><div class="clip"><video controls preload="none" playsinline poster="assets/img/space-station-planet-material-poster.jpg" aria-label="Planet material and lighting being adjusted in the Unreal Engine editor"><source src="assets/video/space-station-planet-material.mp4" type="video/mp4"></video></div><figcaption>The planet material and lighting, adjusted live.</figcaption></figure>
+        </div>
+        <figure class="shot"><img src="assets/img/space-station-blockout.jpg" width="1600" height="595" loading="lazy" alt="Space Station blockout with red edge lighting, in the Unreal Engine viewport"><figcaption>Blockout.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/space-station-lighting-pass.jpg" width="1600" height="651" loading="lazy" alt="Space Station with props, a docked ship and a moon outside the windows"><figcaption>Props, a docked ship and the view outside.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/space-station-final.jpg" width="1600" height="651" loading="lazy" alt="Space Station final scene with Earth outside the window"><figcaption>Final lighting, with the Earth outside.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/space-station-reference-board.jpg" width="1800" height="1136" loading="lazy" alt="Reference board of film stills and sci-fi corridor concept art"><figcaption>Reference board I assembled, made of film stills and concept art.</figcaption></figure>
+      </div>
       <div class="txt">
         <h3>Space Station</h3>
         <p class="lead">A space scene designed for real-time filming, from concept art to blockout to the final preview in the engine.</p>

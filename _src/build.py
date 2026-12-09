@@ -89,7 +89,7 @@ pf_body = f'''
         <h3>Nicki Minaj, Pink Friday 2 World Tour</h3>
         <p class="meta">Pagode Studio, 2024</p>
         <p class="lead">Scenes for the stage screens of the Pink Friday 2 World Tour. I created and rendered them in Unreal Engine and previewed them in a VR program I built.</p>
-        <p>I am credited as Unreal Engine artist at Pagode Studio. The videos below the stills show the screens on stage, from fan recordings.</p>
+        <p>My role was Unreal Engine artist at Pagode Studio. The videos below the stills show the screens on stage, from fan recordings.</p>
         <ul class="chips"><li>Unreal Engine</li><li>VR previews</li></ul>
         <p class="links"><a href="https://www.behance.net/gallery/211401085/Nicki-Minaj-Pink-Friday-2-World-Tour">Project on Behance</a></p>
       </div>

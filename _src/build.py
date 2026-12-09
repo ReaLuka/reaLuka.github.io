@@ -155,8 +155,8 @@ hero2 = hero.replace(
     '<nav class="nav" aria-label="Page"><a href="#live-xr">Live and XR</a><a href="#games">Games</a><a href="#scanning">Scanning</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>',
     '<nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#credits">Credits and tools</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>')
 assert hero2 != hero
-hero2 = hero2.replace('<a href="#red-forest">See how it was made</a>', '<a href="work/red-forest.html">See how it was made</a>')
-assert "work/red-forest.html" in hero2
+hero2 = hero2.replace('<a href="#gloomy">See how it was made</a>', '<a href="work/gloomy-land.html">See how it was made</a>')
+assert "work/gloomy-land.html" in hero2
 hero2 = nodl(hero2)
 
 # link credits to project pages
@@ -196,8 +196,8 @@ work = f'''<section id="work" class="wrap" aria-labelledby="work-h">
 
 fbar = '<div class="fbar" id="fbar" role="status" aria-live="polite" hidden><span id="fcount"></span><button type="button" id="fclear">Clear</button></div>\n'
 home_desc = "Unreal Engine environment and technical artist in Krakow. Stage and virtual-production scenes, game environments, PCG, photogrammetry and Gaussian Splatting for real-time."
-home = (head("Pavlo Lukianchuk | Unreal Engine environment and technical artist", home_desc, "", "red-forest-hero-poster.jpg", 0)
-        .replace('<link rel="preload" href="assets/fonts', '<link rel="preload" href="assets/img/red-forest-hero-poster.jpg" as="image">\n<link rel="preload" href="assets/fonts', 1)
+home = (head("Pavlo Lukianchuk | Unreal Engine environment and technical artist", home_desc, "", "gloomy-land-hero-poster.jpg", 0)
+        .replace('<link rel="preload" href="assets/fonts', '<link rel="preload" href="assets/img/gloomy-land-hero-poster.jpg" as="image">\n<link rel="preload" href="assets/fonts', 1)
         + "\n" + hero2 + "\n\n<main>\n" + work + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + fbar + tail(0))
 open(OUT + "/index.html", "w", encoding="utf-8").write(home)
 

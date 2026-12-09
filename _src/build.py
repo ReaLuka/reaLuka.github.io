@@ -17,7 +17,7 @@ P = [
       line="Forests, locations and props for a first-person game", cover="gms2", src="Gold Mining Simulator 2"),
  dict(slug="gloomy-land", title="Gloomy Land", track="games", ctx="Pagode Studio side project",
       line="A cinematic swamp, from prototype to final lighting", cover="gloomy-land", src="gloomy"),
- dict(slug="red-forest", title="Red Forest", track="live", ctx="",
+ dict(slug="red-forest", title="Red Forest", track="games", ctx="",
       line="A cinematic with a PCG forest and a ship crash", cover="red-forest", src="red-forest"),
  dict(slug="we-will-rock-you", title="We Will Rock You, Teatr Roma", track="live", ctx="Pagode Studio",
       line="Stage scenes for a musical in Warsaw", cover="wwry", src="We Will Rock You, Teatr Roma"),

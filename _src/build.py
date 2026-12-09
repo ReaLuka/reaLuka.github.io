@@ -4,6 +4,8 @@ ROOT = "/home/claude"
 OUT = ROOT + "/realuka.github.io"
 SRC = open(ROOT + "/site_src.html", encoding="utf-8").read()
 SITE = "https://realuka.github.io"
+import time
+VER = str(int(time.time()))
 
 # ---------- project catalogue (order = grid order) ----------
 TRACKS = {"live": "Live and XR", "games": "Games", "scan": "Scanning"}
@@ -123,14 +125,14 @@ def head(title, desc, canon, og_img, depth):
 <meta property="og:type" content="website">
 <link rel="canonical" href="{SITE}/{canon}">
 <link rel="preload" href="{pre}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}assets/site.css">
+<link rel="stylesheet" href="{pre}assets/site.css?v={VER}">
 </head>
 <body>
 '''
 
 def tail(depth, extra=""):
     pre = "../" if depth else ""
-    return f'''{extra}<script src="{pre}assets/site.js" defer></script>
+    return f'''{extra}<script src="{pre}assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 '''

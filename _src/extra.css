@@ -87,3 +87,6 @@ body.lb-open{overflow:hidden}
   .card-b{padding:.65rem .7rem .8rem}
   .card-k{font-size:.75rem}
 }
+
+.vid-th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .vid-btn{background:linear-gradient(to top,rgba(5,10,24,.88),rgba(5,10,24,.1) 65%)}

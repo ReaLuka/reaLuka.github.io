@@ -63,6 +63,12 @@ def nodl(h):
     h = re.sub(r'<video(?![^>]*controls)([^>]*)>', r'<video disablepictureinpicture\1>', h)
     return h
 
+def addth(h):
+    def f(m):
+        i=m.group(1)
+        return m.group(0)+f'<img class="vid-th" src="https://i.ytimg.com/vi/{i}/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')">'
+    return re.sub(r'<div class="vid" data-id="([^"]+)"[^>]*>',f,h)
+
 def up(h):
     return re.sub(r'(src|poster|href)="assets/', r'\1="../assets/', h)
 
@@ -234,7 +240,7 @@ for i, p in enumerate(P):
     else:
         body = p["body"]
         body = re.sub(r'<h3>(.*?)</h3>', r'<h1>\1</h1>', body, count=1, flags=re.S)
-        body = up(nodl(body))
+        body = addth(up(nodl(body)))
         lead = re.search(r'class="lead">(.*?)</p>', body, re.S)
         desc = strip_tags(lead.group(1)) if lead else p["line"]
         article = f'<article class="job" id="{p["slug"]}">{body}</article>'

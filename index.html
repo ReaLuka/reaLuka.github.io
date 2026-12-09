@@ -460,7 +460,7 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         <h3>Mission: Ares</h3>
         <p class="meta">Personal project, university course</p>
         <p class="lead">A Mars exploration simulation. You drive a research rover across the surface, reach research points and drill for samples.</p>
-        <p>I made it alone. I edited an official NASA rover model, rigged it by hand in Blender, and set it up in Unreal Engine with Chaos Vehicles for wheels, suspension and driving, with the engine sound following the speed. Checkpoints, drilling with a progress bar, the sample counter and level progression are built in Blueprints.</p>
+        <p>I made it alone. I edited an official NASA rover model, rigged it by hand in Blender, and set it up in Unreal Engine with Chaos Vehicles for wheels, suspension and driving, with the engine sound following the speed. Checkpoints, drilling with a progress bar, the sample counter and level progression are built in Blueprints. A simple damage prototype lets a wheel fail after an impact and changes how the rover drives.</p>
         <p>The HUD has a compass, speedometer and sample counter, and the menus cover level selection and settings, all made with Widgets. A light pixelation effect imitates a rover camera feed, and dynamic materials and Niagara effects handle the dust.</p>
         <ul class="chips"><li>Unreal Engine</li><li>Chaos Vehicles</li><li>Blueprints</li><li>Blender</li><li>UI</li><li>Niagara</li><li>Materials</li><li>HLSL</li></ul>
         <p class="note">The environment is assembled from existing assets; the rover starts from an official NASA model.</p>
@@ -496,16 +496,29 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
 
 <section id="scanning" class="wrap">
   <h2 class="big">Scanning and capture</h2>
-  <p class="sec-lede">Photogrammetry and Gaussian Splatting turned into assets that run in real time.</p>
+  <p class="sec-lede">At Pagode Studio I worked with photogrammetry in RealityCapture and with Gaussian Splatting. This personal project shows the full pipeline, from phone photos to a real-time asset.</p>
   <div class="work">
-    <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+    <article class="job" id="chest">
+      <div class="stack">
+        <figure class="shot"><img src="assets/img/japanese-chest-render.jpg" width="1800" height="1012" loading="lazy" alt="A Japanese wooden chest with a painted lid, lit by warm light in Unreal Engine"><figcaption>The finished chest in Unreal Engine.</figcaption></figure>
+        <div class="pair">
+          <figure class="shot"><img src="assets/img/japanese-chest-wireframe.jpg" width="1800" height="1012" loading="lazy" alt="The chest in Unreal Engine with the low-poly wireframe overlaid"><figcaption>The optimized low-poly mesh, shown as a wireframe.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/japanese-chest-clay-scan.jpg" width="1800" height="1012" loading="lazy" alt="A grey clay render of the chest showing the fine scanned detail"><figcaption>The scan detail, shown as a clay render.</figcaption></figure>
+        </div>
+        <div class="pair">
+          <figure class="shot"><img src="assets/img/japanese-chest-capture-setup.jpg" width="1400" height="1050" loading="lazy" alt="The chest on a table covered with a blue towel, ready to be photographed"><figcaption>The capture setup: a towel gives a clean, uniform background.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/japanese-chest-darktable.jpg" width="1800" height="1012" loading="lazy" alt="Darktable showing a photo of the chest and a filmstrip of the dataset"><figcaption>Balancing exposure and color across the dataset in Darktable.</figcaption></figure>
+        </div>
+        <figure class="shot"><img src="assets/img/japanese-chest-realitycapture.jpg" width="1800" height="1012" loading="lazy" alt="RealityCapture with the aligned cameras around the chest and the photo list"><figcaption>Aligned cameras around the chest in RealityCapture.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/japanese-chest-blender-retopology.jpg" width="1800" height="1012" loading="lazy" alt="Blender showing the dense raw scan mesh next to the retopologized chest"><figcaption>The raw scan mesh next to the retopologized mesh in Blender.</figcaption></figure>
+      </div>
       <div class="txt">
-        <h3>Capture to real-time</h3>
-        <p class="meta">Pagode Studio</p>
-        <p class="lead">Photogrammetry assets made with RealityCapture and Gaussian Splatting.</p>
-        <p>Cleanup and optimization for real-time use in Unreal Engine.</p>
-        <ul class="chips"><li>RealityCapture</li><li>Gaussian Splatting</li><li>Blender</li><li>Unreal Engine</li><li>Nanite</li><li>Lumen</li></ul>
+        <h3>Japanese chest, photogrammetry</h3>
+        <p class="meta">Personal project</p>
+        <p class="lead">A game-ready asset made with a full photogrammetry pipeline, from capture to real time. The aim was to keep all the detail of a traditional Japanese chest while making it light enough for a real-time scene.</p>
+        <p>I shot the dataset on a phone from top, eye-level and low angles, then balanced exposure and color across all photos in Darktable so the reconstruction stays reliable.</p>
+        <p>In RealityCapture I built a high-poly mesh and cleaned the scanning artifacts. I retopologized it by hand in Blender, with more geometry around the silhouette, then brought it back into RealityCapture to reproject the diffuse and normal maps from the raw scan. A final pass in Blender fixed shading and small surface errors.</p>
+        <ul class="chips"><li>RealityCapture</li><li>Blender</li><li>Darktable</li><li>Unreal Engine</li></ul>
       </div>
     </article>
   </div>

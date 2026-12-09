@@ -125,6 +125,7 @@ a.tr:hover,a.tr:focus-visible{background:var(--night);color:var(--on-night);bord
 .pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .pair .shot img{aspect-ratio:16/9;object-fit:cover}
 .shot .clip{width:100%}
+.clip.pano{aspect-ratio:1280/380}
 .shot figcaption{margin-top:.5rem;color:var(--ink2);font-size:.875rem}
 .ph{position:relative;aspect-ratio:16/10;background:#dde5f2;overflow:hidden;margin:0}
 .ph svg{position:absolute;inset:0;width:100%;height:100%}
@@ -272,14 +273,14 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
     <button type="button" class="vid-btn"><span class="vid-t">Watch it on stage</span><span class="vid-s">Nicki Minaj, Pink Friday 2 World Tour, Oakland 2024. My screens appear from 0:52. Fan recording by MAD4everliveMUSIC. Plays from YouTube when you press the button.</span></button>
     <noscript><a href="https://youtu.be/-BXK9QStILM">Open the video on YouTube</a></noscript>
   </div>
-  <div class="vid" data-id="IRfDPx7nyVM" data-start="65" data-title="Mata, Biblioteka Trap, Krakow 2022 (YouTube)">
-    <button type="button" class="vid-btn"><span class="vid-t">Watch the library scene</span><span class="vid-s">MATA TOUR, Krakow, July 2022. My library scene is on the screen from 1:05. Fan recording by Knax_. Plays from YouTube when you press the button.</span></button>
-    <noscript><a href="https://youtu.be/IRfDPx7nyVM?t=65">Open the video on YouTube</a></noscript>
+  <div class="vid" data-id="-So7nx3FJ9k" data-title="Nicki Minaj, Pink Friday 2 World Tour, full segment (YouTube)">
+    <button type="button" class="vid-btn"><span class="vid-t">Watch the full segment</span><span class="vid-s">Nicki Minaj, Pink Friday 2 World Tour. The whole fragment on screen is my work. Plays from YouTube when you press the button.</span></button>
+    <noscript><a href="https://youtu.be/-So7nx3FJ9k">Open the video on YouTube</a></noscript>
   </div>
   </div>
   <div class="work">
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <figure class="shot"><img src="assets/img/wwry-teatr-roma-screens.jpg" width="1600" height="900" loading="lazy" alt="The stage at Teatr Roma with the We Will Rock You logo on the screens, seen from the audience"><figcaption>The stage screens at Teatr Roma in Warsaw before the show.</figcaption></figure>
       <div class="txt">
         <h3>We Will Rock You, Teatr Roma</h3>
         <p class="meta">Pagode Studio</p>
@@ -290,7 +291,10 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
       </div>
     </article>
     <article class="job">
-      <div class="ph" role="img" aria-label="Image placeholder"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L160 100M160 0L0 100" stroke="#b4c0d6" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/></svg><span>Image placeholder</span></div>
+      <div class="stack">
+        <div class="clip"><video controls preload="none" playsinline poster="assets/img/stanczyk-wawel-courtyard-render-poster.jpg" aria-label="A render of the Wawel Castle courtyard scene with scaffolding and stand-in characters"><source src="assets/video/stanczyk-wawel-courtyard-render.mp4" type="video/mp4"></video></div>
+        <figure class="shot"><img src="assets/img/stanczyk-on-set.jpg" width="1600" height="1200" loading="lazy" alt="On the film set, with the Wawel courtyard scene on the backdrop behind the actors"><figcaption>On set during filming, with the courtyard scene behind the actors.</figcaption></figure>
+      </div>
       <div class="txt">
         <h3>Stańczyk</h3>
         <p class="meta">Pagode Studio</p>
@@ -307,7 +311,7 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
           <figure class="shot"><div class="clip"><video controls preload="none" playsinline poster="assets/img/space-station-decals-poster.jpg" aria-label="Placing decals in the Unreal Engine editor"><source src="assets/video/space-station-decals.mp4" type="video/mp4"></video></div><figcaption>Decals moved around the floor in the editor.</figcaption></figure>
           <figure class="shot"><div class="clip"><video controls preload="none" playsinline poster="assets/img/space-station-planet-material-poster.jpg" aria-label="Planet material and lighting being adjusted in the Unreal Engine editor"><source src="assets/video/space-station-planet-material.mp4" type="video/mp4"></video></div><figcaption>The planet material and lighting, adjusted live.</figcaption></figure>
         </div>
-        <figure class="shot"><img src="assets/img/space-station-blockout.jpg" width="1600" height="595" loading="lazy" alt="Space Station blockout with red edge lighting, in the Unreal Engine viewport"><figcaption>Blockout.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/space-station-blockout.jpg" width="1600" height="595" loading="lazy" alt="Space Station blockout with red edge lighting, in the Unreal Engine viewport"><figcaption>Blockout, in greyscale.</figcaption></figure>
         <figure class="shot"><img src="assets/img/space-station-lighting-pass.jpg" width="1600" height="651" loading="lazy" alt="Space Station with props, a docked ship and a moon outside the windows"><figcaption>Props, a docked ship and the view outside.</figcaption></figure>
         <figure class="shot"><img src="assets/img/space-station-final.jpg" width="1600" height="651" loading="lazy" alt="Space Station final scene with Earth outside the window"><figcaption>Final lighting, with the Earth outside.</figcaption></figure>
         <figure class="shot"><img src="assets/img/space-station-planet-layers.jpg" width="2000" height="517" loading="lazy" alt="The planet shown in separate layers: surface, atmosphere and clouds"><figcaption>The planet built in layers: surface, atmosphere and clouds.</figcaption></figure>
@@ -345,6 +349,15 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
     </article>
     <article class="job">
       <div class="stack">
+        <figure class="shot"><div class="clip pano"><video data-loop muted loop playsinline preload="metadata" poster="assets/img/kurozweki-seasons-spring-poster.jpg" aria-label="The seasons backdrop, spring"><source src="assets/video/kurozweki-seasons-spring.mp4" type="video/mp4"></video></div><figcaption>Spring.</figcaption></figure>
+        <figure class="shot"><div class="clip pano"><video data-loop muted loop playsinline preload="metadata" poster="assets/img/kurozweki-seasons-summer-poster.jpg" aria-label="The seasons backdrop, summer"><source src="assets/video/kurozweki-seasons-summer.mp4" type="video/mp4"></video></div><figcaption>Summer.</figcaption></figure>
+        <figure class="shot"><div class="clip pano"><video data-loop muted loop playsinline preload="metadata" poster="assets/img/kurozweki-seasons-autumn-poster.jpg" aria-label="The seasons backdrop, autumn"><source src="assets/video/kurozweki-seasons-autumn.mp4" type="video/mp4"></video></div><figcaption>Autumn.</figcaption></figure>
+        <figure class="shot"><div class="clip pano"><video data-loop muted loop playsinline preload="metadata" poster="assets/img/kurozweki-seasons-winter-poster.jpg" aria-label="The seasons backdrop, winter at night"><source src="assets/video/kurozweki-seasons-winter.mp4" type="video/mp4"></video></div><figcaption>Winter at night.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/kurozweki-stand-preview.jpg" width="1200" height="675" loading="lazy" alt="Preview of the stand: a white model of the museum in front of the autumn backdrop"><figcaption>Stand preview: the museum model in front of the backdrop.</figcaption></figure>
+        <div class="pair">
+          <figure class="shot"><img src="assets/img/kurozweki-book-modeling.jpg" width="600" height="422" loading="lazy" alt="Book corner and clasp ornaments modeled in Blender beside a photo of the real book" style="aspect-ratio:4/3"><figcaption>Metal ornaments modeled in Blender, next to the real book.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/kurozweki-book-shaders.jpg" width="600" height="338" loading="lazy" alt="The finished book model with a worn leather cover and metal corners" style="aspect-ratio:4/3"><figcaption>The finished book with baked procedural shaders.</figcaption></figure>
+        </div>
         <div class="vid" data-id="bMH0yAfr1jI" data-start="239" data-title="Muzeum Czterech Rodzin w Palacu w Kurozwekach (YouTube)">
           <button type="button" class="vid-btn"><span class="vid-t">Watch the installation</span><span class="vid-s">The installation appears from 3:59. Video by AVIntegracje. Plays from YouTube when you press the button.</span></button>
           <noscript><a href="https://youtu.be/bMH0yAfr1jI?t=239">Open the video on YouTube</a></noscript>

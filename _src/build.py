@@ -4,6 +4,8 @@ ROOT = "/home/claude"
 OUT = ROOT + "/realuka.github.io"
 SRC = open(ROOT + "/site_src.html", encoding="utf-8").read()
 SITE = "https://realuka.github.io"
+CV_PATH = "assets/Pavlo-Lukianchuk-CV.pdf"
+HAS_CV = os.path.exists(OUT + "/" + CV_PATH)
 import time
 VER = str(int(time.time()))
 
@@ -157,6 +159,8 @@ hero2 = hero.replace(
     '<nav class="nav" aria-label="Page"><a href="#live-xr">Live and XR</a><a href="#games">Games</a><a href="#scanning">Scanning</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>',
     '<nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#credits">Credits and tools</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>')
 assert hero2 != hero
+if HAS_CV:
+    hero2 = hero2.replace('<a href="#contact">Contact</a>', '<a href="#contact">Contact</a><a href="' + CV_PATH + '" download>CV</a>')
 hero2 = hero2.replace('<a href="#gloomy">See how it was made</a>', '<a href="work/gloomy-land.html">See how it was made</a>')
 assert "work/gloomy-land.html" in hero2
 hero2 = nodl(hero2)
@@ -201,6 +205,8 @@ home_desc = "Unreal Engine environment and technical artist in Krakow. Stage and
 home = (head("Pavlo Lukianchuk | Unreal Engine environment and technical artist", home_desc, "", "gloomy-land-hero-poster.jpg", 0)
         .replace('<link rel="preload" href="assets/fonts', '<link rel="preload" href="assets/img/gloomy-land-hero-poster.jpg" as="image">\n<link rel="preload" href="assets/fonts', 1)
         + "\n" + hero2 + "\n\n<main>\n" + work + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + fbar + tail(0))
+if HAS_CV:
+    home = home.replace("CV on request.", 'CV: <a href="' + CV_PATH + '" download>download PDF</a>.')
 open(OUT + "/index.html", "w", encoding="utf-8").write(home)
 
 # ---------- project pages ----------
@@ -211,8 +217,11 @@ def pbar():
 '''
 
 def subfooter():
-    return '''<div class="close sub"><footer><div class="wrap"><span>&copy; Pavlo Lukianchuk</span><a href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a><a href="https://www.linkedin.com/in/realuka">LinkedIn</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></div></footer></div>
-'''
+    cv = ('<a href="../' + CV_PATH + '" download>CV</a>') if HAS_CV else ''
+    return ('<div class="close sub"><footer><div class="wrap"><span>&copy; Pavlo Lukianchuk</span>'
+            '<a href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a>'
+            '<a href="https://www.linkedin.com/in/realuka">LinkedIn</a>'
+            '<a href="https://www.behance.net/pasha_lukalex">Behance</a>' + cv + '</div></footer></div>\n')
 
 def pn(i):
     prev = P[(i - 1) % len(P)]; nxt = P[(i + 1) % len(P)]

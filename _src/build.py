@@ -143,15 +143,22 @@ def strip_tags(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
 
 # ---------- scans for the home viewer (order = list order) ----------
-# file: GLB in assets/models; rot: optional turn around the vertical axis, degrees; thumb: still preview in assets/img; meta: short facts shown in the viewport, split by "|"
+# file: GLB in assets/models; poster: still shown before the 3D loads; rot: optional turn around the vertical axis, degrees; thumb: still preview in assets/img; meta: short facts shown in the viewport, split by "|"
 MODELS = [
- dict(title="Japanese chest", file="japanese-chest.glb", thumb="cover-japanese-chest.jpg",
+ dict(title="Japanese chest", file="japanese-chest.glb", thumb="cover-japanese-chest.jpg", poster="japanese-chest-render.jpg",
       meta="Personal project|RealityCapture, Blender, Substance Painter", href="work/japanese-chest.html", rot=180),
 ]
 LIVE = [m for m in MODELS if os.path.exists(OUT + "/assets/models/" + m["file"])]
 HAVE_MODELS = bool(LIVE)
 MODELS = LIVE or MODELS  # no GLB yet: show the list with a still image instead of the 3D view
 THREE_V = "0.187.0"
+import hashlib
+def mver(m):
+    p = OUT + "/assets/models/" + m["file"]
+    return hashlib.sha1(open(p, "rb").read()).hexdigest()[:10] if os.path.exists(p) else "0"
+def msize(m):
+    p = OUT + "/assets/models/" + m["file"]
+    return os.path.getsize(p) if os.path.exists(p) else 0
 CDN = f"https://cdn.jsdelivr.net/npm/three@{THREE_V}"
 
 # ---------- home ----------
@@ -169,7 +176,7 @@ def card(p, pre=""):
 
 cv_link = f'<a href="{CV_PATH}" download>CV</a>' if HAS_CV else ''
 items = "\n      ".join(
-    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}" data-rot="{m.get("rot", 0)}">'
+    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}?v={mver(m)}" data-size="{msize(m)}" data-poster="assets/img/{m.get("poster", m["thumb"])}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}" data-rot="{m.get("rot", 0)}">'
     f'<img src="assets/img/{m["thumb"]}" alt="" loading="lazy" width="300" height="300"><b>{html.escape(m["title"])}</b></button></li>'
     for i, m in enumerate(MODELS))
 modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("metal", "Metallic"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]
@@ -183,7 +190,7 @@ hero2 = f'''<header class="hero scan-hero">
   </div>
   <p class="lede"><strong>Photogrammetry and real-time 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
 
-  <section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv" aria-label="Photogrammetry viewer" data-draco="{CDN}/examples/jsm/libs/draco/gltf/">
+  <section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv" aria-label="Photogrammetry viewer" data-draco="{CDN}/examples/jsm/libs/draco/gltf/" data-ver="{VER}">
     <div class="sv-list" id="scans">
       <p class="sv-k">Scans <span>{len(MODELS)}</span></p>
       <ol>
@@ -192,7 +199,9 @@ hero2 = f'''<header class="hero scan-hero">
       <p class="sv-help">Drag to orbit. Scroll or pinch to zoom. <b>Shift + drag</b> moves the light. Keys <b>1 to 8</b> switch the view.</p>
     </div>
     <div class="sv-stage">
-      <canvas aria-label="Interactive 3D preview of the selected scan"></canvas>{"" if HAVE_MODELS else chr(10) + '      <img class="sv-poster" src="assets/img/japanese-chest-render.jpg" alt="Japanese chest, a photogrammetry scan rendered in real time"><p class="sv-soon">Interactive 3D preview coming soon. <a href="work/japanese-chest.html">See how this scan was made</a></p>'}
+      <canvas aria-label="Interactive 3D preview of the selected scan"></canvas>
+      <img class="sv-poster" src="assets/img/{MODELS[0].get("poster", MODELS[0]["thumb"])}" alt="{html.escape(MODELS[0]["title"])}, still preview">
+      {'<button type="button" class="sv-go">Load 3D preview <span></span></button>' if HAVE_MODELS else '<p class="sv-soon">Interactive 3D preview coming soon. <a href="work/japanese-chest.html">See how this scan was made</a></p>'}
       <div class="sv-modes" role="toolbar" aria-label="View mode">{mode_btns}</div>
       <div class="sv-tools">
         <label class="sv-light"><span>Light</span><input type="range" id="sv-light" min="0" max="359" value="46"></label>
@@ -327,4 +336,5 @@ css = "\n".join(open(ROOT + f"/{n}.css", encoding="utf-8").read() for n in ("bas
 open(OUT + "/assets/site.css", "w", encoding="utf-8").write(css)
 shutil.copy(ROOT + "/site.js", OUT + "/assets/site.js")
 shutil.copy(ROOT + "/viewer.js", OUT + "/assets/viewer.js")
+shutil.copy(ROOT + "/viewer-core.js", OUT + "/assets/viewer-core.js")
 print("built", len(P), "projects; home bytes", len(home))

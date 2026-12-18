@@ -63,7 +63,15 @@ export function start(root) {
       ? 'uniform sampler2D map; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(map, vUv).rgb, 1.0); }'
       : 'uniform sampler2D map; uniform vec4 mask; varying vec2 vUv; void main(){ float c = dot(texture2D(map, vUv), mask); gl_FragColor = vec4(vec3(c), 1.0); }',
   });
-  const clay = new THREE.MeshStandardMaterial({ color: 0xb9b4ab, roughness: 0.75, metalness: 0 });
+  // clay look: one color and roughness for every scan, with each scan's own normal map
+  const CLAY = { color: '#b9b4ab', rough: 0.75 };
+  const clayMats = [];
+  const makeClay = (src) => {
+    const m = new THREE.MeshStandardMaterial({ color: CLAY.color, roughness: CLAY.rough, metalness: 0 });
+    if (src.normalMap) { m.normalMap = src.normalMap; m.normalScale.copy(src.normalScale); }
+    clayMats.push(m);
+    return m;
+  };
   const wireBase = new THREE.MeshBasicMaterial({ color: 0x0b1733, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const wireLine = new THREE.MeshBasicMaterial({ color: 0xff5b3a, wireframe: true, transparent: true, opacity: 0.55 });
   const meshNormals = new THREE.MeshNormalMaterial();
@@ -180,7 +188,7 @@ export function start(root) {
         const t = src[k];
         if (t && t.image && !texSeen.has(t)) { texSeen.add(t); texMax = Math.max(texMax, t.image.width || 0); }
       }
-      const mats = { lit: src, clay, wire: wireBase };
+      const mats = { lit: src, clay: makeClay(src), wire: wireBase };
       if (src.map) { mats.albedo = new THREE.MeshBasicMaterial({ map: src.map, color: src.color }); avail.albedo = true; }
       mats.normal = src.normalMap ? chanMat(src.normalMap, null, true) : meshNormals;
       if (src.roughnessMap) { mats.rough = chanMat(src.roughnessMap, new THREE.Vector4(0, 1, 0, 0)); avail.rough = true; }
@@ -311,6 +319,24 @@ export function start(root) {
     renderer.forceContextLoss();
   });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
+  // ?tune in the address: show a temporary clay color and roughness picker
+  if (/[?&]tune\b/.test(location.search)) {
+    const box = document.createElement('div');
+    box.className = 'sv-tune';
+    box.innerHTML = '<label>Clay <input type="color"></label><label>Rough <input type="range" min="0" max="1" step="0.01"></label><output></output>';
+    const [col, rg] = box.querySelectorAll('input');
+    const out = box.querySelector('output');
+    col.value = CLAY.color; rg.value = CLAY.rough;
+    const upd = () => {
+      clayMats.forEach((m) => { m.color.set(col.value); m.roughness = +rg.value; });
+      out.textContent = `${col.value} / ${(+rg.value).toFixed(2)}`;
+      if (mode !== 'clay') applyMode('clay'); else request();
+    };
+    col.addEventListener('input', upd); rg.addEventListener('input', upd);
+    out.textContent = `${col.value} / ${(+rg.value).toFixed(2)}`;
+    stage.appendChild(box);
+  }
 
   root.classList.add('sv-ready');
   return { select };

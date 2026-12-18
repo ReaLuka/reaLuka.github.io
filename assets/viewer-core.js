@@ -20,7 +20,6 @@ export function start(root) {
   const statsEl = root.querySelector('.sv-stats');
   const linkEl = root.querySelector('.sv-link');
   const dlEl = root.querySelector('.sv-dl');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- renderer and scene ----------
   let renderer;
@@ -46,10 +45,6 @@ export function start(root) {
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.autoRotate = !reduce;
-  controls.autoRotateSpeed = 0.6;
-  // spin only briefly so the page goes idle
-  setTimeout(() => { controls.autoRotate = false; request(); }, 8000);
 
   const sun = new THREE.DirectionalLight(0xffffff, 2.6);
   scene.add(sun, sun.target);
@@ -92,7 +87,7 @@ export function start(root) {
   function frame() {
     raf = 0;
     const moving = controls.update();
-    if (needs || moving || controls.autoRotate) {
+    if (needs || moving) {
       const t0 = performance.now();
       renderer.render(scene, camera);
       needs = false;
@@ -100,10 +95,9 @@ export function start(root) {
       lastT = t0;
       if (slowFrames > 20 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); }
     } else lastT = 0;
-    if (visible && (moving || controls.autoRotate)) raf = requestAnimationFrame(frame);
+    if (visible && moving) raf = requestAnimationFrame(frame);
   }
   controls.addEventListener('change', request);
-  controls.addEventListener('start', () => { controls.autoRotate = false; });
 
   function resize() {
     const r = stage.getBoundingClientRect();
@@ -139,7 +133,6 @@ export function start(root) {
     e.preventDefault(); e.stopImmediatePropagation();
     lightDrag = { x: e.clientX, y: e.clientY, a: azim, el: elev };
     canvas.setPointerCapture(e.pointerId);
-    controls.autoRotate = false;
   }, { capture: true });
   canvas.addEventListener('pointermove', (e) => {
     if (!lightDrag) return;

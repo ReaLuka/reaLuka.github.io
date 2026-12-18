@@ -237,11 +237,6 @@ links = {
  "We Will Rock You, Teatr Roma": "work/we-will-rock-you.html",
  "Stańczyk, feature film": "work/stanczyk.html",
  "Gold Mining Simulator 2": "work/gold-mining-simulator-2.html",
- "Dawid Podsiadło, 360 TOUR": "work/more-live-work.html#podsiadlo",
- "MATA TOUR 2022": "work/more-live-work.html#mata",
- "TVN and Warner Bros. Discovery": "work/more-live-work.html#tvn-wbd",
- "Esports World Cup 2024": "work/more-live-work.html#ewc",
- "European Games 2023": "work/more-live-work.html#european-games",
 }
 for k, v in links.items():
     glance2 = glance2.replace(f"<li><b>{k}</b>", f'<li><b><a href="{v}">{k}</a></b>')

@@ -29,16 +29,16 @@ export function start(root) {
     root.classList.add('sv-nogl');
     return null;
   }
-  // resolution: start at most 1.5x, drop to 1x if frames get slow
-  let dpr = Math.min(devicePixelRatio, 1.5);
-  renderer.setPixelRatio(dpr);
+  // resolution: at most 1.5x and a fixed pixel budget (keeps full screen light); halved budget if frames get slow
+  const MAX_PIXELS = 2.2e6;
+  let budget = MAX_PIXELS, dpr = 1;
   renderer.toneMapping = THREE.AgXToneMapping;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   // lighting defaults: key from the side, soft fill from the environment, cool rim from behind
-  const LIGHT = { key: 3.2, fill: 0.3, rim: 1.4 };
+  const LIGHT = { key: 2.25, fill: 0.1, rim: 1.65 };
   scene.environmentIntensity = LIGHT.fill;
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
@@ -97,7 +97,7 @@ export function start(root) {
       needs = false;
       slowFrames = (performance.now() - t0 > 20 || (lastT && t0 - lastT > 40)) ? slowFrames + 1 : Math.max(0, slowFrames - 1);
       lastT = t0;
-      if (slowFrames > 20 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); }
+      if (slowFrames > 20 && budget > MAX_PIXELS / 2.5) { budget /= 1.6; slowFrames = 0; resize(); }
     } else lastT = 0;
     if (visible && moving) raf = requestAnimationFrame(frame);
   }
@@ -105,6 +105,9 @@ export function start(root) {
 
   function resize() {
     const r = stage.getBoundingClientRect();
+    const px = Math.max(r.width * r.height, 1);
+    dpr = Math.max(0.5, Math.min(devicePixelRatio, 1.5, Math.sqrt(budget / px)));
+    renderer.setPixelRatio(dpr);
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / Math.max(r.height, 1);
     camera.updateProjectionMatrix();
@@ -322,25 +325,6 @@ export function start(root) {
     renderer.forceContextLoss();
   });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
-
-  // ?tune in the address: show a temporary clay color and roughness picker
-  if (/[?&]tune\b/.test(location.search)) {
-    const box = document.createElement('div');
-    box.className = 'sv-tune';
-    const sl = (n, max) => `<label>${n} <input type="range" min="0" max="${max}" step="0.05"></label>`;
-    box.innerHTML = sl('Key', 8) + sl('Fill', 2) + sl('Rim', 5) + '<output></output>';
-    const [k, f, rm] = box.querySelectorAll('input');
-    const out = box.querySelector('output');
-    k.value = LIGHT.key; f.value = LIGHT.fill; rm.value = LIGHT.rim;
-    const txt = () => `key ${(+k.value).toFixed(2)} / fill ${(+f.value).toFixed(2)} / rim ${(+rm.value).toFixed(2)}`;
-    const upd = () => {
-      sun.intensity = +k.value; scene.environmentIntensity = +f.value; rim.intensity = +rm.value;
-      out.textContent = txt(); request();
-    };
-    [k, f, rm].forEach((i) => i.addEventListener('input', upd));
-    out.textContent = txt();
-    stage.appendChild(box);
-  }
 
   root.classList.add('sv-ready');
   return { select };

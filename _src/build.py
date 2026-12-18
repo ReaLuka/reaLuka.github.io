@@ -145,7 +145,7 @@ def strip_tags(s):
 # ---------- scans for the home viewer (order = list order) ----------
 # file: GLB in assets/models; poster: still shown before the 3D loads; rot: optional turn around the vertical axis, degrees; thumb: still preview in assets/img; meta: short facts shown in the viewport, split by "|"
 MODELS = [
- dict(title="Japanese chest", file="japanese-chest.glb", thumb="cover-japanese-chest.jpg", poster="japanese-chest-render.jpg",
+ dict(title="Japanese chest", file="japanese-chest.glb", thumb="scan-japanese-chest-thumb.jpg", poster="scan-japanese-chest-poster.jpg",
       meta="Personal project", href="work/japanese-chest.html", rot=180),
 ]
 LIVE = [m for m in MODELS if os.path.exists(OUT + "/assets/models/" + m["file"])]
@@ -176,7 +176,7 @@ def card(p, pre=""):
 
 cv_link = f'<a href="{CV_PATH}" download>CV</a>' if HAS_CV else ''
 items = "\n      ".join(
-    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}?v={mver(m)}" data-size="{msize(m)}" data-poster="assets/img/{m.get("poster", m["thumb"])}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}" data-rot="{m.get("rot", 0)}">'
+    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}?v={mver(m)}" data-size="{msize(m)}" data-poster="assets/img/{m.get("poster", m["thumb"])}" data-thumb="assets/img/{m["thumb"]}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}" data-rot="{m.get("rot", 0)}">'
     f'<img src="assets/img/{m["thumb"]}" alt="" loading="lazy" width="300" height="300"><b>{html.escape(m["title"])}</b></button></li>'
     for i, m in enumerate(MODELS))
 modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("metal", "Metallic"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]

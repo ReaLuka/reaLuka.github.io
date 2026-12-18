@@ -10,12 +10,13 @@ function boot(root) {
   let active = items[0];
   let core = null, starting = false;
 
+  const narrow = matchMedia('(max-width: 35.99rem)');
   const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
 
   function show(btn) {
     active = btn;
     items.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    poster.src = btn.dataset.poster;
+    poster.src = narrow.matches ? btn.dataset.thumb : btn.dataset.poster;
     poster.alt = btn.querySelector('b').textContent + ', still preview';
     goSize.textContent = btn.dataset.size ? mb(+btn.dataset.size) : '';
   }

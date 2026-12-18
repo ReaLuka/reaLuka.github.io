@@ -286,7 +286,7 @@ fbar = '<div class="fbar" id="fbar" role="status" aria-live="polite" hidden><spa
 os.makedirs(OUT + "/work", exist_ok=True)
 wpage = (head("Work | Pavlo Lukianchuk", "Projects by Pavlo Lukianchuk: stage and virtual-production scenes, game environments and photogrammetry.", "work/", "gloomy-land-hero-poster.jpg", 1)
          + '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a>' + site_nav("work") + '</div></header>\n'
-         + "<main class=\"work-index\">\n" + work + "\n" + glance_w + "\n</main>\n" + "SUBFOOTER" + fbar + tail(1))
+         + "<main class=\"work-index\">\n" + work + "\n" + glance_w + "\n</main>\n" + "SUBFOOTER" + tail(1))
 WORK_PAGE = wpage
 
 # ---------- project pages ----------
@@ -294,11 +294,11 @@ def pbar():
     return '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a>' + site_nav("proj") + '</div></header>\n'
 
 def subfooter():
-    cv = ('<a href="../' + CV_PATH + '" download>CV</a>') if HAS_CV else ''
-    return ('<div class="close sub" id="contact"><footer><div class="wrap"><span>&copy; Pavlo Lukianchuk</span>'
-            '<a href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a>'
-            '<a href="https://www.linkedin.com/in/realuka">LinkedIn</a>'
-            '<a href="https://www.behance.net/pasha_lukalex">Behance</a>' + cv + '</div></footer></div>\n')
+    # the same Contact section as on the home page, so "Contact" in the nav lands on something obvious
+    c = up(close)
+    if HAS_CV:
+        c = c.replace("CV on request.", 'CV: <a href="../' + CV_PATH + '" download>download PDF</a>.')
+    return c + "\n"
 
 def pn(i):
     prev = P[(i - 1) % len(P)]; nxt = P[(i + 1) % len(P)]

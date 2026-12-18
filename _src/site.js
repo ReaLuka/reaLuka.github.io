@@ -51,17 +51,11 @@
     vs.forEach(function(v){io.observe(v);});
   })();
 
-  /* ---- home: track tabs and tool filter ---- */
+  /* ---- work page: track tabs ---- */
   (function(){
     var grid=document.getElementById('grid'); if(!grid)return;
     var cards=[].slice.call(grid.querySelectorAll('.card'));
     var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
-    var bar=document.getElementById('fbar'), count=document.getElementById('fcount'), clear=document.getElementById('fclear'), hint=document.getElementById('tool-hint');
-    var items=cards.map(function(c){return {el:c,tags:(c.dataset.tags||'').toLowerCase().split('|').filter(Boolean)};});
-    function keyOf(t){t=t.trim().toLowerCase();if(t.indexOf('unreal engine')===0)return 'unreal engine';if(t==='profiling and optimization')return 'optimization';return t;}
-    function has(tags,key){return tags.some(function(t){return keyOf(t)===key;});}
-    var active=null, buttons=[];
-
     function setTab(track){
       tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.track===track?'true':'false');});
       cards.forEach(function(c){c.hidden=!(track==='all'||c.dataset.track===track);});
@@ -69,35 +63,8 @@
     tabs.forEach(function(b){
       var n=b.dataset.track==='all'?cards.length:cards.filter(function(c){return c.dataset.track===b.dataset.track;}).length;
       var s=document.createElement('span');s.className='n';s.textContent=n;b.appendChild(s);
-      b.addEventListener('click',function(){off();setTab(b.dataset.track);});
+      b.addEventListener('click',function(){setTab(b.dataset.track);});
     });
-
-    [].forEach.call(document.querySelectorAll('.tools-g .chips li'),function(li){
-      var label=li.textContent.trim(), key=keyOf(label);
-      var n=items.filter(function(it){return has(it.tags,key);}).length;
-      if(!n)return;
-      var b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed','false');b.dataset.key=key;
-      li.textContent='';li.className='can';li.appendChild(b);buttons.push(b);
-      b.addEventListener('click',function(){active===key?off():on(key,label);});
-    });
-    if(buttons.length&&hint)hint.hidden=false;
-
-    function on(key,label){
-      active=key;setTab('all');
-      var n=0;
-      items.forEach(function(it){var m=has(it.tags,key);if(m)n++;it.el.classList.toggle('dim',!m);});
-      buttons.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.key===key?'true':'false');});
-      count.textContent=label+': '+n+(n===1?' project':' projects');
-      bar.hidden=false;
-      var t=document.getElementById('work');if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-    }
-    function off(){
-      active=null;bar.hidden=true;
-      items.forEach(function(it){it.el.classList.remove('dim');});
-      buttons.forEach(function(b){b.setAttribute('aria-pressed','false');});
-    }
-    clear.addEventListener('click',off);
-    document.addEventListener('keydown',function(e){var L=document.getElementById('lb');if(e.key==='Escape'&&active&&(!L||L.hidden))off();});
   })();
 
   /* ---- enlarge images and videos ---- */

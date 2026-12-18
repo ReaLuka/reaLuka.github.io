@@ -155,7 +155,7 @@ function init(root) {
     if (i >= 1 && i <= modeBtns.length && !modeBtns[i - 1].disabled) applyMode(modeBtns[i - 1].dataset.mode);
   });
 
-  function prepare(gltf, bytes) {
+  function prepare(gltf, bytes, rot) {
     const group = gltf.scene;
     const meshes = [];
     const avail = { lit: true, albedo: false, normal: true, rough: false, metal: false, ao: false, clay: true, wire: true };
@@ -184,7 +184,9 @@ function init(root) {
       meshes.push({ mesh: o, mats, wire });
     });
 
-    // center on the origin, frame the camera
+    // optional default turn, then center on the origin and frame the camera
+    group.rotation.y = THREE.MathUtils.degToRad(rot || 0);
+    group.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(group);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
@@ -244,7 +246,7 @@ function init(root) {
           if (ev.total) { total = ev.total; loadBar.style.width = (ev.loaded / ev.total * 100).toFixed(1) + '%'; loadTxt.textContent = `Loading scan, ${mb(ev.loaded)} of ${mb(ev.total)}`; }
           else loadTxt.textContent = `Loading scan, ${mb(ev.loaded)}`;
         });
-        m = prepare(gltf, total);
+        m = prepare(gltf, total, parseFloat(btn.dataset.rot));
         cache.set(btn.dataset.src, m);
       }
       if (my !== token) return;

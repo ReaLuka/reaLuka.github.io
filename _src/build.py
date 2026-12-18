@@ -226,7 +226,7 @@ mode_btns = "".join(f'<button type="button" data-mode="{k}" aria-pressed="{str(k
 BEHANCE = "https://www.behance.net/pasha_lukalex"
 NAV_HREFS = {
     "home": dict(scans="#scans", work="work/", credits="#credits", exp="#experience", contact="#contact", cv=CV_PATH),
-    "work": dict(scans="../index.html#scans", work="index.html", credits="#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
+    "work": dict(scans="../index.html#scans", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
     "proj": dict(scans="../index.html#scans", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
 }
 def site_nav(kind):
@@ -324,7 +324,7 @@ fbar = '<div class="fbar" id="fbar" role="status" aria-live="polite" hidden><spa
 os.makedirs(OUT + "/work", exist_ok=True)
 wpage = (head("Work | Pavlo Lukianchuk", "Projects by Pavlo Lukianchuk: stage and virtual-production scenes, game environments and photogrammetry.", "work/", "gloomy-land-hero-poster.jpg", 1)
          + '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a>' + site_nav("work") + '</div></header>\n'
-         + "<main class=\"work-index\">\n" + work + "\n" + glance_w + "\n</main>\n" + "SUBFOOTER" + tail(1))
+         + "<main class=\"work-index\">\n" + work + "\n</main>\n" + "SUBFOOTER" + tail(1))
 WORK_PAGE = wpage
 
 # ---------- project pages ----------

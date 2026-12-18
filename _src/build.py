@@ -199,7 +199,7 @@ hero2 = f'''<header class="hero scan-hero">
         <button type="button" class="sv-reset">Reset view</button>
         <button type="button" class="sv-fs">Full screen</button>
       </div>
-      <div class="sv-info"><p class="sv-title"></p><ul class="sv-stats"></ul><a class="sv-link" href="#" hidden>How it was made</a></div>
+      <div class="sv-info"><p class="sv-title"></p><ul class="sv-stats"></ul><p class="sv-acts"><a class="sv-link" href="#" hidden>How it was made</a><a class="sv-dl" href="#" download hidden>Download .glb</a></p></div>
       <div class="sv-load" role="status" aria-live="polite"><span>Loading viewer</span><i></i></div>
       <noscript><p class="sv-noscript">The 3D viewer needs JavaScript. <a href="work/japanese-chest.html">See the scan as images</a>.</p></noscript>
       <p class="sv-nogl-msg">Your browser can't show 3D here. <a href="work/japanese-chest.html">See the scan as images</a>.</p>

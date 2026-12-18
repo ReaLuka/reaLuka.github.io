@@ -21,6 +21,7 @@ function init(root) {
   const titleEl = root.querySelector('.sv-title');
   const statsEl = root.querySelector('.sv-stats');
   const linkEl = root.querySelector('.sv-link');
+  const dlEl = root.querySelector('.sv-dl');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- renderer and scene ----------
@@ -31,7 +32,9 @@ function init(root) {
     root.classList.add('sv-nogl');
     return;
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // resolution: start at most 1.5x, drop to 1x if frames get slow
+  let dpr = Math.min(devicePixelRatio, 1.5);
+  renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.AgXToneMapping;
 
   const scene = new THREE.Scene();
@@ -47,6 +50,8 @@ function init(root) {
   controls.dampingFactor = 0.08;
   controls.autoRotate = !reduce;
   controls.autoRotateSpeed = 0.6;
+  // spin only briefly so the page goes idle
+  setTimeout(() => { controls.autoRotate = false; request(); }, 8000);
 
   const sun = new THREE.DirectionalLight(0xffffff, 2.6);
   scene.add(sun, sun.target);
@@ -76,27 +81,32 @@ function init(root) {
   const loader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
 
   // ---------- render on demand ----------
-  let needs = true, raf = 0, visible = true;
+  let needs = true, raf = 0, visible = true, slowFrames = 0, lastT = 0;
   const request = () => { needs = true; if (!raf && visible) raf = requestAnimationFrame(frame); };
   function frame() {
     raf = 0;
     const moving = controls.update();
     if (needs || moving || controls.autoRotate) {
+      const t0 = performance.now();
       renderer.render(scene, camera);
       needs = false;
-    }
+      slowFrames = (performance.now() - t0 > 20 || (lastT && t0 - lastT > 40)) ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      lastT = t0;
+      if (slowFrames > 20 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); }
+    } else lastT = 0;
     if (visible && (moving || controls.autoRotate)) raf = requestAnimationFrame(frame);
   }
   controls.addEventListener('change', request);
   controls.addEventListener('start', () => { controls.autoRotate = false; });
 
-  new ResizeObserver(() => {
+  function resize() {
     const r = stage.getBoundingClientRect();
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / Math.max(r.height, 1);
     camera.updateProjectionMatrix();
     request();
-  }).observe(stage);
+  }
+  new ResizeObserver(resize).observe(stage);
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) request(); }).observe(stage);
@@ -222,6 +232,10 @@ function init(root) {
     const extra = (btn.dataset.meta || '').split('|').filter(Boolean);
     statsEl.innerHTML = '';
     [...extra, ...parts].forEach(t => { const li = document.createElement('li'); li.textContent = t; statsEl.appendChild(li); });
+    dlEl.href = btn.dataset.src;
+    dlEl.setAttribute('download', btn.dataset.src.split('/').pop());
+    dlEl.textContent = s.bytes ? `Download .glb (${mb(s.bytes)})` : 'Download .glb';
+    dlEl.hidden = false;
     if (btn.dataset.href) { linkEl.href = btn.dataset.href; linkEl.hidden = false; } else linkEl.hidden = true;
     modeBtns.forEach(b => {
       const ok = m.avail[b.dataset.mode];

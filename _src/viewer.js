@@ -12,6 +12,28 @@ function boot(root) {
 
   const narrow = matchMedia('(max-width: 35.99rem)');
   const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
+  const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+  const titleEl = root.querySelector('.sv-title');
+  const statsEl = root.querySelector('.sv-stats');
+  const linkEl = root.querySelector('.sv-link');
+  const dlEl = root.querySelector('.sv-dl');
+
+  // the same info box the live viewer shows, filled from numbers measured at build time
+  function info(btn) {
+    const d = btn.dataset;
+    titleEl.textContent = btn.querySelector('b').textContent;
+    const parts = (d.meta || '').split('|').filter(Boolean);
+    if (+d.tris) parts.push(fmt(+d.tris) + ' tris', fmt(+d.verts) + ' verts');
+    if (+d.tex) parts.push((+d.tex >= 1024 ? Math.round(+d.tex / 1024) + 'K' : d.tex + 'px') + ' textures');
+    if (+d.size) parts.push(mb(+d.size));
+    statsEl.innerHTML = '';
+    parts.forEach(t => { const li = document.createElement('li'); li.textContent = t; statsEl.appendChild(li); });
+    if (d.href) { linkEl.href = d.href; linkEl.hidden = false; } else linkEl.hidden = true;
+    dlEl.href = d.src;
+    dlEl.setAttribute('download', d.src.split('?')[0].split('/').pop());
+    dlEl.textContent = +d.size ? 'Download .glb (' + mb(+d.size) + ')' : 'Download .glb';
+    dlEl.hidden = false;
+  }
 
   function show(btn) {
     active = btn;
@@ -19,6 +41,7 @@ function boot(root) {
     poster.src = narrow.matches ? btn.dataset.thumb : btn.dataset.poster;
     poster.alt = btn.querySelector('b').textContent + ', still preview';
     goSize.textContent = btn.dataset.size ? mb(+btn.dataset.size) : '';
+    info(btn);
   }
 
   items.forEach(b => b.addEventListener('click', () => (core ? core.select(b) : show(b))));

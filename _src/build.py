@@ -93,7 +93,7 @@ pf_body = f'''
         <p class="lead">Scenes for the stage screens of the Pink Friday 2 World Tour. I created and rendered them in Unreal Engine and previewed them in a VR program I built.</p>
         <p>My role was Unreal Engine artist at Pagode Studio. The videos below the stills show the screens on stage, from fan recordings.</p>
         <ul class="chips"><li>Unreal Engine</li><li>VR previews</li></ul>
-        <p class="links"><a href="https://www.behance.net/gallery/211401085/Nicki-Minaj-Pink-Friday-2-World-Tour">Project on Behance</a></p>
+        <p class="links"><a href="https://www.behance.net/gallery/211401085/Nicki-Minaj-Pink-Friday-2-World-Tour" target="_blank" rel="noopener">Project on Behance</a></p>
       </div>
 '''
 arts["pink-friday-2"] = pf_body

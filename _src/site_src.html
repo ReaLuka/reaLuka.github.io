@@ -514,11 +514,9 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
   <div class="work">
     <article class="job" id="chest">
       <div class="stack">
-        <figure class="shot"><img src="assets/img/japanese-chest-render.jpg" width="1800" height="1012" loading="lazy" alt="A Japanese wooden chest with a painted lid, lit by warm light in Unreal Engine"><figcaption>The finished chest in Unreal Engine.</figcaption></figure>
-        <div class="pair">
-          <figure class="shot"><img src="assets/img/japanese-chest-wireframe.jpg" width="1800" height="1012" loading="lazy" alt="The chest in Unreal Engine with the low-poly wireframe overlaid"><figcaption>The optimized low-poly mesh, shown as a wireframe.</figcaption></figure>
-          <figure class="shot"><img src="assets/img/japanese-chest-clay-scan.jpg" width="1800" height="1012" loading="lazy" alt="A grey clay render of the chest showing the fine scanned detail"><figcaption>The scan detail, shown as a clay render.</figcaption></figure>
-        </div>
+        <figure class="shot"><img src="assets/img/scan-japanese-chest-poster.jpg" width="1920" height="1080" loading="lazy" alt="The finished Japanese wooden chest with a painted lid, rendered in Substance Painter"><figcaption>The finished chest, rendered in Substance Painter.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/japanese-chest-wireframe.jpg" width="1486" height="1042" loading="lazy" alt="The textured chest in Substance Painter with the low-poly wireframe drawn over the material"><figcaption>The optimized low-poly mesh, shown as a wireframe.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/japanese-chest-clay-render.jpg" width="1920" height="1080" loading="lazy" alt="A clay render of the chest showing the fine scanned detail"><figcaption>The scan detail, shown as a clay render.</figcaption></figure>
         <div class="pair">
           <figure class="shot"><img src="assets/img/japanese-chest-capture-setup.jpg" width="1400" height="1050" loading="lazy" alt="The chest on a table covered with a blue towel, ready to be photographed"><figcaption>The capture setup: a towel gives a clean, uniform background.</figcaption></figure>
           <figure class="shot"><img src="assets/img/japanese-chest-darktable.jpg" width="1800" height="1012" loading="lazy" alt="Darktable showing a photo of the chest and a filmstrip of the dataset"><figcaption>Balancing exposure and color across the dataset in Darktable.</figcaption></figure>
@@ -526,7 +524,7 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         <figure class="shot"><img src="assets/img/japanese-chest-realitycapture.jpg" width="1800" height="1012" loading="lazy" alt="RealityCapture with the aligned cameras around the chest and the photo list"><figcaption>Aligned cameras around the chest in RealityCapture.</figcaption></figure>
         <figure class="shot"><img src="assets/img/japanese-chest-blender-retopology.jpg" width="1800" height="979" loading="lazy" alt="Blender showing the retopologized chest next to the dense raw scan mesh"><figcaption>The retopologized mesh next to the raw scan mesh in Blender.</figcaption></figure>
         <figure class="shot"><img src="assets/img/japanese-chest-substance-painter.jpg" width="1800" height="1013" loading="lazy" alt="Substance Painter with the textured chest, its UV layout and the material layers"><figcaption>Texturing the chest in Substance Painter.</figcaption></figure>
-        <figure class="shot"><img src="assets/img/japanese-chest-wireframe.jpg" width="1486" height="1042" loading="lazy" alt="The textured chest with its low-poly wireframe drawn over the material"><figcaption>The low-poly mesh with its wireframe over the finished material.</figcaption></figure>
+        <figure class="shot small"><img src="assets/img/japanese-chest-unreal.png" width="421" height="174" loading="lazy" alt="The Unreal Engine content browser with the chest static mesh and its three textures"><figcaption>The chest in Unreal Engine: one static mesh and three textures.</figcaption></figure>
       </div>
       <div class="txt">
         <h3>Japanese chest, photogrammetry</h3>
@@ -535,6 +533,7 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         <p>I shot the dataset on a phone from top, eye-level and low angles, then balanced exposure and color across all photos in Darktable so the reconstruction stays reliable.</p>
         <p>In RealityCapture I built a high-poly mesh and cleaned the scanning artifacts. I retopologized it by hand in Blender, with more geometry around the silhouette, then brought it back into RealityCapture to reproject the diffuse and normal maps from the raw scan. A final pass in Blender fixed shading and small surface errors.</p>
         <p>In Substance Painter I created the textures: I processed the scanned diffuse color and built material layers for the wood, the worn painted metal and the dirt, then exported the base color, normal and packed AO, roughness and metallic maps.</p>
+        <p>To keep the asset light, I pack the textures: the engine gets just three maps, base color, normal and one packed map with ambient occlusion in the red channel, roughness in green and metallic in blue. One packed texture instead of three separate ones saves memory and texture reads in the shader.</p>
         <ul class="chips"><li>RealityCapture</li><li>Blender</li><li>Substance Painter</li><li>Darktable</li><li>Unreal Engine</li></ul>
       </div>
     </article>

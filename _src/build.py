@@ -256,7 +256,7 @@ work_teaser = '''<section class="wrap" aria-labelledby="wt-h">
 
 home_desc = "Photogrammetry and real-time 3D artist in Krakow. Interactive scans, Unreal Engine environments, stage and virtual-production scenes."
 imap = f'<script type="importmap">{{"imports":{{"three":"{CDN}/build/three.module.js","three/addons/":"{CDN}/examples/jsm/"}}}}</script>\n<script type="module" src="assets/viewer.js?v={VER}"></script>\n'
-home = (head("Pavlo Lukianchuk | Photogrammetry and real-time 3D artist", home_desc, "", "japanese-chest-render.jpg", 0)
+home = (head("Pavlo Lukianchuk | Photogrammetry and real-time 3D artist", home_desc, "", "scan-japanese-chest-poster.jpg", 0)
         + "\n" + hero2 + "\n\n<main>\n" + work_teaser + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + tail(0, imap))
 if HAS_CV:
     home = home.replace("CV on request.", 'CV: <a href="' + CV_PATH + '" download>download PDF</a>.')

@@ -272,6 +272,7 @@ body.lb-open{overflow:hidden}
 
 .vid-th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid-s{align-self:flex-start;padding:.55rem .75rem;background:#000;color:#fff}
+.shot.small{max-width:26.3rem}
 
 
 /* ===== v3: photogrammetry viewer on the home page ===== */

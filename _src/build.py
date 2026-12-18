@@ -238,6 +238,7 @@ links = {
  "Stańczyk, feature film": "work/stanczyk.html",
  "Gold Mining Simulator 2": "work/gold-mining-simulator-2.html",
  "TVN and Warner Bros. Discovery": "https://www.behance.net/gallery/167509111/TVN-Warner-Bros-Discovery-Conference",
+ "IHF World Men's Handball Championship 2023": "https://www.behance.net/gallery/174435647/IHF-World-Mens-Handball-Championship-2023-AR-Intro",
 }
 for k, v in links.items():
     ext = ' target="_blank" rel="noopener"' if v.startswith("http") else ""

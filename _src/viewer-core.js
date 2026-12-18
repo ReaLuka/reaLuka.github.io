@@ -24,13 +24,17 @@ export function start(root) {
   // ---------- renderer and scene ----------
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) {
     root.classList.add('sv-nogl');
     return null;
   }
   // resolution: at most 1.5x and a fixed pixel budget (keeps full screen light); halved budget if frames get slow
-  const MAX_PIXELS = 2.2e6;
+  // which GPU the browser gave us; software rendering gets a much smaller budget
+  let gpu = '';
+  try { const gl = renderer.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) {}
+  const software = /swiftshader|llvmpipe|software|basic render/i.test(gpu);
+  const MAX_PIXELS = software ? 0.5e6 : 1.6e6;
   let budget = MAX_PIXELS, dpr = 1;
   renderer.toneMapping = THREE.AgXToneMapping;
 
@@ -46,7 +50,7 @@ export function start(root) {
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
+  controls.dampingFactor = 0.25;
 
   const sun = new THREE.DirectionalLight(0xfff4e6, LIGHT.key);
   const rim = new THREE.DirectionalLight(0xcfe0ff, LIGHT.rim);
@@ -94,6 +98,7 @@ export function start(root) {
     if (needs || moving) {
       const t0 = performance.now();
       renderer.render(scene, camera);
+      if (dbg) { renderer.getContext().finish(); dbgTick(t0); }
       needs = false;
       slowFrames = (performance.now() - t0 > 20 || (lastT && t0 - lastT > 40)) ? slowFrames + 1 : Math.max(0, slowFrames - 1);
       lastT = t0;
@@ -102,6 +107,20 @@ export function start(root) {
     if (visible && moving) raf = requestAnimationFrame(frame);
   }
   controls.addEventListener('change', request);
+
+  // ?debug in the address: fps, render cost, resolution and GPU name
+  const dbg = /[?&]debug\b/.test(location.search) ? Object.assign(document.createElement('pre'), { className: 'sv-debug' }) : null;
+  let dbgN = 0, dbgT = performance.now(), dbgMs = 0;
+  function dbgTick(t0) {
+    dbgN++; dbgMs += performance.now() - t0;
+    const now = performance.now();
+    if (now - dbgT > 500) {
+      const c = renderer.domElement;
+      dbg.textContent = `${Math.round(dbgN * 1000 / (now - dbgT))} fps\nrender ${(dbgMs / dbgN).toFixed(1)} ms\n${c.width}x${c.height} @${dpr.toFixed(2)}\n${gpu}`;
+      dbgN = 0; dbgMs = 0; dbgT = now;
+    }
+  }
+  if (dbg) { dbg.textContent = gpu; stage.appendChild(dbg); }
 
   function resize() {
     const r = stage.getBoundingClientRect();

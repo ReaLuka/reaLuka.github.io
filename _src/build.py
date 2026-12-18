@@ -12,6 +12,8 @@ VER = str(int(time.time()))
 # ---------- project catalogue (order = grid order) ----------
 TRACKS = {"live": "Live and XR", "games": "Games", "scan": "Scanning"}
 P = [
+ dict(slug="japanese-chest", title="Japanese chest, photogrammetry", track="scan", ctx="Personal project",
+      line="From phone photos to a real-time asset", cover="japanese-chest", src="chest"),
  dict(slug="pink-friday-2", title="Nicki Minaj, Pink Friday 2 World Tour", track="live", ctx="Pagode Studio",
       line="Stage screen scenes for a world tour", cover="pink-friday-2", src=None,
       tags=["Unreal Engine", "VR previews"]),
@@ -35,8 +37,6 @@ P = [
       line="All the 3D for our competition games in Unity", cover="weasel-studio", src="weasel"),
  dict(slug="pan-kleks", title="Pan Kleks Academy", track="live", ctx="",
       line="Festival scenes inspired by a Polish film", cover="pan-kleks", src="Pan Kleks Academy"),
- dict(slug="japanese-chest", title="Japanese chest, photogrammetry", track="scan", ctx="Personal project",
-      line="From phone photos to a real-time asset", cover="japanese-chest", src="chest"),
  dict(slug="more-live-work", title="More live and XR work", track="live", ctx="Pagode Studio",
       line="Seven more projects: tours, conferences, AR and VR", cover=None, src=None, more=True),
 ]
@@ -265,9 +265,9 @@ open(OUT + "/index.html", "w", encoding="utf-8").write(home)
 # ---------- work index (the old home grid) ----------
 tabs = '''<div class="tabs" role="group" aria-label="Filter projects by area">
     <button type="button" data-track="all" aria-pressed="true">All</button>
+    <button type="button" data-track="scan" aria-pressed="false">Scanning</button>
     <button type="button" data-track="live" aria-pressed="false">Live and XR</button>
     <button type="button" data-track="games" aria-pressed="false">Games</button>
-    <button type="button" data-track="scan" aria-pressed="false">Scanning</button>
   </div>'''
 cards = "\n    ".join(card(p) for p in P if not p.get("more"))
 work = f'''<section id="work" class="wrap" aria-labelledby="work-h">

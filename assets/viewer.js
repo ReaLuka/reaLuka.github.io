@@ -33,8 +33,6 @@ function init(root) {
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -51,16 +49,8 @@ function init(root) {
   controls.autoRotateSpeed = 0.6;
 
   const sun = new THREE.DirectionalLight(0xffffff, 2.6);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.28 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
 
   // ---------- view mode materials ----------
   const chanMat = (tex, mask, raw) => new THREE.ShaderMaterial({
@@ -121,10 +111,6 @@ function init(root) {
       c.y + Math.sin(elev) * r * 4,
       c.z + Math.cos(elev) * Math.cos(azim) * r * 4);
     sun.target.position.copy(c);
-    const s = sun.shadow.camera;
-    s.left = s.bottom = -r * 1.6; s.right = s.top = r * 1.6;
-    s.near = r * 0.5; s.far = r * 9;
-    s.updateProjectionMatrix();
     lightIn.value = Math.round(((azim % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / Math.PI * 180);
     request();
   }
@@ -159,9 +145,7 @@ function init(root) {
     for (const o of current.meshes) {
       o.mesh.material = o.mats[m] || o.mats.lit;
       o.wire.visible = m === 'wire';
-      o.mesh.castShadow = m === 'lit' || m === 'clay';
     }
-    ground.visible = m === 'lit' || m === 'clay';
     request();
   }
   modeBtns.forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
@@ -196,11 +180,10 @@ function init(root) {
       const wire = new THREE.Mesh(g, wireLine);
       wire.visible = false;
       o.add(wire);
-      o.castShadow = true;
       meshes.push({ mesh: o, mats, wire });
     });
 
-    // center on the ground, frame the camera
+    // center on the origin, frame the camera
     const box = new THREE.Box3().setFromObject(group);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
@@ -221,7 +204,6 @@ function init(root) {
     camera.updateProjectionMatrix();
     controls.minDistance = m.radius * 0.6;
     controls.maxDistance = m.radius * 6;
-    ground.scale.setScalar(m.radius * 8);
     controls.update();
   }
 

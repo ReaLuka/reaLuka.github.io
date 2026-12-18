@@ -146,7 +146,7 @@ def strip_tags(s):
 # file: GLB in assets/models; thumb: still preview in assets/img; meta: short facts shown in the viewport, split by "|"
 MODELS = [
  dict(title="Japanese chest", file="japanese-chest.glb", thumb="cover-japanese-chest.jpg",
-      meta="Personal project|RealityCapture, Blender", href="work/japanese-chest.html"),
+      meta="Personal project|RealityCapture, Blender, Substance Painter", href="work/japanese-chest.html"),
 ]
 LIVE = [m for m in MODELS if os.path.exists(OUT + "/assets/models/" + m["file"])]
 HAVE_MODELS = bool(LIVE)

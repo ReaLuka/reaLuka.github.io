@@ -525,6 +525,7 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         </div>
         <figure class="shot"><img src="assets/img/japanese-chest-realitycapture.jpg" width="1800" height="1012" loading="lazy" alt="RealityCapture with the aligned cameras around the chest and the photo list"><figcaption>Aligned cameras around the chest in RealityCapture.</figcaption></figure>
         <figure class="shot"><img src="assets/img/japanese-chest-blender-retopology.jpg" width="1800" height="979" loading="lazy" alt="Blender showing the retopologized chest next to the dense raw scan mesh"><figcaption>The retopologized mesh next to the raw scan mesh in Blender.</figcaption></figure>
+        <figure class="shot"><img src="assets/img/japanese-chest-substance-painter.jpg" width="1800" height="1013" loading="lazy" alt="Substance Painter with the textured chest, its UV layout and the material layers"><figcaption>Texturing the chest in Substance Painter.</figcaption></figure>
       </div>
       <div class="txt">
         <h3>Japanese chest, photogrammetry</h3>
@@ -532,7 +533,8 @@ footer .wrap{padding-top:1.2rem;padding-bottom:2rem}
         <p class="lead">A game-ready asset made with a full photogrammetry pipeline, from capture to real time. The aim was to keep all the detail of a traditional Japanese chest while making it light enough for a real-time scene.</p>
         <p>I shot the dataset on a phone from top, eye-level and low angles, then balanced exposure and color across all photos in Darktable so the reconstruction stays reliable.</p>
         <p>In RealityCapture I built a high-poly mesh and cleaned the scanning artifacts. I retopologized it by hand in Blender, with more geometry around the silhouette, then brought it back into RealityCapture to reproject the diffuse and normal maps from the raw scan. A final pass in Blender fixed shading and small surface errors.</p>
-        <ul class="chips"><li>RealityCapture</li><li>Blender</li><li>Darktable</li><li>Unreal Engine</li></ul>
+        <p>In Substance Painter I created the textures: I processed the scanned diffuse color and built material layers for the wood, the worn painted metal and the dirt, then exported the base color, normal and packed AO, roughness and metallic maps.</p>
+        <ul class="chips"><li>RealityCapture</li><li>Blender</li><li>Substance Painter</li><li>Darktable</li><li>Unreal Engine</li></ul>
       </div>
     </article>
   </div>

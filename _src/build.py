@@ -237,9 +237,11 @@ links = {
  "We Will Rock You, Teatr Roma": "work/we-will-rock-you.html",
  "Stańczyk, feature film": "work/stanczyk.html",
  "Gold Mining Simulator 2": "work/gold-mining-simulator-2.html",
+ "TVN and Warner Bros. Discovery": "https://www.behance.net/gallery/167509111/TVN-Warner-Bros-Discovery-Conference",
 }
 for k, v in links.items():
-    glance2 = glance2.replace(f"<li><b>{k}</b>", f'<li><b><a href="{v}">{k}</a></b>')
+    ext = ' target="_blank" rel="noopener"' if v.startswith("http") else ""
+    glance2 = glance2.replace(f"<li><b>{k}</b>", f'<li><b><a href="{v}"{ext}>{k}</a></b>')
 print("linked credits:", glance2.count('<li><b><a href="work/'))
 
 work_teaser = '''<section class="wrap" aria-labelledby="wt-h">

@@ -37,7 +37,9 @@ export function start(root) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  // lighting defaults: key from the side, soft fill from the environment, cool rim from behind
+  const LIGHT = { key: 3.2, fill: 0.3, rim: 1.4 };
+  scene.environmentIntensity = LIGHT.fill;
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
   camera.position.set(2.2, 1.2, 2.6);
@@ -46,8 +48,9 @@ export function start(root) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
 
-  const sun = new THREE.DirectionalLight(0xffffff, 2.6);
-  scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight(0xfff4e6, LIGHT.key);
+  const rim = new THREE.DirectionalLight(0xcfe0ff, LIGHT.rim);
+  scene.add(sun, sun.target, rim, rim.target);
 
 
   // ---------- view mode materials ----------
@@ -74,7 +77,8 @@ export function start(root) {
   // ---------- state ----------
   let current = null;   // { group, meshes, radius, avail }
   let mode = 'lit';
-  let azim = 0.8, elev = 0.75;
+  const AZ0 = 1.95, EL0 = 0.7;
+  let azim = AZ0, elev = EL0;
   let token = 0;
   const cache = new Map();
 
@@ -121,6 +125,12 @@ export function start(root) {
       c.y + Math.sin(elev) * r * 4,
       c.z + Math.cos(elev) * Math.cos(azim) * r * 4);
     sun.target.position.copy(c);
+    // rim sits opposite the key, a bit lower
+    rim.position.set(
+      c.x - Math.cos(0.45) * Math.sin(azim) * r * 4,
+      c.y + Math.sin(0.45) * r * 4,
+      c.z - Math.cos(0.45) * Math.cos(azim) * r * 4);
+    rim.target.position.copy(c);
     lightIn.value = Math.round(((azim % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / Math.PI * 180);
     request();
   }
@@ -286,7 +296,7 @@ export function start(root) {
   // ---------- reset and fullscreen ----------
   root.querySelector('.sv-reset').addEventListener('click', () => {
     if (!current) return;
-    azim = 0.8; elev = 0.75;
+    azim = AZ0; elev = EL0;
     frameModel(current); placeLight();
   });
   const fsBtn = root.querySelector('.sv-fs');
@@ -317,17 +327,18 @@ export function start(root) {
   if (/[?&]tune\b/.test(location.search)) {
     const box = document.createElement('div');
     box.className = 'sv-tune';
-    box.innerHTML = '<label>Clay <input type="color"></label><label>Rough <input type="range" min="0" max="1" step="0.01"></label><output></output>';
-    const [col, rg] = box.querySelectorAll('input');
+    const sl = (n, max) => `<label>${n} <input type="range" min="0" max="${max}" step="0.05"></label>`;
+    box.innerHTML = sl('Key', 8) + sl('Fill', 2) + sl('Rim', 5) + '<output></output>';
+    const [k, f, rm] = box.querySelectorAll('input');
     const out = box.querySelector('output');
-    col.value = CLAY.color; rg.value = CLAY.rough;
+    k.value = LIGHT.key; f.value = LIGHT.fill; rm.value = LIGHT.rim;
+    const txt = () => `key ${(+k.value).toFixed(2)} / fill ${(+f.value).toFixed(2)} / rim ${(+rm.value).toFixed(2)}`;
     const upd = () => {
-      clayMats.forEach((m) => { m.color.set(col.value); m.roughness = +rg.value; });
-      out.textContent = `${col.value} / ${(+rg.value).toFixed(2)}`;
-      if (mode !== 'clay') applyMode('clay'); else request();
+      sun.intensity = +k.value; scene.environmentIntensity = +f.value; rim.intensity = +rm.value;
+      out.textContent = txt(); request();
     };
-    col.addEventListener('input', upd); rg.addEventListener('input', upd);
-    out.textContent = `${col.value} / ${(+rg.value).toFixed(2)}`;
+    [k, f, rm].forEach((i) => i.addEventListener('input', upd));
+    out.textContent = txt();
     stage.appendChild(box);
   }
 

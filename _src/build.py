@@ -1,7 +1,7 @@
 import re, os, shutil, html
 
-ROOT = "/home/claude"
-OUT = ROOT + "/realuka.github.io"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.dirname(ROOT)
 SRC = open(ROOT + "/site_src.html", encoding="utf-8").read()
 SITE = "https://realuka.github.io"
 CV_PATH = "assets/Pavlo-Lukianchuk-CV.pdf"
@@ -142,30 +142,72 @@ def tail(depth, extra=""):
 def strip_tags(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
 
+# ---------- scans for the home viewer (order = list order) ----------
+# file: GLB in assets/models; meta: short facts shown under the viewport, split by "|"
+MODELS = [
+ dict(title="Japanese chest", file="japanese-chest.glb", line="Phone photos to a real-time asset",
+      meta="Personal project|RealityCapture, Blender", href="work/japanese-chest.html"),
+]
+LIVE = [m for m in MODELS if os.path.exists(OUT + "/assets/models/" + m["file"])]
+HAVE_MODELS = bool(LIVE)
+MODELS = LIVE or MODELS  # no GLB yet: show the list with a still image instead of the 3D view
+THREE_V = "0.187.0"
+CDN = f"https://cdn.jsdelivr.net/npm/three@{THREE_V}"
+
 # ---------- home ----------
-def card(p):
+def card(p, pre=""):
     k = TRACKS[p["track"]] + (", " + p["ctx"] if p["ctx"] else "")
     tags = "|".join(t.lower() for t in p["tags"])
-    href = f'work/{p["slug"]}.html'
+    href = f'{p["slug"]}.html'
     if p.get("more"):
         img = '<div class="card-img" aria-hidden="true">+7</div>'
         cls = "card more"
     else:
-        img = f'<div class="card-img"><img src="assets/img/cover-{p["cover"]}.jpg" width="900" height="562" loading="lazy" alt=""></div>'
+        img = f'<div class="card-img"><img src="../assets/img/cover-{p["cover"]}.jpg" width="900" height="562" loading="lazy" alt=""></div>'
         cls = "card"
     return f'''<a class="{cls}" href="{href}" data-track="{p["track"]}" data-tags="{html.escape(tags, quote=True)}">{img}<div class="card-b"><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["line"])}</p><span class="card-k">{html.escape(k)}</span></div></a>'''
 
-hero2 = hero.replace(
-    '<nav class="nav" aria-label="Page"><a href="#live-xr">Live and XR</a><a href="#games">Games</a><a href="#scanning">Scanning</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>',
-    '<nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#credits">Credits and tools</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>')
-assert hero2 != hero
-if HAS_CV:
-    hero2 = hero2.replace('<a href="#contact">Contact</a>', '<a href="#contact">Contact</a><a href="' + CV_PATH + '" download>CV</a>')
-hero2 = hero2.replace('<a href="#gloomy">See how it was made</a>', '<a href="work/gloomy-land.html">See how it was made</a>')
-assert "work/gloomy-land.html" in hero2
-hero2 = nodl(hero2)
+cv_link = f'<a href="{CV_PATH}" download>CV</a>' if HAS_CV else ''
+items = "\n      ".join(
+    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}">'
+    f'<span class="sv-n">{i+1:02d}</span><b>{html.escape(m["title"])}</b><span>{html.escape(m["line"])}</span></button></li>'
+    for i, m in enumerate(MODELS))
+modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]
+mode_btns = "".join(f'<button type="button" data-mode="{k}" aria-pressed="{str(k == "lit").lower()}"><kbd>{i+1}</kbd><span>{t}</span></button>' for i, (k, t) in enumerate(modes))
 
-# link credits to project pages
+hero2 = f'''<header class="hero scan-hero">
+ <div class="wrap">
+  <div class="hero-top">
+    <h1>Pavlo Lukianchuk</h1>
+    <nav class="nav" aria-label="Site"><a href="#scans">Scans</a><a href="work/">All work</a><a href="#credits">Credits and tools</a><a href="#experience">Experience</a><a href="#contact">Contact</a>{cv_link}<a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>
+  </div>
+  <p class="lede"><strong>Photogrammetry and real-time 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
+
+  <section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv" aria-label="Photogrammetry viewer" data-draco="{CDN}/examples/jsm/libs/draco/gltf/">
+    <div class="sv-list" id="scans">
+      <p class="sv-k">Scans <span>{len(MODELS)}</span></p>
+      <ol>
+      {items}
+      </ol>
+      <p class="sv-help">Drag to orbit. Scroll or pinch to zoom. <b>Shift + drag</b> moves the light. Keys <b>1 to 7</b> switch the view.</p>
+    </div>
+    <div class="sv-stage">
+      <canvas aria-label="Interactive 3D preview of the selected scan"></canvas>{"" if HAVE_MODELS else chr(10) + '      <img class="sv-poster" src="assets/img/japanese-chest-render.jpg" alt="Japanese chest, a photogrammetry scan rendered in real time"><p class="sv-soon">Interactive 3D preview coming soon. <a href="work/japanese-chest.html">See how this scan was made</a></p>'}
+      <div class="sv-modes" role="toolbar" aria-label="View mode">{mode_btns}</div>
+      <div class="sv-tools">
+        <label class="sv-light"><span>Light</span><input type="range" id="sv-light" min="0" max="359" value="46"></label>
+        <button type="button" class="sv-reset">Reset view</button>
+        <button type="button" class="sv-fs">Full screen</button>
+      </div>
+      <div class="sv-info"><p class="sv-title"></p><ul class="sv-stats"></ul><a class="sv-link" href="#" hidden>How it was made</a></div>
+      <div class="sv-load" role="status" aria-live="polite"><span>Loading viewer</span><i></i></div>
+      <noscript><p class="sv-noscript">The 3D viewer needs JavaScript. <a href="work/japanese-chest.html">See the scan as images</a>.</p></noscript>
+      <p class="sv-nogl-msg">Your browser can't show 3D here. <a href="work/japanese-chest.html">See the scan as images</a>.</p>
+    </div>
+  </section>
+ </div>
+</header>'''
+
 glance2 = glance.replace('<section class="wrap glance" aria-labelledby="glance-h">', '<section id="credits" class="wrap glance" aria-labelledby="glance-h">')
 links = {
  "Nicki Minaj, Pink Friday 2 World Tour": "work/pink-friday-2.html",
@@ -182,6 +224,22 @@ for k, v in links.items():
     glance2 = glance2.replace(f"<li><b>{k}</b>", f'<li><b><a href="{v}">{k}</a></b>')
 print("linked credits:", glance2.count('<li><b><a href="work/'))
 
+work_teaser = '''<section class="wrap" aria-labelledby="wt-h">
+  <h2 class="big" id="wt-h">Work</h2>
+  <p class="sec-lede">Stage and virtual-production scenes, game environments and more scans, each with the full process.</p>
+  <p class="more-link"><a class="btn-big" href="work/">See all work</a></p>
+</section>
+'''
+
+home_desc = "Photogrammetry and real-time 3D artist in Krakow. Interactive scans, Unreal Engine environments, stage and virtual-production scenes."
+imap = f'<script type="importmap">{{"imports":{{"three":"{CDN}/build/three.module.js","three/addons/":"{CDN}/examples/jsm/"}}}}</script>\n<script type="module" src="assets/viewer.js?v={VER}"></script>\n'
+home = (head("Pavlo Lukianchuk | Photogrammetry and real-time 3D artist", home_desc, "", "japanese-chest-render.jpg", 0)
+        + "\n" + hero2 + "\n\n<main>\n" + work_teaser + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + tail(0, imap))
+if HAS_CV:
+    home = home.replace("CV on request.", 'CV: <a href="' + CV_PATH + '" download>download PDF</a>.')
+open(OUT + "/index.html", "w", encoding="utf-8").write(home)
+
+# ---------- work index (the old home grid) ----------
 tabs = '''<div class="tabs" role="group" aria-label="Filter projects by area">
     <button type="button" data-track="all" aria-pressed="true">All</button>
     <button type="button" data-track="live" aria-pressed="false">Live and XR</button>
@@ -190,30 +248,27 @@ tabs = '''<div class="tabs" role="group" aria-label="Filter projects by area">
   </div>'''
 cards = "\n    ".join(card(p) for p in P if not p.get("more"))
 work = f'''<section id="work" class="wrap" aria-labelledby="work-h">
-  <h2 class="big" id="work-h">Work</h2>
+  <p class="crumb"><a href="../index.html">&larr; Home</a></p>
+  <h1 class="big" id="work-h" style="margin-top:.9rem">Work</h1>
   <p class="sec-lede">Open a project for the full process: stills, clips and what I did.</p>
   {tabs}
   <div class="grid" id="grid">
     {cards}
   </div>
-  <p class="more-link">Also on stage and screen: tours, conferences, AR and VR. <a href="work/more-live-work.html">See the other live and XR projects</a></p>
+  <p class="more-link">Also on stage and screen: tours, conferences, AR and VR. <a href="more-live-work.html">See the other live and XR projects</a></p>
 </section>
 '''
-
+glance_w = up(glance2).replace('href="work/', 'href="')
 fbar = '<div class="fbar" id="fbar" role="status" aria-live="polite" hidden><span id="fcount"></span><button type="button" id="fclear">Clear</button></div>\n'
-home_desc = "Unreal Engine environment and technical artist in Krakow. Stage and virtual-production scenes, game environments, PCG, photogrammetry and Gaussian Splatting for real-time."
-home = (head("Pavlo Lukianchuk | Unreal Engine environment and technical artist", home_desc, "", "gloomy-land-hero-poster.jpg", 0)
-        .replace('<link rel="preload" href="assets/fonts', '<link rel="preload" href="assets/img/gloomy-land-hero-poster.jpg" as="image">\n<link rel="preload" href="assets/fonts', 1)
-        + "\n" + hero2 + "\n\n<main>\n" + work + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + fbar + tail(0))
-if HAS_CV:
-    home = home.replace("CV on request.", 'CV: <a href="' + CV_PATH + '" download>download PDF</a>.')
-open(OUT + "/index.html", "w", encoding="utf-8").write(home)
+os.makedirs(OUT + "/work", exist_ok=True)
+wpage = (head("Work | Pavlo Lukianchuk", "Projects by Pavlo Lukianchuk: stage and virtual-production scenes, game environments and photogrammetry.", "work/", "gloomy-land-hero-poster.jpg", 1)
+         + '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a><nav aria-label="Site"><a href="../index.html#scans">Scans</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav></div></header>\n'
+         + "<main class=\"work-index\">\n" + work + "\n" + glance_w + "\n</main>\n" + "SUBFOOTER" + fbar + tail(1))
+WORK_PAGE = wpage
 
 # ---------- project pages ----------
-os.makedirs(OUT + "/work", exist_ok=True)
-
 def pbar():
-    return '''<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a><nav aria-label="Site"><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav></div></header>
+    return '''<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a><nav aria-label="Site"><a href="index.html">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav></div></header>
 '''
 
 def subfooter():
@@ -241,7 +296,7 @@ for i, p in enumerate(P):
         page = (head(f"{title} | Pavlo Lukianchuk", desc, f"work/{p['slug']}.html", "pink-friday-2-screens-carnival.jpg", 1)
                 + pbar() + f'''
 <main class="wrap proj page-credits">
-  <p class="crumb"><a href="../index.html#work">&larr; All work</a></p>
+  <p class="crumb"><a href="index.html">&larr; All work</a></p>
   <h1 class="big" style="margin-top:.9rem">{title}</h1>
   <p class="sec-lede">Other live and XR projects I worked on at Pagode Studio, beyond the ones with their own page.</p>
   {ul}
@@ -258,15 +313,18 @@ for i, p in enumerate(P):
         page = (head(f"{p['title']} | Pavlo Lukianchuk", desc, f"work/{p['slug']}.html", f"cover-{p['cover']}.jpg", 1)
                 + pbar() + f'''
 <main class="wrap proj">
-  <p class="crumb"><a href="../index.html#work">&larr; All work</a></p>
+  <p class="crumb"><a href="index.html">&larr; All work</a></p>
   {article}
   {pn(i)}
 </main>
 ''' + subfooter() + tail(1))
     open(f"{OUT}/work/{p['slug']}.html", "w", encoding="utf-8").write(page)
 
+open(OUT + "/work/index.html", "w", encoding="utf-8").write(WORK_PAGE.replace("SUBFOOTER", subfooter()))
+
 # ---------- css and js ----------
-css = open(ROOT + "/newsrc/base.css", encoding="utf-8").read() + "\n" + open(ROOT + "/newsrc/extra.css", encoding="utf-8").read()
+css = "\n".join(open(ROOT + f"/{n}.css", encoding="utf-8").read() for n in ("base", "extra", "viewer"))
 open(OUT + "/assets/site.css", "w", encoding="utf-8").write(css)
-shutil.copy(ROOT + "/newsrc/site.js", OUT + "/assets/site.js")
+shutil.copy(ROOT + "/site.js", OUT + "/assets/site.js")
+shutil.copy(ROOT + "/viewer.js", OUT + "/assets/viewer.js")
 print("built", len(P), "projects; home bytes", len(home))

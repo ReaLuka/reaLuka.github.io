@@ -4,11 +4,9 @@
 
   /* ---- old single-page links keep working ---- */
   (function(){
-    var map={'gloomy':'work/gloomy-land.html','space-station':'work/space-station.html','red-forest':'work/red-forest.html','mission-ares':'work/mission-ares.html','weasel':'work/weasel-studio.html','chest':'work/japanese-chest.html','live-xr':'#work','games':'#work','scanning':'#work'};
+    var map={'gloomy':'work/gloomy-land.html','space-station':'work/space-station.html','red-forest':'work/red-forest.html','mission-ares':'work/mission-ares.html','weasel':'work/weasel-studio.html','chest':'work/japanese-chest.html','live-xr':'work/','games':'work/','scanning':'work/','work':'work/'};
     var h=(location.hash||'').slice(1);
-    if(document.getElementById('grid')&&map[h]&&!document.getElementById(h)){
-      if(map[h].charAt(0)==='#'){location.replace(map[h]);}else{location.replace(map[h]);}
-    }
+    if(document.getElementById('sv')&&map[h]&&!document.getElementById(h)){location.replace(map[h]);}
   })();
 
   /* ---- protection: no context menu, drag or download on media ---- */

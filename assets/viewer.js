@@ -158,7 +158,7 @@ function init(root) {
   function prepare(gltf, bytes) {
     const group = gltf.scene;
     const meshes = [];
-    const avail = { lit: true, albedo: false, normal: true, rough: false, ao: false, clay: true, wire: true };
+    const avail = { lit: true, albedo: false, normal: true, rough: false, metal: false, ao: false, clay: true, wire: true };
     let tris = 0, verts = 0, texMax = 0;
     const texSeen = new Set();
     const found = [];
@@ -176,6 +176,7 @@ function init(root) {
       if (src.map) { mats.albedo = new THREE.MeshBasicMaterial({ map: src.map, color: src.color }); avail.albedo = true; }
       mats.normal = src.normalMap ? chanMat(src.normalMap, null, true) : meshNormals;
       if (src.roughnessMap) { mats.rough = chanMat(src.roughnessMap, new THREE.Vector4(0, 1, 0, 0)); avail.rough = true; }
+      if (src.metalnessMap) { mats.metal = chanMat(src.metalnessMap, new THREE.Vector4(0, 0, 1, 0)); avail.metal = true; }
       if (src.aoMap) { mats.ao = chanMat(src.aoMap, new THREE.Vector4(1, 0, 0, 0)); avail.ao = true; }
       const wire = new THREE.Mesh(g, wireLine);
       wire.visible = false;

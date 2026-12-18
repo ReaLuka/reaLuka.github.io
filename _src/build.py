@@ -172,7 +172,7 @@ items = "\n      ".join(
     f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}">'
     f'<span class="sv-n">{i+1:02d}</span><b>{html.escape(m["title"])}</b><span>{html.escape(m["line"])}</span></button></li>'
     for i, m in enumerate(MODELS))
-modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]
+modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("metal", "Metallic"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]
 mode_btns = "".join(f'<button type="button" data-mode="{k}" aria-pressed="{str(k == "lit").lower()}"><kbd>{i+1}</kbd><span>{t}</span></button>' for i, (k, t) in enumerate(modes))
 
 hero2 = f'''<header class="hero scan-hero">
@@ -189,7 +189,7 @@ hero2 = f'''<header class="hero scan-hero">
       <ol>
       {items}
       </ol>
-      <p class="sv-help">Drag to orbit. Scroll or pinch to zoom. <b>Shift + drag</b> moves the light. Keys <b>1 to 7</b> switch the view.</p>
+      <p class="sv-help">Drag to orbit. Scroll or pinch to zoom. <b>Shift + drag</b> moves the light. Keys <b>1 to 8</b> switch the view.</p>
     </div>
     <div class="sv-stage">
       <canvas aria-label="Interactive 3D preview of the selected scan"></canvas>{"" if HAVE_MODELS else chr(10) + '      <img class="sv-poster" src="assets/img/japanese-chest-render.jpg" alt="Japanese chest, a photogrammetry scan rendered in real time"><p class="sv-soon">Interactive 3D preview coming soon. <a href="work/japanese-chest.html">See how this scan was made</a></p>'}

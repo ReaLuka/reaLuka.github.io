@@ -146,7 +146,7 @@ def strip_tags(s):
 # file: GLB in assets/models; poster: still shown before the 3D loads; rot: optional turn around the vertical axis, degrees; thumb: still preview in assets/img; meta: short facts shown in the viewport, split by "|"
 MODELS = [
  dict(title="Japanese chest", file="japanese-chest.glb", thumb="scan-japanese-chest-thumb.jpg", poster="scan-japanese-chest-poster.jpg",
-      meta="Personal project", href="work/japanese-chest.html", rot=180),
+      meta="", href="work/japanese-chest.html", rot=180),
 ]
 LIVE = [m for m in MODELS if os.path.exists(OUT + "/assets/models/" + m["file"])]
 HAVE_MODELS = bool(LIVE)
@@ -182,11 +182,25 @@ items = "\n      ".join(
 modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("metal", "Metallic"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]
 mode_btns = "".join(f'<button type="button" data-mode="{k}" aria-pressed="{str(k == "lit").lower()}"><kbd>{i+1}</kbd><span>{t}</span></button>' for i, (k, t) in enumerate(modes))
 
+# one nav for every page: same items, same order, same look
+BEHANCE = "https://www.behance.net/pasha_lukalex"
+NAV_HREFS = {
+    "home": dict(scans="#scans", work="work/", credits="#credits", exp="#experience", contact="#contact", cv=CV_PATH),
+    "work": dict(scans="../index.html#scans", work="index.html", credits="#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
+    "proj": dict(scans="../index.html#scans", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
+}
+def site_nav(kind):
+    h = NAV_HREFS[kind]
+    cur = {"work": ' aria-current="page"', "proj": ' aria-current="true"'}.get(kind, "")
+    cv = f'<a href="{h["cv"]}" download>CV</a>' if HAS_CV else ""
+    return (f'<nav class="nav" aria-label="Site"><a href="{h["scans"]}">Scans</a><a href="{h["work"]}"{cur}>All work</a>'
+            f'<a href="{h["credits"]}">Credits and tools</a><a href="{h["exp"]}">Experience</a><a href="{h["contact"]}">Contact</a>{cv}<a href="{BEHANCE}">Behance</a></nav>')
+
 hero2 = f'''<header class="hero scan-hero">
  <div class="wrap">
   <div class="hero-top">
     <h1>Pavlo Lukianchuk</h1>
-    <nav class="nav" aria-label="Site"><a href="#scans">Scans</a><a href="work/">All work</a><a href="#credits">Credits and tools</a><a href="#experience">Experience</a><a href="#contact">Contact</a>{cv_link}<a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>
+    {site_nav("home")}
   </div>
   <p class="lede"><strong>Photogrammetry and real-time 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
 
@@ -271,18 +285,17 @@ glance_w = up(glance2).replace('href="work/', 'href="')
 fbar = '<div class="fbar" id="fbar" role="status" aria-live="polite" hidden><span id="fcount"></span><button type="button" id="fclear">Clear</button></div>\n'
 os.makedirs(OUT + "/work", exist_ok=True)
 wpage = (head("Work | Pavlo Lukianchuk", "Projects by Pavlo Lukianchuk: stage and virtual-production scenes, game environments and photogrammetry.", "work/", "gloomy-land-hero-poster.jpg", 1)
-         + '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a><nav aria-label="Site"><a href="../index.html#scans">Scans</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav></div></header>\n'
+         + '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a>' + site_nav("work") + '</div></header>\n'
          + "<main class=\"work-index\">\n" + work + "\n" + glance_w + "\n</main>\n" + "SUBFOOTER" + fbar + tail(1))
 WORK_PAGE = wpage
 
 # ---------- project pages ----------
 def pbar():
-    return '''<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a><nav aria-label="Site"><a href="index.html">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav></div></header>
-'''
+    return '<header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a>' + site_nav("proj") + '</div></header>\n'
 
 def subfooter():
     cv = ('<a href="../' + CV_PATH + '" download>CV</a>') if HAS_CV else ''
-    return ('<div class="close sub"><footer><div class="wrap"><span>&copy; Pavlo Lukianchuk</span>'
+    return ('<div class="close sub" id="contact"><footer><div class="wrap"><span>&copy; Pavlo Lukianchuk</span>'
             '<a href="mailto:pashalukalex@gmail.com">pashalukalex@gmail.com</a>'
             '<a href="https://www.linkedin.com/in/realuka">LinkedIn</a>'
             '<a href="https://www.behance.net/pasha_lukalex">Behance</a>' + cv + '</div></footer></div>\n')

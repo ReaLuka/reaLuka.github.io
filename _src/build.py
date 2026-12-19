@@ -146,7 +146,7 @@ def strip_tags(s):
 # file: GLB in assets/models; poster: still shown before the 3D loads; rot: optional turn around the vertical axis, degrees; thumb: still preview in assets/img; meta: short facts shown in the viewport, split by "|"
 MODELS = [
  dict(title="Japanese chest", file="japanese-chest.glb", thumb="scan-japanese-chest-thumb.jpg", poster="scan-japanese-chest-poster.jpg",
-      meta="", href="work/japanese-chest.html", rot=180),
+      meta="", href="work/japanese-chest.html", rot=0),
 ]
 LIVE = [m for m in MODELS if os.path.exists(OUT + "/assets/models/" + m["file"])]
 HAVE_MODELS = bool(LIVE)

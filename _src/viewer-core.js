@@ -42,7 +42,7 @@ export function start(root) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   // lighting defaults: key from the side, soft fill from the environment, cool rim from behind
-  const LIGHT = { key: 2.25, fill: 0.1, rim: 1.65, under: 2.6 };
+  const LIGHT = { key: 2.25, fill: 0.1, rim: 1.65, under: 0.2 };
   scene.environmentIntensity = LIGHT.fill;
 
 

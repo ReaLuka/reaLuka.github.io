@@ -350,6 +350,26 @@ export function start(root) {
   });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
+  // ?tune in the address: light sliders (key, fill, rim, under) with the values printed to copy
+  if (/[?&]tune\b/.test(location.search)) {
+    const box = document.createElement('div');
+    box.className = 'sv-tune';
+    const sl = (n, max) => `<label>${n} <input type="range" min="0" max="${max}" step="0.05"></label>`;
+    box.innerHTML = sl('Key', 8) + sl('Fill', 2) + sl('Rim', 5) + sl('Under', 6) + '<output></output>';
+    const ins = [...box.querySelectorAll('input')];
+    const [k, f, rm, u] = ins;
+    const out = box.querySelector('output');
+    k.value = LIGHT.key; f.value = LIGHT.fill; rm.value = LIGHT.rim; u.value = LIGHT.under;
+    const txt = () => `key ${(+k.value).toFixed(2)}, fill ${(+f.value).toFixed(2)}, rim ${(+rm.value).toFixed(2)}, under ${(+u.value).toFixed(2)}`;
+    const upd = () => {
+      sun.intensity = +k.value; scene.environmentIntensity = +f.value; rim.intensity = +rm.value; under.intensity = +u.value;
+      out.textContent = txt(); request();
+    };
+    ins.forEach((i) => i.addEventListener('input', upd));
+    out.textContent = txt();
+    stage.appendChild(box);
+  }
+
   root.classList.add('sv-ready');
   return { select };
 }

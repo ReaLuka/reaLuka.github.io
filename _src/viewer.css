@@ -107,3 +107,9 @@ h1.big::before{content:"";position:absolute;left:0;top:-3px;width:3.5rem;height:
 .nav a[aria-current]{border-bottom-color:var(--laser)}
 .pbar .wrap{padding-top:1rem;padding-bottom:1rem}
 .pbar .nav{font-size:1rem}
+
+/* light tuning panel, only with ?tune in the address */
+.sv-tune{position:absolute;right:.6rem;top:3.4rem;display:flex;flex-direction:column;gap:.4rem;padding:.6rem .7rem;background:rgba(8,20,50,.92);border:1px solid var(--laser);color:var(--on-night);font:700 .8125rem/1 var(--display);z-index:3}
+.sv-tune label{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.sv-tune input[type=range]{width:8rem;accent-color:var(--laser)}
+.sv-tune output{font-weight:600;color:var(--laser);user-select:all}

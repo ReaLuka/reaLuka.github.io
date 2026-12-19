@@ -165,7 +165,7 @@ def glb_stats(m):
     """triangles, vertices and the widest texture, read from the GLB header (same numbers the viewer shows)"""
     p = OUT + "/assets/models/" + m["file"]
     if not os.path.exists(p):
-        return dict(tris=0, verts=0, tex=0)
+        return dict(tris=0, verts=0, tex=0, texh=0)
     d = open(p, "rb").read()
     jl, _ = struct.unpack_from("<II", d, 12)
     j = json.loads(d[20:20 + jl])
@@ -181,14 +181,15 @@ def glb_stats(m):
             pos = acc[pr["attributes"]["POSITION"]]["count"]
             verts += pos
             tris += (acc[pr["indices"]]["count"] if "indices" in pr else pos) // 3
-    tex = 0
+    tex = texh = 0
     for im in j.get("images", []):
         if "bufferView" not in im:
             continue
         bv = j["bufferViews"][im["bufferView"]]
         b = binc[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]]
         if b[:8] == b"\x89PNG\r\n\x1a\n":
-            tex = max(tex, struct.unpack(">I", b[16:20])[0])
+            w, h = struct.unpack(">II", b[16:24])
+            if w > tex: tex, texh = w, h
         elif b[:2] == b"\xff\xd8":
             i = 2
             while i + 9 < len(b):
@@ -196,9 +197,11 @@ def glb_stats(m):
                     i += 1; continue
                 mk = b[i + 1]
                 if mk in (0xC0, 0xC1, 0xC2):
-                    tex = max(tex, struct.unpack(">H", b[i + 7:i + 9])[0]); break
+                    h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                    if w > tex: tex, texh = w, h
+                    break
                 i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
-    return dict(tris=tris, verts=verts, tex=tex)
+    return dict(tris=tris, verts=verts, tex=tex, texh=texh)
 CDN = f"https://cdn.jsdelivr.net/npm/three@{THREE_V}"
 
 # ---------- home ----------
@@ -216,7 +219,7 @@ def card(p, pre=""):
 
 cv_link = f'<a href="{CV_PATH}" download>CV</a>' if HAS_CV else ''
 items = "\n      ".join(
-    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}?v={mver(m)}" data-size="{msize(m)}" data-tris="{glb_stats(m)['tris']}" data-verts="{glb_stats(m)['verts']}" data-tex="{glb_stats(m)['tex']}" data-poster="assets/img/{m.get("poster", m["thumb"])}" data-thumb="assets/img/{m["thumb"]}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}" data-rot="{m.get("rot", 0)}">'
+    f'<li><button type="button" class="sv-item" aria-pressed="{str(i == 0 and not HAVE_MODELS).lower()}" data-src="assets/models/{m["file"]}?v={mver(m)}" data-size="{msize(m)}" data-tris="{glb_stats(m)['tris']}" data-verts="{glb_stats(m)['verts']}" data-tex="{glb_stats(m)['tex']}" data-texh="{glb_stats(m)['texh']}" data-poster="assets/img/{m.get("poster", m["thumb"])}" data-thumb="assets/img/{m["thumb"]}" data-meta="{html.escape(m["meta"], quote=True)}" data-href="{m["href"]}" data-rot="{m.get("rot", 0)}">'
     f'<img src="assets/img/{m["thumb"]}" alt="" loading="lazy" width="300" height="300"><b>{html.escape(m["title"])}</b></button></li>'
     for i, m in enumerate(MODELS))
 modes = [("lit", "Lit"), ("albedo", "Base color"), ("normal", "Normal"), ("rough", "Roughness"), ("metal", "Metallic"), ("ao", "AO"), ("clay", "Clay"), ("wire", "Wireframe")]

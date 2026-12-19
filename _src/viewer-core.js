@@ -200,7 +200,7 @@ export function start(root) {
     const group = gltf.scene;
     const meshes = [];
     const avail = { lit: true, albedo: false, normal: true, rough: false, metal: false, ao: false, clay: true, wire: true };
-    let tris = 0, verts = 0, texMax = 0;
+    let tris = 0, verts = 0, texMax = 0, texMaxH = 0;
     const texSeen = new Set();
     const found = [];
     group.traverse((o) => { if (o.isMesh) found.push(o); });
@@ -211,7 +211,7 @@ export function start(root) {
       const src = o.material;
       for (const k of ['map', 'normalMap', 'roughnessMap', 'aoMap', 'metalnessMap']) {
         const t = src[k];
-        if (t && t.image && !texSeen.has(t)) { texSeen.add(t); texMax = Math.max(texMax, t.image.width || 0); }
+        if (t && t.image && !texSeen.has(t)) { texSeen.add(t); if ((t.image.width || 0) > texMax) { texMax = t.image.width; texMaxH = t.image.height || 0; } }
       }
       const mats = { lit: src, clay: makeClay(src), wire: wireBase };
       if (src.map) { mats.albedo = new THREE.MeshBasicMaterial({ map: src.map, color: src.color }); avail.albedo = true; }
@@ -235,7 +235,7 @@ export function start(root) {
     const radius = size.length() / 2 || 1;
     return {
       group, meshes, radius, avail, height: size.y,
-      stats: { tris: Math.round(tris), verts, texMax, bytes, normalFromMesh: !meshes.some(m => m.mats.normal !== meshNormals) },
+      stats: { tris: Math.round(tris), verts, texMax, texMaxH, bytes, normalFromMesh: !meshes.some(m => m.mats.normal !== meshNormals) },
     };
   }
 
@@ -251,14 +251,14 @@ export function start(root) {
     controls.update();
   }
 
-  const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
-  const mb = (b) => b ? (b / 1048576).toFixed(1) + ' MB' : '';
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const mb = (b) => b ? (b / 1048576).toFixed(2) + ' MB' : '';
 
   function showInfo(btn, m) {
     titleEl.textContent = btn.querySelector('b').textContent;
     const s = m.stats;
     const parts = [`${fmt(s.tris)} tris`, `${fmt(s.verts)} verts`];
-    if (s.texMax) parts.push(`${s.texMax >= 1024 ? Math.round(s.texMax / 1024) + 'K' : s.texMax + 'px'} textures`);
+    if (s.texMax) parts.push(`${s.texMaxH ? s.texMax + ' × ' + s.texMaxH : s.texMax + ' px'} textures`);
     if (s.bytes) parts.push(mb(s.bytes));
     const extra = (btn.dataset.meta || '').split('|').filter(Boolean);
     statsEl.innerHTML = '';

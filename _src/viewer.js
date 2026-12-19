@@ -11,8 +11,8 @@ function boot(root) {
   let core = null, starting = false;
 
   const narrow = matchMedia('(max-width: 35.99rem)');
-  const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
-  const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+  const mb = (b) => (b / 1048576).toFixed(2) + ' MB';
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
   const titleEl = root.querySelector('.sv-title');
   const statsEl = root.querySelector('.sv-stats');
   const linkEl = root.querySelector('.sv-link');
@@ -24,7 +24,7 @@ function boot(root) {
     titleEl.textContent = btn.querySelector('b').textContent;
     const parts = (d.meta || '').split('|').filter(Boolean);
     if (+d.tris) parts.push(fmt(+d.tris) + ' tris', fmt(+d.verts) + ' verts');
-    if (+d.tex) parts.push((+d.tex >= 1024 ? Math.round(+d.tex / 1024) + 'K' : d.tex + 'px') + ' textures');
+    if (+d.tex) parts.push((+d.texh ? d.tex + ' × ' + d.texh : d.tex + ' px') + ' textures');
     if (+d.size) parts.push(mb(+d.size));
     statsEl.innerHTML = '';
     parts.forEach(t => { const li = document.createElement('li'); li.textContent = t; statsEl.appendChild(li); });

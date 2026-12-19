@@ -42,8 +42,9 @@ export function start(root) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   // lighting defaults: key from the side, soft fill from the environment, cool rim from behind
-  const LIGHT = { key: 2.25, fill: 0.1, rim: 1.65 };
+  const LIGHT = { key: 2.25, fill: 0.1, rim: 1.65, under: 2.6 };
   scene.environmentIntensity = LIGHT.fill;
+
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
   camera.position.set(2.2, 1.2, 2.6);
@@ -54,7 +55,9 @@ export function start(root) {
 
   const sun = new THREE.DirectionalLight(0xfff4e6, LIGHT.key);
   const rim = new THREE.DirectionalLight(0xcfe0ff, LIGHT.rim);
-  scene.add(sun, sun.target, rim, rim.target);
+  // soft warm bounce from below: only lights faces that look down, so undersides are not pitch black
+  const under = new THREE.DirectionalLight(0xc2b4a2, LIGHT.under);
+  scene.add(sun, sun.target, rim, rim.target, under, under.target);
 
 
   // ---------- view mode materials ----------
@@ -153,6 +156,8 @@ export function start(root) {
       c.y + Math.sin(0.45) * r * 4,
       c.z - Math.cos(0.45) * Math.cos(azim) * r * 4);
     rim.target.position.copy(c);
+    under.position.set(c.x, c.y - r * 4, c.z + r * 1.2);
+    under.target.position.copy(c);
     lightIn.value = Math.round(((azim % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / Math.PI * 180);
     request();
   }

@@ -176,10 +176,20 @@ def glb_stats(m):
         binc = d[off + 8:off + 8 + bl]
     acc = j.get("accessors", [])
     tris = verts = 0
+    uniq = set()
     for me in j.get("meshes", []):
         for pr in me.get("primitives", []):
-            pos = acc[pr["attributes"]["POSITION"]]["count"]
-            verts += pos
+            pa = acc[pr["attributes"]["POSITION"]]
+            pos = pa["count"]
+            # vertices the way Blender counts them: unique positions, not the engine's per-UV/normal splits
+            if "bufferView" in pa and "KHR_draco_mesh_compression" not in pr.get("extensions", {}):
+                bv = j["bufferViews"][pa["bufferView"]]
+                o0 = bv.get("byteOffset", 0) + pa.get("byteOffset", 0)
+                st = bv.get("byteStride", 12)
+                for k in range(pos):
+                    uniq.add(tuple(round(c, 5) for c in struct.unpack_from("<3f", binc, o0 + k * st)))
+            else:
+                uniq.update(("nopos", len(uniq) + k) for k in range(pos))  # compressed positions: fall back to the raw count
             tris += (acc[pr["indices"]]["count"] if "indices" in pr else pos) // 3
     tex = texh = 0
     for im in j.get("images", []):
@@ -201,6 +211,7 @@ def glb_stats(m):
                     if w > tex: tex, texh = w, h
                     break
                 i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+    verts = len(uniq)
     return dict(tris=tris, verts=verts, tex=tex, texh=texh)
 CDN = f"https://cdn.jsdelivr.net/npm/three@{THREE_V}"
 

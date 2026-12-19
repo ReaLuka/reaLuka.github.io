@@ -257,7 +257,7 @@ export function start(root) {
   function showInfo(btn, m) {
     titleEl.textContent = btn.querySelector('b').textContent;
     const s = m.stats;
-    const parts = [`${fmt(s.tris)} tris`, `${fmt(s.verts)} verts`];
+    const parts = [`${fmt(s.tris)} tris`, `${fmt(+btn.dataset.verts || s.verts)} verts`];  // verts as Blender counts them (unique positions), measured at build time
     if (s.texMax) parts.push(`${s.texMaxH ? s.texMax + ' × ' + s.texMaxH : s.texMax + ' px'} textures`);
     if (s.bytes) parts.push(mb(s.bytes));
     const extra = (btn.dataset.meta || '').split('|').filter(Boolean);

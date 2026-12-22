@@ -60,7 +60,7 @@ EDU = [("Engineering degree, Applied Computer Science", "(Computer Games and Med
        ("IT Technician", "TEB Edukacja, 2018 - 2022")]
 LANGS = ["English (B2/C1)", "Polish (C2)", "Russian (native)", "Ukrainian (B2/C1)"]
 ACH = ["2nd place, KrakJam 2026 (Weasel Studio)", "9th place, Cyberiada Games Competition 2024-2025", "Finalist, ZTGK"]
-INTERESTS = ["Subnautica and story-driven single-player games", "Music (Daft Punk)", "Personal Unreal Engine projects"]
+INTERESTS = ["Subnautica and story-driven single-player games", "Films and cycling", "Music (Daft Punk)", "Kendo (past practice)"]
 
 JOBS = [
     ("3D Artist, Code Horizon S.A.", "Poland, remote \u00b7 Jun 2025 - present", [

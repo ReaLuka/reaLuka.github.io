@@ -263,6 +263,7 @@ hero2 = f'''<header class="hero scan-hero">
       <p class="sv-k">Scans <span>{len(MODELS)}</span></p>
       <ol>
       {items}
+      <li class="sv-next">Coming soon</li>
       </ol>
       <p class="sv-help">Drag to orbit. Scroll or pinch to zoom. <b>Shift + drag</b> moves the light. Keys <b>1 to 8</b> switch the view.</p>
     </div>

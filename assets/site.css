@@ -307,6 +307,7 @@ body.lb-open{overflow:hidden}
 .sv-item:hover{border-color:var(--on-night2)}
 .sv-item[aria-pressed="true"]{border-color:var(--laser)}
 .sv-item:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sv-next{display:flex;align-items:center;justify-content:center;aspect-ratio:1;padding:.4rem;border:2px dashed var(--night-rule);text-align:center;font:800 .8125rem/1.25 var(--display);color:var(--on-night2)}
 .sv-help{display:none;margin:auto 0 0;padding:1rem;font-size:.8125rem;line-height:1.45;color:var(--on-night2)}
 .sv-help b{color:var(--on-night);font-weight:700}
 @media (min-width:56rem){.sv-help{display:block}}

@@ -43,7 +43,7 @@ PROFILE = (
     "objects and spaces into real-time: photogrammetry (RealityCapture, Gaussian Splatting), scan cleanup, "
     "retopology, texturing and optimization for engine budgets. Background in live-event visuals, VR/AR and "
     "game environments, including scenes for the stage screens of Nicki Minaj's Pink Friday 2 World Tour. "
-    "Looking to grow in scanning and capture; open to motion capture. "
+    "Looking to apply scanning and real-time 3D to simulation and digital twins. "
     "Interactive scans: <link href='https://realuka.github.io' color='#2f5fa7'>realuka.github.io</link>"
 )
 
@@ -56,7 +56,7 @@ SKILLS = [
     ("DCC", "Blender, Substance Painter, Photoshop, World Creator, Gaea, EmberGen"),
     ("Pipeline", "Perforce, Diversion, GitHub, profiling and optimization"),
 ]
-EDU = [("Engineering degree, Applied Computer Science", "(Computer Games and Media)<br/>Uniwersytet DSW Ideis Krak&oacute;w (formerly WSEI)<br/>Oct 2024 - expected 2027"),
+EDU = [("Engineering degree, Applied Computer Science", "(Computer Games and Media)<br/>Uniwersytet DSW Ideis Krak&oacute;w (formerly WSEI)<br/>Oct 2024 - expected 2028"),
        ("IT Technician", "TEB Edukacja, 2018 - 2022")]
 LANGS = ["English (B2/C1)", "Polish (C2)", "Russian (native)", "Ukrainian (B2/C1)"]
 ACH = ["2nd place, KrakJam 2026 (Weasel Studio)", "9th place, Cyberiada Games Competition 2024-2025", "Finalist, ZTGK"]

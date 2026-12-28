@@ -37,13 +37,13 @@ job = ParagraphStyle("jb", fontName="CB", fontSize=10.5, leading=13, textColor=I
 meta = ParagraphStyle("mt", fontName="CI", fontSize=S, leading=12, textColor=MUTED)
 
 # ------------------------------------------------------------------ content
-TITLE = "Photogrammetry &amp; Real-Time 3D Artist | Unreal Engine"
+TITLE = "Photogrammetry &amp; Animation 3D Artist | Unreal Engine, Blender"
 PROFILE = (
-    "3D artist with 3+ years of production experience in Unreal Engine, focused on bringing real-world "
-    "objects and spaces into real-time: photogrammetry (RealityCapture, Gaussian Splatting), scan cleanup, "
-    "retopology, texturing and optimization for engine budgets. Background in live-event visuals, VR/AR and "
-    "game environments, including scenes for the stage screens of Nicki Minaj's Pink Friday 2 World Tour. "
-    "Looking to apply scanning and real-time 3D to simulation and digital twins. "
+    "3D artist with 3+ years of production experience in Unreal Engine. I bring real-world objects and spaces "
+    "into real-time (photogrammetry with RealityCapture and Gaussian Splatting, retopology, texturing, "
+    "optimization) and animate, light and render scenes in Unreal Engine and Blender. Background in live-event "
+    "visuals, VR/AR and game environments, including scenes for the stage screens of Nicki Minaj's Pink Friday 2 "
+    "World Tour. Looking to apply scanning, animation and real-time 3D to simulation and digital twins. "
     "Interactive scans: <link href='https://realuka.github.io' color='#2f5fa7'>realuka.github.io</link>"
 )
 
@@ -53,6 +53,7 @@ CONTACT = ["Krak&oacute;w, Poland", "pashalukalex@gmail.com", "linkedin.com/in/r
 SKILLS = [
     ("Capture", "RealityCapture, Gaussian Splatting, scan cleanup, retopology (Blender), baking, PBR texturing, Lightroom"),
     ("Engine", "Unreal Engine 4 and 5: Blueprints, Sequencer, Niagara, PCG, Nanite, Lumen, landscape tools, HLSL materials. Unity"),
+    ("Animation", "Character and camera animation, rigging, Sequencer cinematics, lighting, Cycles rendering"),
     ("DCC", "Blender, Substance Painter, Photoshop, World Creator, Gaea, EmberGen"),
     ("Pipeline", "Perforce, Diversion, GitHub, profiling and optimization"),
 ]
@@ -67,7 +68,7 @@ JOBS = [
         "Build environments and levels in Unreal Engine 5 for a commercial game project, from blockout to final lighting.",
         "Create and integrate 3D assets (Blender, Substance Painter) within real-time budgets.",
         "Develop gameplay and tool Blueprints and Niagara systems used daily by artists and designers.",
-        "Prototype PCG-based biome generation for large open environments; optimize assets, lighting and scenes for stable performance on target hardware.",
+        "Prototype PCG-based biome generation for large open environments; optimize assets, lighting and scenes for stable performance.",
     ]),
     ("Unreal Engine Artist, Pagode Studio", "Krak&oacute;w \u00b7 Jun 2022 - Sep 2024", [
         "Produced photogrammetry assets with RealityCapture and Gaussian Splatting: capture, alignment, cleanup, retopology and optimization for real-time use in Unreal.",
@@ -75,19 +76,19 @@ JOBS = [
         "Built a VR program to simulate and visualize the 360-degree stage of Dawid Podsiad&lstrok;o's 360 TOUR in a virtual world, also used to preview tour scenes.",
         "Built the We Will Rock You (Teatr Roma) stage scenes with the director and actors: blockouts, modeling, materials, animation, Blueprints and VR previews.",
         "Built AR graphics as Blueprint widgets for the Esports World Cup 2024 (Riyadh): real-time entry of match results and player data, plus an AR intro.",
-        "Composed, lit and rendered a library scene with Niagara and EmberGen fire for the MATA TOUR 2022 main screen. Made EmberGen fire and models for a TVN and Warner Bros. Discovery conference; worked on the IHF World Men's Handball Championship 2023 AR intro.",
+        "Composed and rendered the MATA TOUR 2022 main-screen scene; made EmberGen fire and models for a TVN and Warner Bros. Discovery conference; worked on the IHF World Men's Handball Championship 2023 AR intro.",
     ]),
     ("Technical and Environment Artist, Weasel Studio (student team)", "Krak&oacute;w \u00b7 Oct 2024 - present", [
-        "Own all 3D for competition games: modeling, shaders, Substance Painter textures, landscapes and optimization in Unity.",
-        "Results: 2nd place at KrakJam 2026 and 9th place at Cyberiada 2024-2025.",
+        "Own all 3D for competition games in Unity: modeling, shaders, Substance Painter textures, landscapes, optimization. 2nd place at KrakJam 2026, 9th at Cyberiada 2024-2025.",
     ]),
 ]
 PROJECTS = [
     ("Japanese chest (photogrammetry):", "scanned with RealityCapture, retopologized to 2,140 tris with 2048 &times; 2048 PBR textures (Substance Painter), delivered as an interactive web viewer."),
+    ("Escape (animated short, Blender):", "assembled the scene from Megascans assets, animated the robot, lit it and rendered it in Cycles."),
+    ("University cutscene (Unreal Engine):", "prepared the scene from marketplace assets and animated everything, with the character rigged in Blender."),
     ("Red Forest:", "cinematic scene with the camera planned from tracked footage, a spline-based PCG forest, photogrammetry assets, and a Sequencer and Niagara crash sequence."),
-    ("Space Station:", "virtual-production scene with a self-modeled and textured station, depth decals, layered planet shaders, Niagara asteroids, and Nanite and Lumen lighting."),
+    ("Space Station:", "virtual-production scene with a self-modeled station, depth decals, layered planet shaders and Nanite and Lumen lighting."),
     ("Sta&nacute;czyk (feature film, dir. Piotr Jaworski):", "virtual-production scenes built per camera angle and optimized for real-time camera movement."),
-    ("Museum in Kurozw&eogon;ki, Poland (Pagode Studio, 2023):", "animated four-season landscape behind a museum model, and modeled books for a page-turning stand."),
 ]
 
 
@@ -165,8 +166,6 @@ def build(path=OUT):
     y = mh(y, "SELECTED PROJECTS")
     for h, t in PROJECTS:
         y = para(c, f"<bullet>&bull;</bullet><b>{h}</b> {t}", bullet, MX, y, MW) - 1
-    y -= 2
-    y = para(c, "Details and images: <link href='https://realuka.github.io' color='#2f5fa7'>realuka.github.io</link>", main_body, MX, y, MW)
     c.showPage(); c.save()
     return y, side_end
 

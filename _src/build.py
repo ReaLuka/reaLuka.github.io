@@ -27,6 +27,8 @@ P = [
       line="A cinematic with a PCG forest and a ship crash", cover="red-forest", src="red-forest"),
  dict(slug="escape", title="Escape", track="games", ctx="",
       line="A robot tries to jump a gap while hiding from an overseer", cover="escape", src="escape"),
+ dict(slug="drive", title="Drive", track="games", ctx="University project",
+      line="A cutscene in Unreal Engine, from blockout to final", cover="drive", src="drive"),
  dict(slug="we-will-rock-you", title="We Will Rock You, Teatr Roma", track="live", ctx="Pagode Studio",
       line="Stage scenes for a musical in Warsaw", cover="wwry", src="We Will Rock You, Teatr Roma"),
  dict(slug="stanczyk", title="Stańczyk", track="live", ctx="Pagode Studio",
@@ -288,6 +290,8 @@ ANIMS = [
       alt="A robot in a foggy dystopian city jumps between ledges under a red warning light"),
  dict(title="Gloomy Land", video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1280, h=720, href="work/gloomy-land.html", line="A cinematic swamp, from prototype to final lighting",
       alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
+ dict(title="Drive", video="drive-release-loop", poster="drive-release-loop-poster", w=1600, h=900, href="work/drive.html", line="A cutscene in Unreal Engine, from blockout to final",
+      alt="A cutscene: a woman drives a car along a forest road to a house by the lake"),
 ]
 anim_tiles = "\n".join(
     f'''   <li class="anim"><div class="anim-v"><video disablepictureinpicture data-loop muted loop playsinline preload="metadata" poster="assets/img/{a["poster"]}.jpg" width="{a["w"]}" height="{a["h"]}" aria-label="{html.escape(a["alt"], quote=True)}"><source src="assets/video/{a["video"]}.mp4" type="video/mp4"></video><button type="button" class="anim-btn" aria-label="Pause {html.escape(a["title"], quote=True)}">Pause</button></div><div class="anim-over"><div><h2 class="anim-t">{html.escape(a["title"])}</h2><p class="anim-l">{html.escape(a["line"])}</p></div>{('<a class="anim-a" href="' + a["href"] + '">See how it was made</a>') if a.get("href") else ""}</div></li>'''

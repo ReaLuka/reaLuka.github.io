@@ -21,13 +21,13 @@ P = [
       line="A virtual-production space scene, from concept to engine", cover="space-station", src="space-station"),
  dict(slug="gold-mining-simulator-2", title="Gold Mining Simulator 2", track="games", ctx="Code Horizon",
       line="Forests, locations and props for a first-person game", cover="gms2", src="Gold Mining Simulator 2"),
- dict(slug="gloomy-land", title="Gloomy Land", track="games", also="anim", ctx="Pagode Studio side project",
+ dict(slug="gloomy-land", title="Gloomy Land", track="anim", ctx="Pagode Studio side project",
       line="A cinematic swamp, from prototype to final lighting", cover="gloomy-land", src="gloomy"),
- dict(slug="red-forest", title="Red Forest", track="games", also="anim", ctx="",
+ dict(slug="red-forest", title="Red Forest", track="anim", ctx="",
       line="A cinematic with a PCG forest and a ship crash", cover="red-forest", src="red-forest"),
- dict(slug="escape", title="Escape", track="games", also="anim", ctx="",
+ dict(slug="escape", title="Escape", track="anim", ctx="",
       line="A robot tries to jump a gap while hiding from an overseer", cover="escape", src="escape"),
- dict(slug="homecoming", title="Homecoming", track="games", also="anim", ctx="University project",
+ dict(slug="homecoming", title="Homecoming", track="anim", ctx="University project",
       line="A cutscene in Unreal Engine, from blockout to final", cover="homecoming", src="homecoming"),
  dict(slug="we-will-rock-you", title="We Will Rock You, Teatr Roma", track="live", ctx="Pagode Studio",
       line="Stage scenes for a musical in Warsaw", cover="wwry", src="We Will Rock You, Teatr Roma"),
@@ -371,9 +371,9 @@ open(OUT + "/index.html", "w", encoding="utf-8").write(home)
 tabs = '''<div class="tabs" role="group" aria-label="Filter projects by area">
     <button type="button" data-track="all" aria-pressed="true">All</button>
     <button type="button" data-track="scan" aria-pressed="false">Scanning</button>
-    <button type="button" data-track="live" aria-pressed="false">Live and XR</button>
-    <button type="button" data-track="games" aria-pressed="false">Games</button>
     <button type="button" data-track="anim" aria-pressed="false">Animations</button>
+    <button type="button" data-track="games" aria-pressed="false">Games</button>
+    <button type="button" data-track="live" aria-pressed="false">Live and XR</button>
   </div>'''
 cards = "\n    ".join(card(p) for p in P if not p.get("more"))
 work = f'''<section id="work" class="wrap" aria-labelledby="work-h">

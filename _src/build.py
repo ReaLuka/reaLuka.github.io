@@ -133,11 +133,21 @@ def restructure(body):
         kids = [c for c in stack.children if getattr(c, "name", None)]
         if len(kids) >= 2:
             head = soup.new_tag("header", attrs={"class": "job-head"})
+            jl = soup.new_tag("div", attrs={"class": "jh-l"}); jr = soup.new_tag("div", attrs={"class": "jh-r"})
             if txt:
-                for sel in ("h3", "p.meta", "p.lead"):
+                for sel in ("h3", "p.meta"):
                     el = txt.select_one(sel)
                     if el:
-                        head.append(el.extract())
+                        jl.append(el.extract())
+                el = txt.select_one("p.lead")
+                if el:
+                    jr.append(el.extract())
+                if txt.find(True):
+                    lab = soup.new_tag("h4", attrs={"class": "stack-k"}); lab.string = "About"
+                    txt.insert(0, lab)
+            head.append(jl)
+            if jr.find(True):
+                head.append(jr)
             final = soup.new_tag("section", attrs={"class": "final", "aria-label": "Final work"})
             k = soup.new_tag("h4", attrs={"class": "stack-k"}); k.string = "Final work"
             final.append(k); final.append(kids[0].extract())

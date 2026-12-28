@@ -301,8 +301,17 @@ body.lb-open{overflow:hidden}
 /* v5: header, a big Final work panel, then process beside the text */
 .stack-k{margin:0;display:flex;align-items:center;gap:.6rem;font:700 1.0625rem/1.2 var(--display);color:var(--ink)}
 .stack-k::before{content:"";flex:none;width:1.75rem;height:3px;background:var(--laser)}
-.job-head{margin-bottom:1.25rem}
+.job-head{margin-bottom:1.5rem}
 .job-head h3{margin:0}
+.job-head .lead{margin:0;max-width:34rem}
+@media (min-width:56rem){
+  .job-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.5vw,2rem);align-items:end}
+  .jh-l{grid-column:1/7}
+  .jh-r{grid-column:7/13;padding-bottom:.2rem}
+  .job .txt .stack-k{margin-bottom:.9rem}
+  .job .process .stack-k{margin-bottom:0}
+}
+@media (max-width:55.99rem){.jh-r{margin-top:.8rem}.job .txt .stack-k{margin-bottom:.4rem}}
 .final{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;margin:0 0 1.75rem;padding:clamp(.85rem,2.2vw,1.5rem);background:var(--night);color:var(--on-night);border-bottom:4px solid var(--laser)}
 .final .stack-k{color:var(--on-night)}
 .final .figcap,.final figcaption{color:#c5cfe3}
@@ -310,8 +319,9 @@ body.lb-open{overflow:hidden}
 .final .clip,.final .vid{max-height:min(80vh,46rem)}
 .final .shot>img{width:100%;height:auto;max-height:min(80vh,46rem);object-fit:contain;background:#0a1530}
 .process{align-content:start}
-.process .stack-k{color:var(--ink2)}
-.process .stack-k::before{background:var(--rule)}
+.process .stack-k,.job .txt .stack-k{color:var(--ink2)}
+.process .stack-k::before,.job .txt .stack-k::before{background:var(--rule)}
+.job .stack.process~.txt{padding-top:0}
 @media (min-width:56rem){.job-head,.final{grid-column:1/-1}}
 .anim-btns{position:absolute;right:.75rem;top:.75rem;display:flex;gap:.4rem}
 .anim-btns .anim-btn{position:static}

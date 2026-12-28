@@ -25,6 +25,8 @@ P = [
       line="A cinematic swamp, from prototype to final lighting", cover="gloomy-land", src="gloomy"),
  dict(slug="red-forest", title="Red Forest", track="games", ctx="",
       line="A cinematic with a PCG forest and a ship crash", cover="red-forest", src="red-forest"),
+ dict(slug="dystopia", title="Dystopia", track="games", ctx="",
+      line="A robot tries to jump a gap while hiding from an overseer", cover="dystopia", src="dystopia"),
  dict(slug="we-will-rock-you", title="We Will Rock You, Teatr Roma", track="live", ctx="Pagode Studio",
       line="Stage scenes for a musical in Warsaw", cover="wwry", src="We Will Rock You, Teatr Roma"),
  dict(slug="stanczyk", title="Stańczyk", track="live", ctx="Pagode Studio",
@@ -283,7 +285,7 @@ ANIMS = [
       alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
  dict(title="Red Forest", video="red-forest-crash-sequence", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html", line="A cinematic with a PCG forest and a ship crash",
       alt="Red Forest, a cinematic made in Unreal Engine: a damaged spaceship crashes over a red forest"),
- dict(title="Dystopia", video="dystopia-robot-jump", poster="dystopia-robot-jump-poster", w=1920, h=1080, href=None,
+ dict(title="Dystopia", video="dystopia-robot-jump", poster="dystopia-robot-jump-poster", w=1920, h=1080, href="work/dystopia.html",
       line="A robot tries to jump a gap while hiding from an overseer",
       alt="A robot in a foggy dystopian city jumps between ledges under a red warning light"),
 ]

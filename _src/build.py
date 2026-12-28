@@ -283,12 +283,12 @@ sv_section = f'''<section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv"
 
 # ---------- animations on the home page (order = tile order; add a dict to add a tile) ----------
 ANIMS = [
- dict(title="Red Forest", video="red-forest-crash-sequence", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html", line="A cinematic with a PCG forest and a ship crash",
+ dict(title="Red Forest", video="red-forest-crash-loop", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html", line="A cinematic with a PCG forest and a ship crash",
       alt="Red Forest, a cinematic made in Unreal Engine: a damaged spaceship crashes over a red forest"),
  dict(title="Escape", video="escape-robot-jump", poster="escape-robot-jump-poster", w=1920, h=1080, href="work/escape.html",
       line="A robot tries to jump a gap while hiding from an overseer",
       alt="A robot in a foggy dystopian city jumps between ledges under a red warning light"),
- dict(title="Gloomy Land", video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1280, h=720, href="work/gloomy-land.html", line="A cinematic swamp, from prototype to final lighting",
+ dict(title="Gloomy Land", video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1600, h=900, href="work/gloomy-land.html", line="A cinematic swamp, from prototype to final lighting",
       alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
  dict(title="Homecoming", video="homecoming-release-loop", poster="homecoming-release-loop-poster", w=1600, h=900, href="work/homecoming.html", line="A game intro cutscene in Unreal Engine, from blockout to final",
       alt="A cutscene: a woman drives a car along a forest road to a house by the lake"),

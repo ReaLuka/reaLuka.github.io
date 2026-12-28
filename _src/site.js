@@ -67,12 +67,13 @@
     var grid=document.getElementById('grid'); if(!grid)return;
     var cards=[].slice.call(grid.querySelectorAll('.card'));
     var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+    function has(c,t){return (' '+c.dataset.track+' ').indexOf(' '+t+' ')>-1;}
     function setTab(track){
       tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.track===track?'true':'false');});
-      cards.forEach(function(c){c.hidden=!(track==='all'||c.dataset.track===track);});
+      cards.forEach(function(c){c.hidden=!(track==='all'||has(c,track));});
     }
     tabs.forEach(function(b){
-      var n=b.dataset.track==='all'?cards.length:cards.filter(function(c){return c.dataset.track===b.dataset.track;}).length;
+      var n=b.dataset.track==='all'?cards.length:cards.filter(function(c){return has(c,b.dataset.track);}).length;
       var s=document.createElement('span');s.className='n';s.textContent=n;b.appendChild(s);
       b.addEventListener('click',function(){setTab(b.dataset.track);});
     });

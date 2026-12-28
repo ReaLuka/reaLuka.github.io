@@ -10,7 +10,7 @@ import time
 VER = str(int(time.time()))
 
 # ---------- project catalogue (order = grid order) ----------
-TRACKS = {"live": "Live and XR", "games": "Games", "scan": "Scanning"}
+TRACKS = {"live": "Live and XR", "games": "Games", "scan": "Scanning", "anim": "Animations"}
 P = [
  dict(slug="japanese-chest", title="Japanese chest, photogrammetry", track="scan", ctx="Personal project",
       line="From phone photos to a real-time asset", cover="japanese-chest", src="chest"),
@@ -21,13 +21,13 @@ P = [
       line="A virtual-production space scene, from concept to engine", cover="space-station", src="space-station"),
  dict(slug="gold-mining-simulator-2", title="Gold Mining Simulator 2", track="games", ctx="Code Horizon",
       line="Forests, locations and props for a first-person game", cover="gms2", src="Gold Mining Simulator 2"),
- dict(slug="gloomy-land", title="Gloomy Land", track="games", ctx="Pagode Studio side project",
+ dict(slug="gloomy-land", title="Gloomy Land", track="games", also="anim", ctx="Pagode Studio side project",
       line="A cinematic swamp, from prototype to final lighting", cover="gloomy-land", src="gloomy"),
- dict(slug="red-forest", title="Red Forest", track="games", ctx="",
+ dict(slug="red-forest", title="Red Forest", track="games", also="anim", ctx="",
       line="A cinematic with a PCG forest and a ship crash", cover="red-forest", src="red-forest"),
- dict(slug="escape", title="Escape", track="games", ctx="",
+ dict(slug="escape", title="Escape", track="games", also="anim", ctx="",
       line="A robot tries to jump a gap while hiding from an overseer", cover="escape", src="escape"),
- dict(slug="homecoming", title="Homecoming", track="games", ctx="University project",
+ dict(slug="homecoming", title="Homecoming", track="games", also="anim", ctx="University project",
       line="A cutscene in Unreal Engine, from blockout to final", cover="homecoming", src="homecoming"),
  dict(slug="we-will-rock-you", title="We Will Rock You, Teatr Roma", track="live", ctx="Pagode Studio",
       line="Stage scenes for a musical in Warsaw", cover="wwry", src="We Will Rock You, Teatr Roma"),
@@ -230,7 +230,7 @@ def card(p, pre=""):
     else:
         img = f'<div class="card-img"><img src="../assets/img/cover-{p["cover"]}.jpg" width="900" height="562" loading="lazy" alt=""></div>'
         cls = "card"
-    return f'''<a class="{cls}" href="{href}" data-track="{p["track"]}" data-tags="{html.escape(tags, quote=True)}">{img}<div class="card-b"><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["line"])}</p><span class="card-k">{html.escape(k)}</span></div></a>'''
+    return f'''<a class="{cls}" href="{href}" data-track="{p["track"]}{" " + p["also"] if p.get("also") else ""}" data-tags="{html.escape(tags, quote=True)}">{img}<div class="card-b"><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["line"])}</p><span class="card-k">{html.escape(k)}</span></div></a>'''
 
 cv_link = f'<a href="{CV_PATH}" download>CV</a>' if HAS_CV else ''
 items = "\n      ".join(
@@ -373,6 +373,7 @@ tabs = '''<div class="tabs" role="group" aria-label="Filter projects by area">
     <button type="button" data-track="scan" aria-pressed="false">Scanning</button>
     <button type="button" data-track="live" aria-pressed="false">Live and XR</button>
     <button type="button" data-track="games" aria-pressed="false">Games</button>
+    <button type="button" data-track="anim" aria-pressed="false">Animations</button>
   </div>'''
 cards = "\n    ".join(card(p) for p in P if not p.get("more"))
 work = f'''<section id="work" class="wrap" aria-labelledby="work-h">

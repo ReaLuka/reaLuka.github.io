@@ -299,7 +299,7 @@ hero2 = f'''<header class="hero scan-hero">
     <h1>Pavlo Lukianchuk</h1>
     {site_nav("home")}
   </div>
-  <p class="lede"><strong>Photogrammetry and animation 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
+  <p class="lede"><strong>Photogrammetry and animation 3D artist.</strong> I capture real objects and places as clean 3D assets, and I animate, light and render scenes in Unreal Engine and Blender. Unreal Engine professionally since 2022, Krakow.</p>
   <section id="animations" aria-label="Animations">
    <ul class="anim-grid">
 {anim_tiles}

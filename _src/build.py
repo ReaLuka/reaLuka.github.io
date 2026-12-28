@@ -283,9 +283,12 @@ ANIMS = [
       alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
  dict(title="Red Forest", video="red-forest-crash-sequence", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html", line="A cinematic with a PCG forest and a ship crash",
       alt="Red Forest, a cinematic made in Unreal Engine: a damaged spaceship crashes over a red forest"),
+ dict(title="Dystopia", video="dystopia-robot-jump", poster="dystopia-robot-jump-poster", w=1920, h=1080, href=None,
+      line="A robot tries to jump a gap while hiding from an overseer",
+      alt="A robot in a foggy dystopian city jumps between ledges under a red warning light"),
 ]
 anim_tiles = "\n".join(
-    f'''   <li class="anim"><div class="anim-v"><video disablepictureinpicture data-loop muted loop playsinline preload="metadata" poster="assets/img/{a["poster"]}.jpg" width="{a["w"]}" height="{a["h"]}" aria-label="{html.escape(a["alt"], quote=True)}"><source src="assets/video/{a["video"]}.mp4" type="video/mp4"></video><button type="button" class="anim-btn" aria-label="Pause {html.escape(a["title"], quote=True)}">Pause</button></div><div class="anim-over"><div><h2 class="anim-t">{html.escape(a["title"])}</h2><p class="anim-l">{html.escape(a["line"])}</p></div><a class="anim-a" href="{a["href"]}">See how it was made</a></div></li>'''
+    f'''   <li class="anim"><div class="anim-v"><video disablepictureinpicture data-loop muted loop playsinline preload="metadata" poster="assets/img/{a["poster"]}.jpg" width="{a["w"]}" height="{a["h"]}" aria-label="{html.escape(a["alt"], quote=True)}"><source src="assets/video/{a["video"]}.mp4" type="video/mp4"></video><button type="button" class="anim-btn" aria-label="Pause {html.escape(a["title"], quote=True)}">Pause</button></div><div class="anim-over"><div><h2 class="anim-t">{html.escape(a["title"])}</h2><p class="anim-l">{html.escape(a["line"])}</p></div>{('<a class="anim-a" href="' + a["href"] + '">See how it was made</a>') if a.get("href") else ""}</div></li>'''
     for a in ANIMS)
 
 hero2 = f'''<header class="hero scan-hero">

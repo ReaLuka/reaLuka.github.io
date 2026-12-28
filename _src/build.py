@@ -217,6 +217,9 @@ def head(title, desc, canon, og_img, depth):
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:image" content="{SITE}/assets/img/{og_img}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavlo Lukianchuk">
+<meta property="og:url" content="{SITE}/{canon}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE}/{canon}">
 <link rel="preload" href="{pre}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/site.css?v={VER}">
@@ -508,7 +511,7 @@ for i, p in enumerate(P):
         assert ul.count('<li id=') == 5, ul.count('<li id=')
         title = p["title"]
         desc = "Tours, conferences, AR and VR projects I worked on at Pagode Studio."
-        page = (head(f"{title} | Pavlo Lukianchuk", desc, f"work/{p['slug']}.html", "pink-friday-2-screens-carnival.jpg", 1)
+        page = (head(f"{title} | Pavlo Lukianchuk", desc, f"work/{p['slug']}.html", "cover-pink-friday-2.jpg", 1)
                 + pbar() + f'''
 <main class="wrap proj page-credits">
   <p class="crumb"><a href="index.html">&larr; All work</a></p>

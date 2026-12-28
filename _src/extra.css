@@ -114,3 +114,14 @@ body.lb-open{overflow:hidden}
 .anim-btn:hover{background:var(--laser);color:var(--ink);border-color:var(--laser)}
 .anim-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .anim-more{margin:1.25rem 0 0;font-size:.9375rem;color:var(--on-night2);font-style:italic}
+
+/* v5: final work on top, process below */
+.stack-k{margin:0;display:flex;align-items:center;gap:.6rem;font:700 1.0625rem/1.2 var(--display);color:var(--ink)}
+.stack-k::before{content:"";flex:none;width:1.75rem;height:3px;background:var(--laser)}
+.final{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+.final .clip,.final .vid,.final .shot>img,.final .pair{box-shadow:0 .9rem 2rem -1.1rem rgba(16,34,74,.6);border-bottom:3px solid var(--laser)}
+.process{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.process .stack-k{color:var(--ink2)}
+.process .stack-k::before{background:var(--rule)}
+.anim-btns{position:absolute;right:.75rem;top:.75rem;display:flex;gap:.4rem}
+.anim-btns .anim-btn{position:static}

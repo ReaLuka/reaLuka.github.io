@@ -102,6 +102,46 @@ pf_body = f'''
 '''
 arts["pink-friday-2"] = pf_body
 
+
+# ---------- project page stack: Final work on top, Process below ----------
+from bs4 import BeautifulSoup
+import subprocess, json as _json
+_dims = {}
+def vid_dims(src):
+    path = OUT + "/" + src
+    if path not in _dims:
+        try:
+            o = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "json", path])
+            s = _json.loads(o)["streams"][0]; _dims[path] = (s["width"], s["height"])
+        except Exception:
+            _dims[path] = None
+    return _dims[path]
+
+def restructure(body):
+    soup = BeautifulSoup(body, "html.parser")
+    # let each clip take the real shape of its video (no black bars)
+    for clip in soup.select("div.clip"):
+        v = clip.find("video"); s = v.find("source") if v else None
+        if not s or "pano" in clip.get("class", []):
+            continue
+        d = vid_dims(s["src"])
+        if d and abs(d[0] / d[1] - 16 / 9) > 0.02:
+            clip["style"] = f"aspect-ratio:{d[0]}/{d[1]}"
+    stack = soup.find("div", class_="stack")
+    if stack:
+        kids = [c for c in stack.children if getattr(c, "name", None)]
+        if len(kids) >= 2:
+            final = soup.new_tag("section", attrs={"class": "final", "aria-label": "Final work"})
+            k = soup.new_tag("h4", attrs={"class": "stack-k"}); k.string = "Final work"
+            final.append(k); final.append(kids[0].extract())
+            proc = soup.new_tag("section", attrs={"class": "process", "aria-label": "Process"})
+            k2 = soup.new_tag("h4", attrs={"class": "stack-k"}); k2.string = "Process"
+            proc.append(k2)
+            for c in kids[1:]:
+                proc.append(c.extract())
+            stack.clear(); stack.append(final); stack.append(proc)
+    return str(soup)
+
 def chips_of(body):
     return re.findall(r'<li>(.*?)</li>', body)
 
@@ -110,6 +150,7 @@ for p in P:
         p["tags"] = []
         continue
     body = arts[p["src"]] if p["src"] else arts[p["slug"]]
+    body = restructure(body)
     p["body"] = body
     if "tags" not in p:
         p["tags"] = chips_of(body)
@@ -283,18 +324,18 @@ sv_section = f'''<section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv"
 
 # ---------- animations on the home page (order = tile order; add a dict to add a tile) ----------
 ANIMS = [
- dict(title="Red Forest", video="red-forest-crash-loop", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html", line="A cinematic with a PCG forest and a ship crash",
+ dict(title="Red Forest", audio=True, video="red-forest-crash-loop", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html", line="A cinematic with a PCG forest and a ship crash",
       alt="Red Forest, a cinematic made in Unreal Engine: a damaged spaceship crashes over a red forest"),
  dict(title="Escape", video="escape-robot-jump", poster="escape-robot-jump-poster", w=1920, h=1080, href="work/escape.html",
       line="A robot tries to jump a gap while hiding from an overseer",
       alt="A robot in a foggy dystopian city jumps between ledges under a red warning light"),
- dict(title="Gloomy Land", video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1600, h=900, href="work/gloomy-land.html", line="A cinematic swamp, from prototype to final lighting",
+ dict(title="Gloomy Land", audio=True, video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1600, h=900, href="work/gloomy-land.html", line="A cinematic swamp, from prototype to final lighting",
       alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
  dict(title="Homecoming", video="homecoming-release-loop", poster="homecoming-release-loop-poster", w=1600, h=900, href="work/homecoming.html", line="A game intro cutscene in Unreal Engine, from blockout to final",
       alt="A cutscene: a woman drives a car along a forest road to a house by the lake"),
 ]
 anim_tiles = "\n".join(
-    f'''   <li class="anim"><div class="anim-v"><video disablepictureinpicture data-loop muted loop playsinline preload="metadata" poster="assets/img/{a["poster"]}.jpg" width="{a["w"]}" height="{a["h"]}" aria-label="{html.escape(a["alt"], quote=True)}"><source src="assets/video/{a["video"]}.mp4" type="video/mp4"></video><button type="button" class="anim-btn" aria-label="Pause {html.escape(a["title"], quote=True)}">Pause</button></div><div class="anim-over"><div><h2 class="anim-t">{html.escape(a["title"])}</h2><p class="anim-l">{html.escape(a["line"])}</p></div>{('<a class="anim-a" href="' + a["href"] + '">See how it was made</a>') if a.get("href") else ""}</div></li>'''
+    f'''   <li class="anim"><div class="anim-v"><video disablepictureinpicture data-loop muted loop playsinline preload="metadata" poster="assets/img/{a["poster"]}.jpg" width="{a["w"]}" height="{a["h"]}" aria-label="{html.escape(a["alt"], quote=True)}"><source src="assets/video/{a["video"]}.mp4" type="video/mp4"></video><div class="anim-btns">{('<button type="button" class="anim-btn anim-snd" aria-label="Turn on sound for ' + html.escape(a["title"], quote=True) + '">Unmute</button>') if a.get("audio") else ""}<button type="button" class="anim-btn anim-pause" aria-label="Pause {html.escape(a["title"], quote=True)}">Pause</button></div></div><div class="anim-over"><div><h2 class="anim-t">{html.escape(a["title"])}</h2><p class="anim-l">{html.escape(a["line"])}</p></div>{('<a class="anim-a" href="' + a["href"] + '">See how it was made</a>') if a.get("href") else ""}</div></li>'''
     for a in ANIMS)
 
 hero2 = f'''<header class="hero scan-hero">
@@ -455,4 +496,19 @@ open(OUT + "/assets/site.css", "w", encoding="utf-8").write(css)
 shutil.copy(ROOT + "/site.js", OUT + "/assets/site.js")
 shutil.copy(ROOT + "/viewer.js", OUT + "/assets/viewer.js")
 shutil.copy(ROOT + "/viewer-core.js", OUT + "/assets/viewer-core.js")
+
+# ---------- version media URLs so browsers never keep an old file ----------
+import hashlib, glob
+_h = {}
+def _ver(rel):
+    f = OUT + "/" + rel
+    if f not in _h:
+        _h[f] = hashlib.md5(open(f, "rb").read()).hexdigest()[:8] if os.path.exists(f) else ""
+    return _h[f]
+_pat = re.compile(r'((?:\.\./)?)(assets/(?:video|img)/[^"\'\s)?]+\.(?:mp4|jpg|png|webp))(?=["\'\s)])')
+for f in glob.glob(OUT + "/*.html") + glob.glob(OUT + "/work/*.html") + glob.glob(OUT + "/scans/*.html"):
+    t = open(f, encoding="utf-8").read()
+    t2 = _pat.sub(lambda m: m.group(1) + m.group(2) + ("?v=" + _ver(m.group(2)) if _ver(m.group(2)) else ""), t)
+    if t2 != t:
+        open(f, "w", encoding="utf-8").write(t2)
 print("built", len(P), "projects; home bytes", len(home))

@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#10224a">
 <meta property="og:title" content="Japanese chest, photogrammetry | Pavlo Lukianchuk">
 <meta property="og:description" content="A game-ready asset made with a full photogrammetry pipeline, from capture to real time. The aim was to keep all the detail of a traditional Japanese chest while making it light enough for a real-time scene.">
-<meta property="og:image" content="https://realuka.github.io/assets/img/cover-japanese-chest.jpg">
+<meta property="og:image" content="https://realuka.github.io/assets/img/cover-japanese-chest.jpg?v=72266433">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://realuka.github.io/work/japanese-chest.html">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1798498978">
+<link rel="stylesheet" href="../assets/site.css?v=1798499680">
 </head>
 <body>
 <header class="pbar"><div class="wrap"><a class="brand" href="../index.html">Pavlo Lukianchuk</a><nav class="nav" aria-label="Site"><a href="../index.html#animations">Animations</a><a href="index.html" aria-current="true">All work</a><a href="../index.html#credits">Credits and tools</a><a href="../index.html#experience">Experience</a><a href="#contact">Contact</a><a href="../assets/Pavlo-Lukianchuk-CV.pdf" download>CV</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav></div></header>
@@ -20,30 +20,21 @@
 <main class="wrap proj">
   <p class="crumb"><a href="index.html">&larr; All work</a></p>
   <article class="job" id="japanese-chest">
-      <div class="stack">
-        <figure class="shot"><img src="../assets/img/japanese-chest-substance-render.jpg" width="1920" height="1080" loading="lazy" alt="The finished Japanese wooden chest with a painted lid, rendered in Substance Painter"><figcaption>The finished chest, rendered in Substance Painter.</figcaption></figure>
-        <figure class="shot"><img src="../assets/img/japanese-chest-wireframe.jpg" width="1428" height="1043" loading="lazy" alt="The textured chest in Substance Painter with the low-poly wireframe drawn over the material"><figcaption>The optimized low-poly mesh, shown as a wireframe.</figcaption></figure>
-        <figure class="shot"><img src="../assets/img/japanese-chest-clay-render.jpg" width="1920" height="1080" loading="lazy" alt="A clay render of the chest showing the fine scanned detail"><figcaption>The scan detail, shown as a clay render.</figcaption></figure>
-        <div class="pair">
-          <figure class="shot"><img src="../assets/img/japanese-chest-capture-setup.jpg" width="1400" height="1050" loading="lazy" alt="The chest on a table covered with a blue towel, ready to be photographed"><figcaption>The capture setup: a towel gives a clean, uniform background.</figcaption></figure>
-          <figure class="shot"><img src="../assets/img/japanese-chest-darktable.jpg" width="1800" height="1012" loading="lazy" alt="Darktable showing a photo of the chest and a filmstrip of the dataset"><figcaption>Balancing exposure and color across the dataset in Darktable.</figcaption></figure>
-        </div>
-        <figure class="shot"><img src="../assets/img/japanese-chest-realitycapture.jpg" width="1800" height="1012" loading="lazy" alt="RealityCapture with the aligned cameras around the chest and the photo list"><figcaption>Aligned cameras around the chest in RealityCapture.</figcaption></figure>
-        <figure class="shot"><img src="../assets/img/japanese-chest-blender-retopology.jpg" width="1800" height="979" loading="lazy" alt="Blender showing the retopologized chest next to the dense raw scan mesh"><figcaption>The retopologized mesh next to the raw scan mesh in Blender.</figcaption></figure>
-        <figure class="shot"><img src="../assets/img/japanese-chest-substance-painter.jpg" width="1800" height="725" loading="lazy" alt="Substance Painter with the textured chest and its layer stack"><figcaption>Texturing the chest in Substance Painter.</figcaption></figure>
-        <figure class="shot small"><img src="../assets/img/japanese-chest-unreal.png" width="416" height="174" loading="lazy" alt="The Unreal Engine content browser with the chest static mesh and its three textures"><figcaption>The chest in Unreal Engine: one static mesh and three textures.</figcaption></figure>
-      </div>
-      <div class="txt">
-        <h1>Japanese chest, photogrammetry</h1>
-        <p class="meta">Personal project</p>
-        <p class="lead">A game-ready asset made with a full photogrammetry pipeline, from capture to real time. The aim was to keep all the detail of a traditional Japanese chest while making it light enough for a real-time scene.</p>
-        <p>I shot the dataset on a phone from top, eye-level and low angles, then balanced exposure and color across all photos in Darktable so the reconstruction stays reliable.</p>
-        <p>In RealityCapture I built a high-poly mesh and cleaned the scanning artifacts. I retopologized it by hand in Blender, with more geometry around the silhouette, then brought it back into RealityCapture to reproject the diffuse and normal maps from the raw scan. A final pass in Blender fixed shading and small surface errors.</p>
-        <p>In Substance Painter I created the textures: I processed the scanned diffuse color and built material layers for the wood, the worn painted metal and the dirt, then exported the base color, normal and packed AO, roughness and metallic maps.</p>
-        <p>To keep the asset light, I pack the textures: the engine gets just three maps, base color, normal and one packed map with ambient occlusion in the red channel, roughness in green and metallic in blue. One packed texture instead of three separate ones saves memory and texture reads in the shader.</p>
-        <ul class="chips"><li>RealityCapture</li><li>Blender</li><li>Substance Painter</li><li>Darktable</li><li>Unreal Engine</li></ul>
-      </div>
-    </article>
+<div class="stack"><section aria-label="Final work" class="final"><h4 class="stack-k">Final work</h4><figure class="shot"><img alt="The finished Japanese wooden chest with a painted lid, rendered in Substance Painter" height="1080" loading="lazy" src="../assets/img/japanese-chest-substance-render.jpg?v=19ee3b46" width="1920"/><figcaption>The finished chest, rendered in Substance Painter.</figcaption></figure></section><section aria-label="Process" class="process"><h4 class="stack-k">Process</h4><figure class="shot"><img alt="The textured chest in Substance Painter with the low-poly wireframe drawn over the material" height="1043" loading="lazy" src="../assets/img/japanese-chest-wireframe.jpg?v=862112c1" width="1428"/><figcaption>The optimized low-poly mesh, shown as a wireframe.</figcaption></figure><figure class="shot"><img alt="A clay render of the chest showing the fine scanned detail" height="1080" loading="lazy" src="../assets/img/japanese-chest-clay-render.jpg?v=bc8a6f6b" width="1920"/><figcaption>The scan detail, shown as a clay render.</figcaption></figure><div class="pair">
+<figure class="shot"><img alt="The chest on a table covered with a blue towel, ready to be photographed" height="1050" loading="lazy" src="../assets/img/japanese-chest-capture-setup.jpg?v=4cd9d4e4" width="1400"/><figcaption>The capture setup: a towel gives a clean, uniform background.</figcaption></figure>
+<figure class="shot"><img alt="Darktable showing a photo of the chest and a filmstrip of the dataset" height="1012" loading="lazy" src="../assets/img/japanese-chest-darktable.jpg?v=f7c9e0ab" width="1800"/><figcaption>Balancing exposure and color across the dataset in Darktable.</figcaption></figure>
+</div><figure class="shot"><img alt="RealityCapture with the aligned cameras around the chest and the photo list" height="1012" loading="lazy" src="../assets/img/japanese-chest-realitycapture.jpg?v=9fe0bfec" width="1800"/><figcaption>Aligned cameras around the chest in RealityCapture.</figcaption></figure><figure class="shot"><img alt="Blender showing the retopologized chest next to the dense raw scan mesh" height="979" loading="lazy" src="../assets/img/japanese-chest-blender-retopology.jpg?v=85536130" width="1800"/><figcaption>The retopologized mesh next to the raw scan mesh in Blender.</figcaption></figure><figure class="shot"><img alt="Substance Painter with the textured chest and its layer stack" height="725" loading="lazy" src="../assets/img/japanese-chest-substance-painter.jpg?v=cfcf0a1a" width="1800"/><figcaption>Texturing the chest in Substance Painter.</figcaption></figure><figure class="shot small"><img alt="The Unreal Engine content browser with the chest static mesh and its three textures" height="174" loading="lazy" src="../assets/img/japanese-chest-unreal.png?v=329073bc" width="416"/><figcaption>The chest in Unreal Engine: one static mesh and three textures.</figcaption></figure></section></div>
+<div class="txt">
+<h1>Japanese chest, photogrammetry</h1>
+<p class="meta">Personal project</p>
+<p class="lead">A game-ready asset made with a full photogrammetry pipeline, from capture to real time. The aim was to keep all the detail of a traditional Japanese chest while making it light enough for a real-time scene.</p>
+<p>I shot the dataset on a phone from top, eye-level and low angles, then balanced exposure and color across all photos in Darktable so the reconstruction stays reliable.</p>
+<p>In RealityCapture I built a high-poly mesh and cleaned the scanning artifacts. I retopologized it by hand in Blender, with more geometry around the silhouette, then brought it back into RealityCapture to reproject the diffuse and normal maps from the raw scan. A final pass in Blender fixed shading and small surface errors.</p>
+<p>In Substance Painter I created the textures: I processed the scanned diffuse color and built material layers for the wood, the worn painted metal and the dirt, then exported the base color, normal and packed AO, roughness and metallic maps.</p>
+<p>To keep the asset light, I pack the textures: the engine gets just three maps, base color, normal and one packed map with ambient occlusion in the red channel, roughness in green and metallic in blue. One packed texture instead of three separate ones saves memory and texture reads in the shader.</p>
+<ul class="chips"><li>RealityCapture</li><li>Blender</li><li>Substance Painter</li><li>Darktable</li><li>Unreal Engine</li></ul>
+</div>
+</article>
   <nav class="pn" aria-label="Other projects"><a href="more-live-work.html"><span>Previous project</span><b>More live and XR work</b></a><a class="nx" href="pink-friday-2.html"><span>Next project</span><b>Nicki Minaj, Pink Friday 2 World Tour</b></a></nav>
 
 </main>
@@ -56,6 +47,6 @@
   </section>
   <footer><div class="wrap">&copy; Pavlo Lukianchuk</div></footer>
 </div>
-<script src="../assets/site.js?v=1798498978" defer></script>
+<script src="../assets/site.js?v=1798499680" defer></script>
 </body>
 </html>

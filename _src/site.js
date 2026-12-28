@@ -30,10 +30,32 @@
     v.addEventListener('play',label);v.addEventListener('pause',label);label();
   })();
 
+  /* ---- home animations: sound button on clips that have an audio track ---- */
+  (function(){
+    var tiles=[].slice.call(document.querySelectorAll('.anim-v'));
+    function paint(w){
+      var v=w.querySelector('video'), s=w.querySelector('.anim-snd'); if(!s)return;
+      var name=(s.getAttribute('aria-label')||'').replace(/^(Turn on sound for|Mute)\s*/,'');
+      s.textContent=v.muted?'Unmute':'Mute';
+      s.setAttribute('aria-label',(v.muted?'Turn on sound for ':'Mute ')+name);
+    }
+    tiles.forEach(function(w){
+      var v=w.querySelector('video'), s=w.querySelector('.anim-snd'); if(!v||!s)return;
+      s.addEventListener('click',function(){
+        if(v.muted){
+          tiles.forEach(function(o){var ov=o.querySelector('video'); if(ov&&ov!==v&&!ov.muted){ov.muted=true;paint(o);}});
+          v.muted=false; v.volume=1; if(v.paused){v.play();}
+        }else{v.muted=true;}
+        paint(w);
+      });
+      paint(w);
+    });
+  })();
+
   /* ---- home animations: one pause button per clip ---- */
   (function(){
     [].forEach.call(document.querySelectorAll('.anim-v'),function(w){
-      var v=w.querySelector('video'), b=w.querySelector('.anim-btn'); if(!v||!b)return;
+      var v=w.querySelector('video'), b=w.querySelector('.anim-pause'); if(!v||!b)return;
       var name=(b.getAttribute('aria-label')||'').replace(/^(Pause|Play)\s*/,'');
       function label(){var p=v.paused;b.textContent=p?'Play':'Pause';b.setAttribute('aria-label',(p?'Play ':'Pause ')+name);}
       b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});

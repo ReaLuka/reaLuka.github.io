@@ -299,7 +299,7 @@ hero2 = f'''<header class="hero scan-hero">
     <h1>Pavlo Lukianchuk</h1>
     {site_nav("home")}
   </div>
-  <p class="lede"><strong>Photogrammetry and real-time 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
+  <p class="lede"><strong>Photogrammetry and animation 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
   <section id="animations" aria-label="Animations">
    <ul class="anim-grid">
 {anim_tiles}
@@ -355,9 +355,9 @@ work_teaser = '''<section class="wrap" aria-labelledby="wt-h">
 </section>
 '''
 
-home_desc = "Photogrammetry and real-time 3D artist in Krakow. Unreal Engine cinematics and environments, stage and virtual-production scenes."
+home_desc = "Photogrammetry and animation 3D artist in Krakow. Unreal Engine cinematics and environments, stage and virtual-production scenes."
 imap = ""  # the 3D viewer lives on the hidden /scans/ page
-home = (head("Pavlo Lukianchuk | Photogrammetry and real-time 3D artist", home_desc, "", "gloomy-land-hero-poster.jpg", 0)
+home = (head("Pavlo Lukianchuk | Photogrammetry and animation 3D artist", home_desc, "", "gloomy-land-hero-poster.jpg", 0)
         + "\n" + hero2 + "\n\n<main>\n" + work_teaser + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + tail(0, imap))
 if HAS_CV:
     home = home.replace("CV on request.", 'CV: <a href="' + CV_PATH + '" download>download PDF</a>.')

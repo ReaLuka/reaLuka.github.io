@@ -115,13 +115,20 @@ body.lb-open{overflow:hidden}
 .anim-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .anim-more{margin:1.25rem 0 0;font-size:.9375rem;color:var(--on-night2);font-style:italic}
 
-/* v5: final work on top, process below */
+/* v5: header, a big Final work panel, then process beside the text */
 .stack-k{margin:0;display:flex;align-items:center;gap:.6rem;font:700 1.0625rem/1.2 var(--display);color:var(--ink)}
 .stack-k::before{content:"";flex:none;width:1.75rem;height:3px;background:var(--laser)}
-.final{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
-.final .clip,.final .vid,.final .shot>img,.final .pair{box-shadow:0 .9rem 2rem -1.1rem rgba(16,34,74,.6);border-bottom:3px solid var(--laser)}
-.process{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.job-head{margin-bottom:1.25rem}
+.job-head h3{margin:0}
+.final{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;margin:0 0 1.75rem;padding:clamp(.85rem,2.2vw,1.5rem);background:var(--night);color:var(--on-night);border-bottom:4px solid var(--laser)}
+.final .stack-k{color:var(--on-night)}
+.final .figcap,.final figcaption{color:#c5cfe3}
+.job .final .clip,.job .final .shot,.job .final .vid,.job .final .pair{grid-column:auto;margin:0}
+.final .clip,.final .vid{max-height:min(80vh,46rem)}
+.final .shot>img{width:100%;height:auto;max-height:min(80vh,46rem);object-fit:contain;background:#0a1530}
+.process{align-content:start}
 .process .stack-k{color:var(--ink2)}
 .process .stack-k::before{background:var(--rule)}
+@media (min-width:56rem){.job-head,.final{grid-column:1/-1}}
 .anim-btns{position:absolute;right:.75rem;top:.75rem;display:flex;gap:.4rem}
 .anim-btns .anim-btn{position:static}

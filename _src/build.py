@@ -125,21 +125,27 @@ def restructure(body):
         if not s or "pano" in clip.get("class", []):
             continue
         d = vid_dims(s["src"])
-        if d and abs(d[0] / d[1] - 16 / 9) > 0.02:
+        if d and 1.6 <= d[0] / d[1] <= 2.5 and abs(d[0] / d[1] - 16 / 9) > 0.02:
             clip["style"] = f"aspect-ratio:{d[0]}/{d[1]}"
     stack = soup.find("div", class_="stack")
+    txt = soup.find("div", class_="txt")
     if stack:
         kids = [c for c in stack.children if getattr(c, "name", None)]
         if len(kids) >= 2:
+            head = soup.new_tag("header", attrs={"class": "job-head"})
+            if txt:
+                for sel in ("h3", "p.meta", "p.lead"):
+                    el = txt.select_one(sel)
+                    if el:
+                        head.append(el.extract())
             final = soup.new_tag("section", attrs={"class": "final", "aria-label": "Final work"})
             k = soup.new_tag("h4", attrs={"class": "stack-k"}); k.string = "Final work"
             final.append(k); final.append(kids[0].extract())
-            proc = soup.new_tag("section", attrs={"class": "process", "aria-label": "Process"})
             k2 = soup.new_tag("h4", attrs={"class": "stack-k"}); k2.string = "Process"
-            proc.append(k2)
-            for c in kids[1:]:
-                proc.append(c.extract())
-            stack.clear(); stack.append(final); stack.append(proc)
+            stack["class"] = ["stack", "process"]
+            stack.insert(0, k2)
+            stack.insert_before(head)
+            stack.insert_before(final)
     return str(soup)
 
 def chips_of(body):

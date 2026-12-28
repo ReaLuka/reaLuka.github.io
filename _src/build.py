@@ -27,8 +27,8 @@ P = [
       line="A cinematic with a PCG forest and a ship crash", cover="red-forest", src="red-forest"),
  dict(slug="escape", title="Escape", track="games", ctx="",
       line="A robot tries to jump a gap while hiding from an overseer", cover="escape", src="escape"),
- dict(slug="drive", title="Drive", track="games", ctx="University project",
-      line="A cutscene in Unreal Engine, from blockout to final", cover="drive", src="drive"),
+ dict(slug="homecoming", title="Homecoming", track="games", ctx="University project",
+      line="A cutscene in Unreal Engine, from blockout to final", cover="homecoming", src="homecoming"),
  dict(slug="we-will-rock-you", title="We Will Rock You, Teatr Roma", track="live", ctx="Pagode Studio",
       line="Stage scenes for a musical in Warsaw", cover="wwry", src="We Will Rock You, Teatr Roma"),
  dict(slug="stanczyk", title="Stańczyk", track="live", ctx="Pagode Studio",
@@ -290,7 +290,7 @@ ANIMS = [
       alt="A robot in a foggy dystopian city jumps between ledges under a red warning light"),
  dict(title="Gloomy Land", video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1280, h=720, href="work/gloomy-land.html", line="A cinematic swamp, from prototype to final lighting",
       alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
- dict(title="Drive", video="drive-release-loop", poster="drive-release-loop-poster", w=1600, h=900, href="work/drive.html", line="A cutscene in Unreal Engine, from blockout to final",
+ dict(title="Homecoming", video="homecoming-release-loop", poster="homecoming-release-loop-poster", w=1600, h=900, href="work/homecoming.html", line="A cutscene in Unreal Engine, from blockout to final",
       alt="A cutscene: a woman drives a car along a forest road to a house by the lake"),
 ]
 anim_tiles = "\n".join(

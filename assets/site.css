@@ -325,6 +325,7 @@ body.lb-open{overflow:hidden}
 @media (min-width:56rem){.job-head,.final{grid-column:1/-1}}
 .anim-btns{position:absolute;right:.75rem;top:.75rem;display:flex;gap:.4rem}
 .anim-btns .anim-btn{position:static}
+.final.multi{gap:1.25rem}
 
 
 /* ===== v3: photogrammetry viewer on the home page ===== */

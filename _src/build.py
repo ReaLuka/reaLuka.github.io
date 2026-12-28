@@ -117,7 +117,16 @@ def vid_dims(src):
             _dims[path] = None
     return _dims[path]
 
-def restructure(body):
+FINAL_CAPS = {
+    "pink-friday-2": ["Screen scene: a dark carnival.", "Screen scene: a night city.", "Screen scene: a rainy forest at night."],
+    "we-will-rock-you": ["A stage scene: a ruined city at night."],
+    "kurozweki-museum": ["Spring.", "Summer.", "Autumn.", "Winter at night."],
+    "weasel-studio": ["A house in a forest clearing."],
+    "pan-kleks": ["The same scene in misty autumn."],
+}
+NO_FINAL = {"gold-mining-simulator-2"}
+
+def restructure(body, slug=""):
     soup = BeautifulSoup(body, "html.parser")
     # let each clip take the real shape of its video (no black bars)
     for clip in soup.select("div.clip"):
@@ -131,7 +140,25 @@ def restructure(body):
     txt = soup.find("div", class_="txt")
     if stack:
         kids = [c for c in stack.children if getattr(c, "name", None)]
-        if len(kids) >= 2:
+        if slug in FINAL_CAPS:
+            finals = []
+            for cap in FINAL_CAPS[slug]:
+                hit = [f for f in stack.find_all("figure", class_="shot") if f.find("figcaption") and f.find("figcaption").get_text().strip() == cap]
+                assert hit, (slug, cap)
+                fig = hit[0]; par = fig.parent
+                finals.append(fig.extract())
+                if par is not stack and "pair" in par.get("class", []):
+                    left = [c for c in par.children if getattr(c, "name", None)]
+                    if len(left) == 1:
+                        par.replace_with(left[0].extract())
+                    elif not left:
+                        par.decompose()
+            kids = [c for c in stack.children if getattr(c, "name", None)]
+        elif slug in NO_FINAL:
+            finals = None
+        else:
+            finals = [kids[0]]; kids = kids[1:]
+        if finals and len(kids) >= 1:
             head = soup.new_tag("header", attrs={"class": "job-head"})
             jl = soup.new_tag("div", attrs={"class": "jh-l"}); jr = soup.new_tag("div", attrs={"class": "jh-r"})
             if txt:
@@ -150,7 +177,11 @@ def restructure(body):
                 head.append(jr)
             final = soup.new_tag("section", attrs={"class": "final", "aria-label": "Final work"})
             k = soup.new_tag("h4", attrs={"class": "stack-k"}); k.string = "Final work"
-            final.append(k); final.append(kids[0].extract())
+            final.append(k)
+            for f in finals:
+                final.append(f.extract())
+            if len(finals) > 1:
+                final["class"] = ["final", "multi"]
             k2 = soup.new_tag("h4", attrs={"class": "stack-k"}); k2.string = "Process"
             stack["class"] = ["stack", "process"]
             stack.insert(0, k2)
@@ -166,7 +197,7 @@ for p in P:
         p["tags"] = []
         continue
     body = arts[p["src"]] if p["src"] else arts[p["slug"]]
-    body = restructure(body)
+    body = restructure(body, p["slug"])
     p["body"] = body
     if "tags" not in p:
         p["tags"] = chips_of(body)

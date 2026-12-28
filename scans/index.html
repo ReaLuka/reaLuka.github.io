@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scans | Pavlo Lukianchuk</title>
+<meta name="description" content="Interactive photogrammetry scans.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10224a">
+<meta property="og:title" content="Scans | Pavlo Lukianchuk">
+<meta property="og:description" content="Interactive photogrammetry scans.">
+<meta property="og:image" content="https://realuka.github.io/assets/img/japanese-chest-substance-render.jpg">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://realuka.github.io/scans/">
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=1798472178">
+</head>
+<body>
+<header class="hero scan-hero">
+ <div class="wrap">
+  <div class="hero-top">
+    <h1>Scans</h1>
+    <nav class="nav" aria-label="Site"><a href="../index.html#animations">Animations</a><a href="../work/">All work</a><a href="../index.html#credits">Credits and tools</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a href="../assets/Pavlo-Lukianchuk-CV.pdf" download>CV</a><a href="https://www.behance.net/pasha_lukalex">Behance</a></nav>
+  </div>
+  <p class="lede">Interactive photogrammetry scans. This page is not linked from the main site yet.</p>
+  <section class="sv" id="sv" aria-label="Photogrammetry viewer" data-draco="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/gltf/" data-ver="1798472178">
+    <div class="sv-list" id="scans">
+      <p class="sv-k">Scans <span>1</span></p>
+      <ol>
+      <li><button type="button" class="sv-item" aria-pressed="false" data-src="../assets/models/japanese-chest.glb?v=07621b1c97" data-size="13846564" data-tris="2140" data-verts="1142" data-tex="2048" data-texh="2048" data-poster="../assets/img/scan-japanese-chest-poster.jpg" data-thumb="../assets/img/scan-japanese-chest-thumb.jpg" data-meta="" data-href="../work/japanese-chest.html" data-rot="0"><img src="../assets/img/scan-japanese-chest-thumb.jpg" alt="" loading="lazy" width="300" height="300"><b>Japanese chest</b></button></li>
+      <li class="sv-next">Coming soon</li>
+      </ol>
+      <p class="sv-help">Drag to orbit. Scroll or pinch to zoom. <b>Shift + drag</b> moves the light. Keys <b>1 to 8</b> switch the view.</p>
+    </div>
+    <div class="sv-stage">
+      <canvas aria-label="Interactive 3D preview of the selected scan"></canvas>
+      <img class="sv-poster" src="../assets/img/scan-japanese-chest-poster.jpg" alt="Japanese chest, still preview">
+      <button type="button" class="sv-go">Load 3D preview <span></span></button>
+      <div class="sv-modes" role="toolbar" aria-label="View mode"><button type="button" data-mode="lit" aria-pressed="true"><kbd>1</kbd><span>Lit</span></button><button type="button" data-mode="albedo" aria-pressed="false"><kbd>2</kbd><span>Base color</span></button><button type="button" data-mode="normal" aria-pressed="false"><kbd>3</kbd><span>Normal</span></button><button type="button" data-mode="rough" aria-pressed="false"><kbd>4</kbd><span>Roughness</span></button><button type="button" data-mode="metal" aria-pressed="false"><kbd>5</kbd><span>Metallic</span></button><button type="button" data-mode="ao" aria-pressed="false"><kbd>6</kbd><span>AO</span></button><button type="button" data-mode="clay" aria-pressed="false"><kbd>7</kbd><span>Clay</span></button><button type="button" data-mode="wire" aria-pressed="false"><kbd>8</kbd><span>Wireframe</span></button></div>
+      <div class="sv-tools">
+        <label class="sv-light"><span>Light</span><input type="range" id="sv-light" min="0" max="359" value="46"></label>
+        <button type="button" class="sv-reset">Reset view</button>
+        <button type="button" class="sv-fs">Full screen</button>
+      </div>
+      <div class="sv-info"><p class="sv-title"></p><ul class="sv-stats"></ul><p class="sv-acts"><a class="sv-link" href="#" hidden>How it was made</a><a class="sv-dl" href="#" download hidden>Download .glb</a></p></div>
+      <div class="sv-load" role="status" aria-live="polite"><span>Loading viewer</span><i></i></div>
+      <noscript><p class="sv-noscript">The 3D viewer needs JavaScript. <a href="../work/japanese-chest.html">See the scan as images</a>.</p></noscript>
+      <p class="sv-nogl-msg">Your browser can't show 3D here. <a href="../work/japanese-chest.html">See the scan as images</a>.</p>
+    </div>
+</section>
+ </div>
+</header>
+<footer><div class="wrap">&copy; Pavlo Lukianchuk</div></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module" src="../assets/viewer.js?v=1798472178"></script>
+<script src="../assets/site.js?v=1798472178" defer></script>
+</body>
+</html>

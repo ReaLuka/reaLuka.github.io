@@ -239,26 +239,19 @@ mode_btns = "".join(f'<button type="button" data-mode="{k}" aria-pressed="{str(k
 # one nav for every page: same items, same order, same look
 BEHANCE = "https://www.behance.net/pasha_lukalex"
 NAV_HREFS = {
-    "home": dict(scans="#scans", work="work/", credits="#credits", exp="#experience", contact="#contact", cv=CV_PATH),
-    "work": dict(scans="../index.html#scans", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
-    "proj": dict(scans="../index.html#scans", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
+    "home": dict(scans="#animations", work="work/", credits="#credits", exp="#experience", contact="#contact", cv=CV_PATH),
+    "work": dict(scans="../index.html#animations", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
+    "scans": dict(scans="../index.html#animations", work="../work/", credits="../index.html#credits", exp="../index.html#experience", contact="../index.html#contact", cv="../" + CV_PATH),
+    "proj": dict(scans="../index.html#animations", work="index.html", credits="../index.html#credits", exp="../index.html#experience", contact="#contact", cv="../" + CV_PATH),
 }
 def site_nav(kind):
     h = NAV_HREFS[kind]
     cur = {"work": ' aria-current="page"', "proj": ' aria-current="true"'}.get(kind, "")
     cv = f'<a href="{h["cv"]}" download>CV</a>' if HAS_CV else ""
-    return (f'<nav class="nav" aria-label="Site"><a href="{h["scans"]}">Scans</a><a href="{h["work"]}"{cur}>All work</a>'
+    return (f'<nav class="nav" aria-label="Site"><a href="{h["scans"]}">Animations</a><a href="{h["work"]}"{cur}>All work</a>'
             f'<a href="{h["credits"]}">Credits and tools</a><a href="{h["exp"]}">Experience</a><a href="{h["contact"]}">Contact</a>{cv}<a href="{BEHANCE}">Behance</a></nav>')
 
-hero2 = f'''<header class="hero scan-hero">
- <div class="wrap">
-  <div class="hero-top">
-    <h1>Pavlo Lukianchuk</h1>
-    {site_nav("home")}
-  </div>
-  <p class="lede"><strong>Photogrammetry and real-time 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
-
-  <section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv" aria-label="Photogrammetry viewer" data-draco="{CDN}/examples/jsm/libs/draco/gltf/" data-ver="{VER}">
+sv_section = f'''<section class="sv{"" if HAVE_MODELS else " sv-empty"}" id="sv" aria-label="Photogrammetry viewer" data-draco="{CDN}/examples/jsm/libs/draco/gltf/" data-ver="{VER}">
     <div class="sv-list" id="scans">
       <p class="sv-k">Scans <span>{len(MODELS)}</span></p>
       <ol>
@@ -282,9 +275,60 @@ hero2 = f'''<header class="hero scan-hero">
       <noscript><p class="sv-noscript">The 3D viewer needs JavaScript. <a href="work/japanese-chest.html">See the scan as images</a>.</p></noscript>
       <p class="sv-nogl-msg">Your browser can't show 3D here. <a href="work/japanese-chest.html">See the scan as images</a>.</p>
     </div>
+</section>'''
+
+# ---------- animations on the home page (order = tile order; add a dict to add a tile) ----------
+ANIMS = [
+ dict(title="Gloomy Land", video="gloomy-land-hero-loop", poster="gloomy-land-hero-poster", w=1280, h=720, href="work/gloomy-land.html",
+      alt="Gloomy Land, a cinematic swamp scene made in Unreal Engine"),
+ dict(title="Red Forest", video="red-forest-crash-sequence", poster="red-forest-crash-sequence-poster", w=1600, h=800, href="work/red-forest.html",
+      alt="Red Forest, a cinematic made in Unreal Engine: a damaged spaceship crashes over a red forest"),
+]
+anim_tiles = "\n".join(
+    f'''   <li class="anim"><div class="anim-v"><video disablepictureinpicture data-loop muted loop playsinline preload="metadata" poster="assets/img/{a["poster"]}.jpg" width="{a["w"]}" height="{a["h"]}" aria-label="{html.escape(a["alt"], quote=True)}"><source src="assets/video/{a["video"]}.mp4" type="video/mp4"></video><button type="button" class="anim-btn" aria-label="Pause {html.escape(a["title"], quote=True)}">Pause</button></div>
+   <p class="anim-cap"><b>{html.escape(a["title"])}</b> <a href="{a["href"]}">See how it was made</a></p></li>'''
+    for a in ANIMS)
+
+hero2 = f'''<header class="hero scan-hero">
+ <div class="wrap">
+  <div class="hero-top">
+    <h1>Pavlo Lukianchuk</h1>
+    {site_nav("home")}
+  </div>
+  <p class="lede"><strong>Photogrammetry and real-time 3D artist.</strong> I capture real objects and places and turn them into clean assets that run in real time. Unreal Engine professionally since 2022, Krakow.</p>
+  <section id="animations" aria-label="Animations">
+   <ul class="anim-grid">
+{anim_tiles}
+   </ul>
+   <p class="anim-more">More animations are on the way.</p>
   </section>
  </div>
 </header>'''
+
+# hidden page: the 3D scan viewer, not linked from anywhere, kept out of search
+def deeper(h):
+    return h.replace('"assets/', '"../assets/').replace('"work/', '"../work/')
+scans_page = (head("Scans | Pavlo Lukianchuk", "Interactive photogrammetry scans.", "scans/", "japanese-chest-substance-render.jpg", 1)
+    .replace('<meta name="theme-color"', '<meta name="robots" content="noindex, nofollow">\n<meta name="theme-color"', 1)
+    + f'''<header class="hero scan-hero">
+ <div class="wrap">
+  <div class="hero-top">
+    <h1>Scans</h1>
+    {site_nav("scans")}
+  </div>
+  <p class="lede">Interactive photogrammetry scans. This page is not linked from the main site yet.</p>
+  {deeper(sv_section)}
+ </div>
+</header>
+<footer><div class="wrap">&copy; Pavlo Lukianchuk</div></footer>
+<script type="importmap">{{"imports":{{"three":"{CDN}/build/three.module.js","three/addons/":"{CDN}/examples/jsm/"}}}}</script>
+<script type="module" src="../assets/viewer.js?v={VER}"></script>
+<script src="../assets/site.js?v={VER}" defer></script>
+</body>
+</html>
+''')
+os.makedirs(OUT + "/scans", exist_ok=True)
+open(OUT + "/scans/index.html", "w", encoding="utf-8").write(scans_page)
 
 glance2 = glance.replace('<section class="wrap glance" aria-labelledby="glance-h">', '<section id="credits" class="wrap glance" aria-labelledby="glance-h">')
 links = {
@@ -302,14 +346,14 @@ print("linked credits:", glance2.count('<li><b><a href="work/'))
 
 work_teaser = '''<section class="wrap" aria-labelledby="wt-h">
   <h2 class="big" id="wt-h">Work</h2>
-  <p class="sec-lede">Stage and virtual-production scenes, game environments and more scans, each with the full process.</p>
+  <p class="sec-lede">Stage and virtual-production scenes, game environments and photogrammetry, each with the full process.</p>
   <p class="more-link"><a class="btn-big" href="work/">See all work</a></p>
 </section>
 '''
 
-home_desc = "Photogrammetry and real-time 3D artist in Krakow. Interactive scans, Unreal Engine environments, stage and virtual-production scenes."
-imap = f'<script type="importmap">{{"imports":{{"three":"{CDN}/build/three.module.js","three/addons/":"{CDN}/examples/jsm/"}}}}</script>\n<script type="module" src="assets/viewer.js?v={VER}"></script>\n'
-home = (head("Pavlo Lukianchuk | Photogrammetry and real-time 3D artist", home_desc, "", "japanese-chest-substance-render.jpg", 0)
+home_desc = "Photogrammetry and real-time 3D artist in Krakow. Unreal Engine cinematics and environments, stage and virtual-production scenes."
+imap = ""  # the 3D viewer lives on the hidden /scans/ page
+home = (head("Pavlo Lukianchuk | Photogrammetry and real-time 3D artist", home_desc, "", "gloomy-land-hero-poster.jpg", 0)
         + "\n" + hero2 + "\n\n<main>\n" + work_teaser + "\n" + glance2 + "\n\n" + exp + "\n</main>\n\n" + close + "\n\n" + tail(0, imap))
 if HAS_CV:
     home = home.replace("CV on request.", 'CV: <a href="' + CV_PATH + '" download>download PDF</a>.')

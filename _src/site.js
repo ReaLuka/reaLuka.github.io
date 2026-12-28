@@ -30,6 +30,17 @@
     v.addEventListener('play',label);v.addEventListener('pause',label);label();
   })();
 
+  /* ---- home animations: one pause button per clip ---- */
+  (function(){
+    [].forEach.call(document.querySelectorAll('.anim-v'),function(w){
+      var v=w.querySelector('video'), b=w.querySelector('.anim-btn'); if(!v||!b)return;
+      var name=(b.getAttribute('aria-label')||'').replace(/^(Pause|Play)\s*/,'');
+      function label(){var p=v.paused;b.textContent=p?'Play':'Pause';b.setAttribute('aria-label',(p?'Play ':'Pause ')+name);}
+      b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});
+      v.addEventListener('play',label);v.addEventListener('pause',label);label();
+    });
+  })();
+
   /* ---- YouTube click-to-load ---- */
   [].forEach.call(document.querySelectorAll('.vid'),function(v){
     var btn=v.querySelector('.vid-btn'); if(!btn)return;

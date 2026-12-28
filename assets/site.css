@@ -280,17 +280,23 @@ body.lb-open{overflow:hidden}
 .links a[href*="behance.net/gallery"]:hover,.credits span a[href*="behance.net/gallery"]:hover{background:var(--ink);color:#fff}
 .links a[href*="behance.net/gallery"]:focus-visible,.credits span a[href*="behance.net/gallery"]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-/* ===== v4: animations on the home page ===== */
-.anim-grid{list-style:none;margin:clamp(1.25rem,2.5vw,2rem) 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,2vw,1.5rem)}
-@media (min-width:48rem){.anim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.anim-v{position:relative;aspect-ratio:16/9;background:#050a18;overflow:hidden}
+/* ===== v4: animations on the home page, one per row ===== */
+.anim-grid{list-style:none;margin:clamp(1.5rem,3vw,2.5rem) 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.25rem,3vw,2.25rem)}
+.anim-v{position:relative;aspect-ratio:16/9;background:#050a18;overflow:hidden;border-bottom:3px solid var(--laser)}
+@media (min-width:48rem){.anim-v{aspect-ratio:2/1}}
 .anim-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.anim-btn{position:absolute;right:.6rem;bottom:.6rem;font:700 .8125rem/1 var(--display);padding:.5rem .7rem;background:var(--night);color:var(--on-night);border:1px solid var(--night-rule);cursor:pointer}
+.anim{position:relative}
+.anim-over{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.9rem 1.5rem;padding:.9rem 0 0}
+@media (min-width:48rem){.anim-over{position:absolute;left:0;right:0;bottom:3px;padding:clamp(2.5rem,7vw,5rem) clamp(1rem,2.5vw,2rem) clamp(1rem,2.2vw,1.75rem);background:linear-gradient(to top,rgba(5,10,24,.88) 0%,rgba(5,10,24,.55) 55%,rgba(5,10,24,0) 100%);pointer-events:none}.anim-over a{pointer-events:auto}}
+.anim-t{margin:0;font-weight:800;font-stretch:112%;font-size:clamp(1.5rem,4.2vw,3rem);line-height:1;letter-spacing:-.02em;color:#fff}
+.anim-l{margin:.5rem 0 0;max-width:34rem;font-size:clamp(.9375rem,1.3vw,1.0625rem);line-height:1.35;color:var(--on-night)}
+.anim-a{flex:none;font:800 .9375rem/1 var(--display);padding:.8rem 1.05rem;background:var(--laser);color:var(--ink);text-decoration:none}
+.hero .anim-a:hover{background:#ff7656;color:var(--ink)}
+.anim-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.anim-btn{position:absolute;right:.75rem;top:.75rem;font:700 .8125rem/1 var(--display);padding:.5rem .7rem;background:rgba(16,34,74,.85);color:var(--on-night);border:1px solid var(--night-rule);cursor:pointer}
 .anim-btn:hover{background:var(--laser);color:var(--ink);border-color:var(--laser)}
 .anim-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.anim-cap{margin:.7rem 0 0;font-size:.9375rem;color:var(--on-night2)}
-.anim-cap b{color:var(--on-night);font-weight:800;margin-right:.6rem}
-.anim-more{margin:1.1rem 0 0;font-size:.9375rem;color:var(--on-night2);font-style:italic}
+.anim-more{margin:1.25rem 0 0;font-size:.9375rem;color:var(--on-night2);font-style:italic}
 
 
 /* ===== v3: photogrammetry viewer on the home page ===== */
